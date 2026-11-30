@@ -99,6 +99,7 @@
     {{ sid }} .hero-pop__m-nav { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 2px 0 18px; }
     {{ sid }} .hero-pop__m-name { min-height: 38px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; background: #fff0; color: var(--hp-plum); font-weight: 600; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; box-shadow: inset 0 0 0 2px rgba(117,31,101,.25); }
     {{ sid }} .hero-pop__m-dots { display: flex; gap: 4px; }
+    {{ sid }} .hero-pop__m-pop { position: absolute; z-index: 4; pointer-events: none; opacity: 0; }
     {{ sid }} .hero-pop__m-dot { width: 28px; height: 28px; padding: 0; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
     {{ sid }} .hero-pop__m-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(117,31,101,.3); transition: width .3s, background-color .3s; }
     {{ sid }} .hero-pop__m-dot[aria-selected="true"]::before { width: 22px; background: var(--hp-plum); }
@@ -172,7 +173,7 @@
     </div>
   </div>
   {%- comment -%} Mobil: Dosen als Gruppe (Hero mobil 2) als Karussell {%- endcomment -%}
-  <ss-hero-m class="hero-pop__m">
+  <ss-hero-m class="hero-pop__m" data-bubble="{{ 'soapsister-seifenblase-rosa.png' | file_url }}">
     {%- if section.settings.m_text != blank -%}<p class="hero-pop__m-text">{{ section.settings.m_text | escape }}</p>{%- endif -%}
     <div class="hero-pop__m-stage" data-m-stage role="group" aria-roledescription="Karussell" aria-label="Sorten">
       <span class="hero-pop__m-circle" aria-hidden="true"></span>
@@ -313,7 +314,29 @@
       go(i) {
         const n = this.jars.length;
         this.front = ((i % n) + n) % n;
+        this.burst();
         this.render();
+      }
+      burst() {
+        if (!this.dataset.bubble || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const sizes = [34, 18, 26, 14, 42, 22, 16, 30];
+        const w = this.stage.clientWidth, h = this.stage.clientHeight;
+        sizes.forEach((s0, k) => {
+          const s = Math.round(s0 * (0.8 + Math.random() * 0.4));
+          const b = document.createElement('img');
+          b.src = this.dataset.bubble; b.alt = ''; b.setAttribute('aria-hidden', 'true');
+          b.className = 'hero-pop__m-pop';
+          const x = w * (0.3 + Math.random() * 0.4) - s / 2, y = h * (0.55 + Math.random() * 0.2) - s / 2;
+          b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + x + 'px;top:' + y + 'px';
+          this.stage.appendChild(b);
+          const dx = (Math.random() - 0.5) * w * 0.5, dy = -(h * (0.35 + Math.random() * 0.35));
+          const a = b.animate([
+            { opacity: 0, transform: 'translate(0,0) scale(.4)' },
+            { opacity: .95, transform: 'translate(' + dx * 0.3 + 'px,' + dy * 0.25 + 'px) scale(1)', offset: 0.25 },
+            { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.25)' }
+          ], { duration: 1300 + Math.random() * 600, delay: k * 60, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+          a.onfinish = () => b.remove();
+        });
       }
       render() {
         const n = this.jars.length;
