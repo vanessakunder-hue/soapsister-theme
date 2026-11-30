@@ -105,3 +105,12 @@ cart-items-component .cart-items__unit-price-wrapper{margin-top:2px}
 .ssh-cups__add:focus-visible{outline:3px solid #E08FBC;outline-offset:2px}
 cart-items-component .cart-items__empty-button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:#751F65;color:#FBF8F3;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
 cart-items-component .cart-items__empty-button:hover{filter:brightness(1.12)}
+/* Rabattcode: immer ausgeklappt, runde Felder */
+cart-items-component .cart-discount__summary{pointer-events:none;cursor:default;padding-bottom:6px}
+cart-items-component .cart-discount__summary .cart-totals__icon{display:none}
+cart-items-component .cart-discount__label{font-weight:600;font-size:14px;color:#751F65}
+cart-items-component .cart-discount__form{gap:8px}
+cart-items-component .cart-discount__input{min-height:46px;padding:0 18px;border:2px solid rgba(117,31,101,.15);border-radius:999px;background:#FBF8F3;color:#1D1D1B}
+cart-items-component .cart-discount__input:focus{outline:none;border-color:#B0478F}
+cart-items-component .cart-discount__button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#751F65;color:#FBF8F3;font-weight:600;letter-spacing:.06em}
+cart-items-component .cart-discount__pill{border-radius:999px;background:#F6E2EE;color:#751F65}
