@@ -720,6 +720,81 @@
         "x_alle",
         "xc_all"
       ]
+    },
+    "ssh_mmenu": {
+      "type": "ss-mobile-menu",
+      "settings": {
+        "aria_label": "Menü",
+        "shop_label": "Shop",
+        "shop_open": true,
+        "instagram": "",
+        "tiktok": "https://www.tiktok.com/@soapsister.de",
+        "claim": "Vegan · Handmade in Germany"
+      },
+      "blocks": {
+        "r_mousse": {
+          "type": "row",
+          "settings": {
+            "title": "Duschmousse",
+            "subtitle": "Lollipop, Coconut, Marshmallow",
+            "link": "/collections/duschmousse",
+            "image": "shopify://shop_images/soapsister-hero-pop-duschmousse-2400.jpg",
+            "focus": "object-position:50% 60%",
+            "disc": "#F2C6DD"
+          }
+        },
+        "r_set": {
+          "type": "row",
+          "settings": {
+            "title": "Feelgood Set",
+            "subtitle": "Mousse, Schwamm und Ente",
+            "link": "/collections/sets",
+            "image": "shopify://shop_images/set_lollipop_tiegel_schwamm_ente_v3.png",
+            "focus": "object-position:50% 62%",
+            "disc": "#F2C6DD"
+          }
+        },
+        "r_zub": {
+          "type": "row",
+          "settings": {
+            "title": "Zubehör",
+            "subtitle": "Badeente und Netzschwamm",
+            "link": "/collections/badeente-netzschwamm",
+            "image": "shopify://shop_images/soapsister-hero-badeente-rosa.png",
+            "image_2": "shopify://shop_images/soapsister-hero-netzschwamm-blau.png",
+            "disc": "#F6D3E6"
+          }
+        },
+        "l_how": {
+          "type": "link",
+          "settings": {
+            "label": "So geht's",
+            "link": "/#so-gehts"
+          }
+        },
+        "l_about": {
+          "type": "link",
+          "settings": {
+            "label": "Über uns",
+            "link": "/pages/uber-uns"
+          }
+        },
+        "l_contact": {
+          "type": "link",
+          "settings": {
+            "label": "Kontakt",
+            "link": "/pages/kontakt"
+          }
+        }
+      },
+      "block_order": [
+        "r_mousse",
+        "r_set",
+        "r_zub",
+        "l_how",
+        "l_about",
+        "l_contact"
+      ]
     }
   },
   "order": [
@@ -728,6 +803,7 @@
     "ss_newsletter",
     "ssh_newsletter",
     "ss_footer",
-    "ssh_mega"
+    "ssh_mega",
+    "ssh_mmenu"
   ]
 }

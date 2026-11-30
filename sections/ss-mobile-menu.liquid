@@ -1,0 +1,213 @@
+{%- comment -%}
+  Mobiles Menü "Bilderzeilen" (Claude Design, Menü mobil 2, 30.11.2026).
+  Öffnet sich statt des Horizon-Drawers, wenn das Burger-Icon im Header angetippt wird.
+  Blöcke "row" = Bilderzeilen im Shop-Akkordeon, Blöcke "link" = einfache Menüpunkte.
+{%- endcomment -%}
+{%- render 'ss-tokens' -%}
+{%- assign rows = section.blocks | where: 'type', 'row' -%}
+{%- assign links = section.blocks | where: 'type', 'link' -%}
+<ssh-mmenu class="ss-scope ssh-mm" id="SshMm-{{ section.id }}" hidden>
+  <div class="ssh-mm__dim" data-mm-close></div>
+  <nav class="ssh-mm__sheet" aria-label="{{ section.settings.aria_label | escape }}" role="dialog" aria-modal="true">
+    <div class="ssh-mm__top">
+      <a class="ssh-mm__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} Startseite">
+        {%- if settings.logo != blank -%}
+          {{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy' }}
+        {%- else -%}
+          {{ shop.name | escape }}
+        {%- endif -%}
+      </a>
+      <button type="button" class="ssh-mm__close" data-mm-close aria-label="Menü schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="ssh-mm__body">
+      {%- if rows.size > 0 -%}
+        <details class="ssh-mm__shop"{% if section.settings.shop_open %} open{% endif %}>
+          <summary class="ssh-mm__shop-head">
+            <span>{{ section.settings.shop_label | escape }}</span>
+            <span class="ssh-mm__chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <ul class="ssh-mm__rows" role="list">
+            {%- for b in rows -%}
+              <li {{ b.shopify_attributes }}>
+                <a class="ssh-mm__row" href="{{ b.settings.link | default: '#' }}">
+                  <span class="ssh-mm__disc{% if b.settings.image_2 != blank %} ssh-mm__disc--duo{% endif %}" style="background:{{ b.settings.disc }}">
+                    {%- if b.settings.image != blank -%}
+                      {{ b.settings.image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy', class: 'ssh-mm__img1', style: b.settings.focus }}
+                    {%- endif -%}
+                    {%- if b.settings.image_2 != blank -%}
+                      {{ b.settings.image_2 | image_url: width: 120 | image_tag: alt: '', loading: 'lazy', class: 'ssh-mm__img2' }}
+                    {%- endif -%}
+                  </span>
+                  <span class="ssh-mm__txt">
+                    <span class="ssh-mm__t">{{ b.settings.title | escape }}</span>
+                    {%- if b.settings.subtitle != blank -%}<span class="ssh-mm__s">{{ b.settings.subtitle | escape }}</span>{%- endif -%}
+                  </span>
+                  <svg class="ssh-mm__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </details>
+        <div class="ssh-mm__rule" aria-hidden="true"></div>
+      {%- endif -%}
+
+      <ul class="ssh-mm__links" role="list">
+        {%- for b in links -%}
+          {%- liquid
+            assign url = b.settings.link | default: '#'
+            assign is_current = false
+            if url == request.path
+              assign is_current = true
+            endif
+          -%}
+          <li {{ b.shopify_attributes }}>
+            <a class="ssh-mm__link" href="{{ url }}"{% if is_current %} aria-current="page"{% endif %}>{{ b.settings.label | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="ssh-mm__foot">
+      <div class="ssh-mm__btns">
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="ssh-mm__btn" href="{{ routes.account_url }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Konto
+          </a>
+        {%- endif -%}
+        {%- if section.settings.instagram != blank -%}
+          <a class="ssh-mm__btn" href="{{ section.settings.instagram }}" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram
+          </a>
+        {%- endif -%}
+        {%- if section.settings.tiktok != blank -%}
+          <a class="ssh-mm__btn" href="{{ section.settings.tiktok }}" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>TikTok
+          </a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.claim != blank -%}<p class="ssh-mm__claim">{{ section.settings.claim | escape }}</p>{%- endif -%}
+    </div>
+  </nav>
+</ssh-mmenu>
+
+<style>
+  .ssh-mm[hidden]{display:none}
+  .ssh-mm{position:fixed;inset:0;z-index:60;display:block}
+  .ssh-mm__dim{position:absolute;inset:0;background:rgba(29,29,27,.35);opacity:0;transition:opacity .3s}
+  .ssh-mm.is-open .ssh-mm__dim{opacity:1}
+  .ssh-mm__sheet{position:absolute;left:0;top:0;bottom:0;width:min(90vw,380px);background:#FBEFF5;color:#751F65;border-radius:0 32px 32px 0;box-shadow:18px 0 44px rgba(117,31,101,.2);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-110%);transition:transform .45s cubic-bezier(.3,1.2,.5,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  .ssh-mm.is-open .ssh-mm__sheet{transform:none}
+  .ssh-mm__top{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px 24px}
+  .ssh-mm__logo{display:block;color:#751F65;font-weight:600;text-decoration:none}
+  .ssh-mm__logo img{height:22px;width:auto;display:block}
+  .ssh-mm__close{width:44px;height:44px;border-radius:50%;border:0;background:#751F65;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+  .ssh-mm__close:focus-visible,.ssh-mm a:focus-visible,.ssh-mm summary:focus-visible{outline:3px solid #E08FBC;outline-offset:3px}
+  .ssh-mm__body{padding:10px 24px 0;display:flex;flex-direction:column}
+  .ssh-mm__shop summary{list-style:none}
+  .ssh-mm__shop summary::-webkit-details-marker{display:none}
+  .ssh-mm__shop-head{display:flex;align-items:center;justify-content:space-between;min-height:60px;cursor:pointer;font-weight:600;font-size:27px;color:#751F65}
+  .ssh-mm__chev{width:40px;height:40px;border-radius:50%;background:#F6D3E6;display:grid;place-items:center;transition:transform .3s}
+  .ssh-mm__shop[open] .ssh-mm__chev{transform:rotate(180deg)}
+  .ssh-mm__rows{list-style:none;margin:0;padding:0 0 8px;display:flex;flex-direction:column}
+  .ssh-mm__row{display:flex;align-items:center;gap:14px;min-height:76px;color:inherit;text-decoration:none}
+  .ssh-mm__disc{position:relative;width:64px;height:64px;flex:0 0 64px;border-radius:50%;overflow:hidden;display:block;background:#F2C6DD}
+  .ssh-mm__img1{width:100%;height:100%;object-fit:cover;display:block}
+  .ssh-mm__disc--duo .ssh-mm__img1{position:absolute;left:5px;bottom:9px;width:31px;height:auto;object-fit:contain}
+  .ssh-mm__disc--duo .ssh-mm__img2{position:absolute;right:5px;bottom:11px;width:30px;height:auto;display:block}
+  .ssh-mm__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .ssh-mm__t{font-weight:600;font-size:20px;color:#751F65}
+  .ssh-mm__s{font-size:14px;line-height:1.3;color:#1D1D1B;opacity:.7}
+  .ssh-mm__arrow{flex:none;color:#751F65;transition:transform .25s}
+  .ssh-mm__row:active .ssh-mm__arrow,.ssh-mm__row:hover .ssh-mm__arrow{transform:translateX(4px)}
+  .ssh-mm__rule{height:2px;background:rgba(117,31,101,.15);margin:8px 0 10px}
+  .ssh-mm__links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  .ssh-mm__link{display:flex;align-items:center;min-height:56px;margin:0 -14px;padding:0 14px;border-radius:999px;font-weight:600;font-size:24px;color:#751F65;text-decoration:none;transition:background-color .2s}
+  .ssh-mm__link[aria-current="page"]{background:#F2C6DD}
+  .ssh-mm__link:active{background:rgba(242,198,221,.6)}
+  .ssh-mm__foot{margin-top:auto;padding:18px 24px 24px;display:flex;flex-direction:column;gap:14px}
+  .ssh-mm__btns{display:flex;gap:10px}
+  .ssh-mm__btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:2px solid rgba(117,31,101,.25);color:#751F65;font-weight:600;font-size:16px;text-decoration:none}
+  .ssh-mm__claim{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#1D1D1B;opacity:.65;text-align:center}
+  @media (prefers-reduced-motion:reduce){.ssh-mm__sheet,.ssh-mm__dim,.ssh-mm__chev,.ssh-mm__arrow{transition:none}}
+</style>
+
+<script>
+  if (!customElements.get('ssh-mmenu')) {
+    customElements.define('ssh-mmenu', class extends HTMLElement {
+      connectedCallback() {
+        this.sheet = this.querySelector('.ssh-mm__sheet');
+        this.querySelectorAll('[data-mm-close]').forEach((el) => el.addEventListener('click', () => this.close()));
+        this.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.close(); });
+        this.onTrigger = (e) => {
+          const t = e.target.closest('#header-component .header__icon--menu');
+          if (!t) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          this.trigger = t;
+          this.open();
+        };
+        document.addEventListener('click', this.onTrigger, true);
+      }
+      disconnectedCallback() { document.removeEventListener('click', this.onTrigger, true); }
+      open() {
+        this.hidden = false;
+        document.documentElement.style.overflow = 'hidden';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          this.classList.add('is-open');
+          const c = this.querySelector('.ssh-mm__close');
+          if (c) c.focus({ preventScroll: true });
+        }));
+      }
+      close() {
+        this.classList.remove('is-open');
+        document.documentElement.style.overflow = '';
+        const done = () => { if (!this.classList.contains('is-open')) this.hidden = true; };
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) done(); else setTimeout(done, 420);
+        if (this.trigger) this.trigger.focus({ preventScroll: true });
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Soapsister: Menü mobil",
+  "tag": "div",
+  "enabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Öffnet sich beim Tippen auf das Burger-Icon. Blöcke Bilderzeile erscheinen im Shop-Bereich, Blöcke Menüpunkt darunter." },
+    { "type": "text", "id": "aria_label", "label": "Name für Screenreader", "default": "Menü" },
+    { "type": "text", "id": "shop_label", "label": "Titel Shop-Bereich", "default": "Shop" },
+    { "type": "checkbox", "id": "shop_open", "label": "Shop-Bereich anfangs offen", "default": true },
+    { "type": "url", "id": "instagram", "label": "Instagram-Link" },
+    { "type": "url", "id": "tiktok", "label": "TikTok-Link" },
+    { "type": "text", "id": "claim", "label": "Zeile unten", "default": "Vegan · Handmade in Germany" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Bilderzeile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Duschmousse" },
+        { "type": "text", "id": "subtitle", "label": "Unterzeile" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "image_picker", "id": "image_2", "label": "Zweites Bild (freigestellt)", "info": "Optional: zwei Freisteller nebeneinander im Kreis" },
+        { "type": "text", "id": "focus", "label": "Bildausschnitt (CSS)", "default": "object-position:50% 50%" },
+        { "type": "color", "id": "disc", "label": "Kreisfarbe", "default": "#F2C6DD" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Menüpunkt",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Text", "default": "Kontakt" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}
