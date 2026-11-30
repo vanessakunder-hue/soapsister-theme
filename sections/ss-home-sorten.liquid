@@ -9,10 +9,13 @@
       {%- if section.settings.text != blank -%}<p class="ssh-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
       {%- assign m_first = section.blocks.first.settings.product -%}
       {%- if m_first != blank and m_first.variants.size > 1 -%}
+        <div class="ssh-mseg-row">
         <div class="ssh-mseg" role="radiogroup" aria-label="Größe für alle Sorten">
           {%- for v in m_first.variants -%}
             <button type="button" role="radio" class="ssh-mseg__opt" data-size="{{ forloop.index0 }}" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ v.title | escape }}</button>
           {%- endfor -%}
+        </div>
+        <p class="ssh-mseg__note" data-mnote aria-live="polite">{{ section.settings.m_note_1 | escape }}</p>
         </div>
       {%- endif -%}
     </div>
@@ -103,7 +106,7 @@
           </li>
         {%- endfor -%}
       </ul>
-      <p class="ssh-mlist__note"><span data-mnote>{{ section.settings.m_note_1 | escape }}</span> Inkl. MwSt., zzgl. Versand.</p>
+      <p class="ssh-mlist__note">Inkl. MwSt., zzgl. Versand.</p>
     </ssh-mlist>
   </div>
 </section>
@@ -175,6 +178,12 @@
     .ssh-mrow__unit{font-size:12px}
     .ssh-mrow__form{grid-area:add}
   }
+  .ssh-mseg-row{display:none}
+  @media (max-width:749px){
+    .ssh-mseg-row{display:flex;align-items:center;gap:14px;flex:1 1 100%}
+    .ssh-mseg{flex:0 0 auto}
+    .ssh-mseg__note{margin:0;max-width:19ch;font-size:14px;line-height:1.35;color:#751F65;opacity:.85}
+  }
 </style>
 
 <script>
@@ -226,7 +235,7 @@
           b.disabled = !v.a;
           b.setAttribute('aria-label', r.dataset.name + ' ' + v.t + (v.a ? ' in den Warenkorb' : ' ausverkauft'));
         });
-        const n = this.querySelector('[data-mnote]');
+        const n = (this.closest('.ssh-sorten') || this).querySelector('[data-mnote]');
         const note = this.dataset['note' + i];
         if (n && note) n.textContent = note;
       }
@@ -244,8 +253,8 @@
     { "type": "text", "id": "text", "label": "Text", "default": "Drei Düfte, ein Gefühl: luftig aufgeschlagen, mit Aloe Vera und Mandelöl." },
     { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#F1F1E9" },
     { "type": "color", "id": "ink", "label": "Textfarbe", "default": "#1D1D1B" },
-    { "type": "text", "id": "m_note_1", "label": "Mobil: Hinweis große Größe", "default": "Je 250 g, die Größe für jeden Tag." },
-    { "type": "text", "id": "m_note_2", "label": "Mobil: Hinweis kleine Größe", "default": "Je 75 g, zum Ausprobieren oder für unterwegs." },
+    { "type": "text", "id": "m_note_1", "label": "Mobil: Hinweis große Größe", "default": "Die Größe für jeden Tag." },
+    { "type": "text", "id": "m_note_2", "label": "Mobil: Hinweis kleine Größe", "default": "Zum Ausprobieren oder für unterwegs." },
     {"type": "header", "content": "Bubble-Pfad"},
     {"type": "checkbox", "id": "show_trail", "label": "Bubble-Pfad zeigen", "default": true},
     {"type": "select", "id": "tone", "label": "Bubble-Farbe", "options": [{"value": "light", "label": "Rosa (heller Hintergrund)"}, {"value": "dark", "label": "Hell (dunkler Hintergrund)"}], "default": "light"},
