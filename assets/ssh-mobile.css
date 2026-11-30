@@ -66,3 +66,14 @@
   .ssh-sec .ssh-stop__t{font-size:11px;gap:2px;padding:10px;letter-spacing:.1em}
   .ssh-sec .ssh-stop__t svg{width:12px;height:12px}
 }
+/* Mobile Kategorieseiten: luftigerer Kopf (30.11.2026) */
+@media (max-width:749px){
+  .ssh-mplp .ssh-mplp__hero{height:138px;margin:10px 20px 0;border-radius:24px}
+  .ssh-mplp .ssh-mplp__crumb{display:none}
+  .ssh-mplp .ssh-mplp__in{padding:24px 20px 0}
+  .ssh-mplp .ssh-mplp__h1{margin:0;font-size:clamp(38px,11vw,54px)}
+  .ssh-mplp .ssh-mplp__intro{margin:10px 0 0;font-size:16px;line-height:1.55;max-width:34ch}
+  .ssh-mplp .ssh-mplp__chips{padding-top:22px}
+  .ssh-mplp .ssh-mplp__bar{padding-top:22px}
+  .ssh-mplp .ssh-alle__count{padding-top:22px}
+}
