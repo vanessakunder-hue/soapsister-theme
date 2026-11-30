@@ -38,6 +38,17 @@
   .ssh-step__title{margin:0;font-weight:600;font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:inherit}
   .ssh-step__text{margin:0;font-size:20px;line-height:1.4;max-width:30ch}
   @media (max-width:989px){.ssh-steps__list{grid-template-columns:1fr;max-width:560px;gap:48px}}
+  @media (max-width:749px){
+    .ssh-steps .ssh-lead{color:#F6D3E6}
+    .ssh-sec .ssh-steps__list{display:flex;flex-direction:column;gap:14px;max-width:none;margin:0;padding:0;overflow:visible}
+    .ssh-sec .ssh-step{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:"img head" "img text";column-gap:14px;row-gap:4px;align-items:center;align-content:center;background:rgba(246,211,230,.1);border-radius:24px;padding:8px 14px 8px 8px}
+    .ssh-sec .ssh-step__img{grid-area:img;width:104px;height:104px;aspect-ratio:1;border-radius:18px}
+    .ssh-step__head{grid-area:head;gap:10px;align-self:end}
+    .ssh-step__n{width:40px;height:40px;flex-basis:40px}
+    .ssh-step__n span{font-size:22px}
+    .ssh-step__title{font-size:21px}
+    .ssh-step__text{grid-area:text;align-self:start;font-size:17px;line-height:1.4;color:#F6D3E6}
+  }
 </style>
 
 {% schema %}

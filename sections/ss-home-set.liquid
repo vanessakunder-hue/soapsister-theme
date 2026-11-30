@@ -10,6 +10,18 @@
         {%- assign c = block.settings -%}
         <div class="ssh-set__visual" data-panel="{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
           <img class="ssh-set__ring" src="{{ ring }}" alt="" aria-hidden="true" loading="lazy" width="440" height="440">
+          {%- assign m_key = c.name | handleize -%}
+          {%- if c.m_image != blank -%}
+            {{ c.m_image | image_url: width: 900 | image_tag: class: 'ssh-set__mimg', alt: c.bubble_alt, loading: 'lazy', sizes: '100vw' }}
+          {%- else -%}
+            {%- case m_key -%}
+              {%- when 'lollipop' -%}{%- assign m_file = 'set_lollipop_tiegel_schwamm_ente_v3.png' -%}
+              {%- when 'coconut' -%}{%- assign m_file = 'set_coconut_tiegel_schwamm_ente.png' -%}
+              {%- when 'marshmallow' -%}{%- assign m_file = 'set_marshmallow_tiegel_schwamm_ente_5838e78a-170e-4a4f-9bdf-316946ab6238.png' -%}
+              {%- else -%}{%- assign m_file = '' -%}
+            {%- endcase -%}
+            {%- if m_file != '' -%}<img class="ssh-set__mimg" src="{{ m_file | file_img_url: '900x' }}" alt="Feelgood Set {{ c.name | escape }}: Duschmousse, Netzschwamm und Badeente" width="900" height="900" loading="lazy">{%- endif -%}
+          {%- endif -%}
           {%- if c.jar != blank -%}
             {{ c.jar | image_url: width: 900 | image_tag: class: 'ssh-set__jar', alt: c.bubble_alt, loading: 'lazy', sizes: '(max-width: 749px) 60vw, 30vw' }}
           {%- elsif c.bubble != blank -%}
@@ -128,6 +140,22 @@
   .ssh-set__add{background:#751F65;color:#EAEDE8;padding:19px 36px}
   .ssh-set__add:disabled{opacity:.5;cursor:not-allowed}
   @media (max-width:749px){.ssh-set__row{gap:36px}.ssh-set__stage{flex-basis:100%}.ssh-set__copy{flex-basis:100%}.ssh-set__big{font-size:38px}.ssh-set__item{font-size:18px}.ssh-set__add{width:100%}}
+  .ssh-set__mimg{display:none}
+  @media (max-width:749px){
+    .ssh-set{border-radius:36px 36px 0 0}
+    .ssh-set__row{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}
+    .ssh-set__copy{display:contents}
+    .ssh-set .ssh-h2{order:1}
+    .ssh-set__tabs{order:2;flex-wrap:nowrap;gap:6px;margin:20px 0 16px;padding:4px;border-radius:999px;background:rgba(246,226,238,.5)}
+    .ssh-set__tab{flex:1 1 0;justify-content:center;min-height:42px;padding:0 6px;gap:0;font-size:14px;letter-spacing:.05em;background:transparent}
+    .ssh-set__tab[aria-selected="true"]{background:#FBEFF5;color:#751F65}
+    .ssh-set__dot{display:none}
+    .ssh-set__stage{order:3;flex:none;width:100%;aspect-ratio:1}
+    .ssh-set__visual > :not(.ssh-set__mimg){display:none}
+    .ssh-set__mimg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px;background:#F6E2EE}
+    .ssh-set__panel{order:4;margin-top:16px;gap:14px}
+    .ssh-set__item{padding:10px 0;font-size:18px}
+  }
 </style>
 
 <script>
@@ -189,6 +217,7 @@
         { "type": "product", "id": "sponge", "label": "Netzschwamm" },
         { "type": "product", "id": "duck", "label": "Badeente" },
         { "type": "image_picker", "id": "jar", "label": "Tiegel freigestellt", "info": "Wenn gesetzt, steht der Tiegel frei auf der Fläche statt des Blasen-Fotos." },
+        { "type": "image_picker", "id": "m_image", "label": "Set-Foto (Mobil)", "info": "Leer = Set-Foto aus Dateien" },
         { "type": "image_picker", "id": "bubble", "label": "Bild in der Blase" },
         { "type": "text", "id": "bubble_alt", "label": "Alt-Text Blase" },
         { "type": "image_picker", "id": "duck_img", "label": "Bild Badeente" },

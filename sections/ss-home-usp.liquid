@@ -1,7 +1,7 @@
 {{ 'ssh-home.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'ssh-trail.js' | asset_url }}" defer></script>
 {%- render 'ss-tokens' -%}
-<section class="ss-scope ssh-sec ssh-usp" id="{{ section.settings.anchor | default: section.id }}" aria-label="{{ section.settings.label | escape }}" style="background:{{ section.settings.bg }};color:{{ section.settings.ink }}">
+<section class="ss-scope ssh-sec ssh-usp" id="{{ section.settings.anchor | default: section.id }}" aria-label="{{ section.settings.label | escape }}" style="background:{{ section.settings.bg }};color:{{ section.settings.ink }};--bub:url('{{ 'soapsister-seifenblase-rosa.png' | file_url }}')">
   {%- render 'ssh-trail', s: section.settings, seed: 60 -%}
   <ul class="ssh-sec__in ssh-usp__list">
     {%- for block in section.blocks -%}
@@ -20,6 +20,14 @@
   .ssh-usp__t{font-weight:600;font-size:34px;letter-spacing:.06em;text-transform:uppercase}
   .ssh-usp__x{font-size:19px;line-height:1.4;max-width:30ch}
   @media (max-width:749px){.ssh-sec.ssh-usp{padding:56px 0}.ssh-usp__list{grid-template-columns:1fr;gap:28px}.ssh-usp__t{font-size:28px}}
+  @media (max-width:749px){
+    .ssh-sec.ssh-usp{padding:36px 0 44px}
+    .ssh-usp__list{gap:0}
+    .ssh-usp__item{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px 0;border-bottom:2px solid rgba(117,31,101,.15)}
+    .ssh-usp__item::before{content:"";grid-row:1 / span 2;width:34px;height:34px;margin-top:2px;background:var(--bub) center/contain no-repeat}
+    .ssh-usp__t{font-size:21px;letter-spacing:.01em;text-transform:none}
+    .ssh-usp__x{font-size:17px;line-height:1.45}
+  }
 </style>
 
 {% schema %}

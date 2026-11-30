@@ -7,6 +7,14 @@
     <div class="ssh-sec__head">
       <h2 class="ssh-h2">{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.text != blank -%}<p class="ssh-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- assign m_first = section.blocks.first.settings.product -%}
+      {%- if m_first != blank and m_first.variants.size > 1 -%}
+        <div class="ssh-mseg" role="radiogroup" aria-label="Größe für alle Sorten">
+          {%- for v in m_first.variants -%}
+            <button type="button" role="radio" class="ssh-mseg__opt" data-size="{{ forloop.index0 }}" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ v.title | escape }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
     <div class="ssh-sorten__grid">
       {%- for block in section.blocks -%}
@@ -58,6 +66,37 @@
         </ssh-card>
       {%- endfor -%}
     </div>
+    <ssh-mlist class="ssh-mlist" data-note0="{{ section.settings.m_note_1 | escape }}" data-note1="{{ section.settings.m_note_2 | escape }}">
+      <ul class="ssh-mlist__list">
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign c = block.settings -%}
+          {%- assign v0 = p.variants.first -%}
+          {%- assign m_name = c.name | default: p.title -%}
+          {%- assign m_key = m_name | handleize -%}
+          {%- if c.jar != blank -%}
+            {%- assign m_img = c.jar | image_url: width: 200 -%}
+          {%- else -%}
+            {%- assign m_file = 'soapsister-dose-' | append: m_key | append: '-freisteller.png' -%}
+            {%- if m_key == 'lollipop' -%}{%- assign m_file = 'soapsister-dose-lollipop-freisteller-v2.png' -%}{%- endif -%}
+            {%- assign m_img = m_file | file_img_url: '200x' -%}
+          {%- endif -%}
+          <li class="ssh-mrow" data-name="{{ m_name | escape }}" style="--tint:{{ c.tint }};--ink:{{ c.ink }};--txt:{{ c.text_color | default: c.ink }}">
+            <script type="application/json">[{%- for v in p.variants -%}{%- capture u -%}{% render 'ssh-unit', v: v %}{%- endcapture -%}{"t":{{ v.title | json }},"id":{{ v.id }},"p":{{ v.price | money | json }},"u":{{ u | strip | json }},"a":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+            <a class="ssh-mrow__disc" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ m_img }}" alt="" width="60" height="47" loading="lazy"></a>
+            <a class="ssh-mrow__txt" href="{{ p.url }}"><span class="ssh-mrow__name">{{ m_name | escape }}</span>{%- if c.scent != blank -%}<span class="ssh-mrow__scent">{{ c.scent | escape }}</span>{%- endif -%}</a>
+            <span class="ssh-mrow__price"><span data-mp>{{ v0.price | money }}</span><span class="ssh-mrow__unit" data-mu>{% render 'ssh-unit', v: v0 %}</span></span>
+            <form action="{{ routes.cart_add_url }}" method="post" class="ssh-mrow__form">
+              <input type="hidden" name="id" value="{{ v0.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="ssh-mrow__add" aria-label="{{ m_name | escape }} {{ v0.title | escape }} in den Warenkorb" {% unless v0.available %}disabled{% endunless %}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+            </form>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="ssh-mlist__note"><span data-mnote>{{ section.settings.m_note_1 | escape }}</span> Inkl. MwSt., zzgl. Versand.</p>
+    </ssh-mlist>
   </div>
 </section>
 
@@ -87,6 +126,35 @@
   .ssh-card{min-width:0}
   @media (max-width:989px){.ssh-sorten__grid{grid-template-columns:minmax(0,1fr);max-width:520px}}
   @media (max-width:749px){.ssh-card__name{font-size:34px}.ssh-card__amount{font-size:22px}.ssh-card .ssh-card__add{font-size:15px;letter-spacing:.1em;padding:15px 18px}}
+  .ssh-mseg,.ssh-mlist{display:none}
+  @media (max-width:749px){
+    .ssh-sorten .ssh-sec__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+    .ssh-sorten .ssh-lead{display:none}
+    .ssh-sorten .ssh-sorten__grid{display:none!important}
+    .ssh-mseg{display:flex;padding:4px;border-radius:999px;background:#F6E2EE}
+    .ssh-mseg__opt{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#751F65;font:inherit;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+    .ssh-mseg__opt[aria-checked="true"]{background:#751F65;color:#F1F1E9}
+    .ssh-mseg__opt:focus-visible{outline:3px solid #E08FBC;outline-offset:2px}
+    .ssh-mlist{display:block}
+    .ssh-mlist__list{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid rgba(117,31,101,.12)}
+    .ssh-mrow{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:2px solid rgba(117,31,101,.12)}
+    .ssh-mrow__disc{width:76px;height:76px;flex:0 0 76px;border-radius:50%;background:color-mix(in srgb,var(--tint) 24%,#F7F4EE);display:grid;place-items:center}
+    .ssh-mrow__disc img{width:60px;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(29,29,27,.15))}
+    .ssh-mrow__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
+    .ssh-mrow__name{font-family:var(--ss-display,sans-serif);font-weight:900;font-size:20px;line-height:1.05;letter-spacing:0;text-transform:uppercase;color:var(--txt)}
+    .ssh-mrow__scent{font-size:15px;line-height:1.3;opacity:.8}
+    .ssh-mrow__price{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto;max-width:76px;text-align:right}
+    .ssh-mrow__price [data-mp]{font-weight:600;font-size:18px;color:var(--txt)}
+    .ssh-mrow__unit{font-size:11px;line-height:1.3;opacity:.7}
+    .ssh-mrow__price [data-mp]{white-space:nowrap}
+    .ssh-mrow__disc{width:68px;height:68px;flex-basis:68px}
+    .ssh-mrow__disc img{width:54px}
+    .ssh-mrow__form{margin:0;flex:0 0 46px}
+    .ssh-mrow__add{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#F1F1E9;display:grid;place-items:center;cursor:pointer;padding:0}
+    .ssh-mrow__add:disabled{opacity:.4;cursor:not-allowed}
+    .ssh-mrow__add:focus-visible{outline:3px solid #E08FBC;outline-offset:2px}
+    .ssh-mlist__note{margin:12px 0 0;font-size:14px;line-height:1.4;opacity:.8}
+  }
 </style>
 
 <script>
@@ -104,6 +172,46 @@
       }
     });
   }
+  if (!customElements.get('ssh-mlist')) {
+    customElements.define('ssh-mlist', class extends HTMLElement {
+      connectedCallback() {
+        const root = this.closest('.ssh-sorten') || this;
+        this.opts = [...root.querySelectorAll('[data-size]')];
+        this.opts.forEach((b, i) => {
+          b.addEventListener('click', () => this.pick(i));
+          b.addEventListener('keydown', (e) => {
+            const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!d) return;
+            e.preventDefault();
+            const n = (i + d + this.opts.length) % this.opts.length;
+            this.opts[n].focus();
+            this.pick(n);
+          });
+        });
+        this.pick(0);
+      }
+      pick(i) {
+        const t = this.opts[i] ? this.opts[i].textContent.trim() : null;
+        this.opts.forEach((b, k) => { b.setAttribute('aria-checked', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+        this.querySelectorAll('.ssh-mrow').forEach((r) => {
+          let vs;
+          try { vs = JSON.parse(r.querySelector('script[type="application/json"]').textContent); } catch (e) { return; }
+          const v = vs.find((x) => x.t === t) || vs[i] || vs[0];
+          if (!v) return;
+          r.querySelector('[data-mp]').textContent = v.p;
+          const u = r.querySelector('[data-mu]');
+          if (u) u.textContent = v.u;
+          r.querySelector('input[name="id"]').value = v.id;
+          const b = r.querySelector('.ssh-mrow__add');
+          b.disabled = !v.a;
+          b.setAttribute('aria-label', r.dataset.name + ' ' + v.t + (v.a ? ' in den Warenkorb' : ' ausverkauft'));
+        });
+        const n = this.querySelector('[data-mnote]');
+        const note = this.dataset['note' + i];
+        if (n && note) n.textContent = note;
+      }
+    });
+  }
 </script>
 
 {% schema %}
@@ -116,6 +224,8 @@
     { "type": "text", "id": "text", "label": "Text", "default": "Drei Düfte, ein Gefühl: luftig aufgeschlagen, mit Aloe Vera und Mandelöl." },
     { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#F1F1E9" },
     { "type": "color", "id": "ink", "label": "Textfarbe", "default": "#1D1D1B" },
+    { "type": "text", "id": "m_note_1", "label": "Mobil: Hinweis große Größe", "default": "Je 250 g, die Größe für jeden Tag." },
+    { "type": "text", "id": "m_note_2", "label": "Mobil: Hinweis kleine Größe", "default": "Je 75 g, zum Ausprobieren oder für unterwegs." },
     {"type": "header", "content": "Bubble-Pfad"},
     {"type": "checkbox", "id": "show_trail", "label": "Bubble-Pfad zeigen", "default": true},
     {"type": "select", "id": "tone", "label": "Bubble-Farbe", "options": [{"value": "light", "label": "Rosa (heller Hintergrund)"}, {"value": "dark", "label": "Hell (dunkler Hintergrund)"}], "default": "light"},
@@ -136,6 +246,7 @@
         { "type": "text", "id": "name", "label": "Name (leer = Produkttitel)" },
         { "type": "text", "id": "scent", "label": "Duft", "info": "Erscheint als: Duftet nach ..." },
         { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "image_picker", "id": "jar", "label": "Tiegel freigestellt (Mobil-Liste)", "info": "Leer = Freisteller aus Dateien" },
         { "type": "text", "id": "image_alt", "label": "Alt-Text Bild" },
         { "type": "color", "id": "tint", "label": "Farbe der Sorte (CI)", "default": "#E08FBC" },
         { "type": "range", "id": "tint_strength", "min": 8, "max": 100, "step": 2, "unit": "%", "label": "Stärke der Kartenfarbe", "default": 24 },

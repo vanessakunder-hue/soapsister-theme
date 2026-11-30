@@ -45,6 +45,20 @@
   .ssh-about__text p:last-child{margin:0}
   .ssh-about__btn{align-self:flex-start;background:#751F65;color:#EAEDE8}
   @media (max-width:749px){.ssh-sec.ssh-about{padding:72px 0 160px}.ssh-about__row{gap:40px}.ssh-about__photos{height:420px;flex-basis:100%}.ssh-about__copy{flex-basis:100%}.ssh-about__pol figcaption{font-size:14px}.ssh-about__text{font-size:18px}}
+  @media (max-width:749px){
+    .ssh-sec.ssh-about{padding:44px 0 150px}
+    .ssh-about__row{gap:26px}
+    .ssh-about__photos{height:auto;flex-basis:100%}
+    .ssh-about__pol--back{display:none}
+    .ssh-about__pol--front{position:relative;left:auto;top:auto;width:min(78%,340px);margin:0 auto;padding:12px 12px 16px;transform:rotate(-3deg)}
+    .ssh-about__pol--front img{aspect-ratio:4/4.6}
+    .ssh-about__pol figcaption{padding-top:10px;font-size:15px}
+    .ssh-about__copy{gap:0}
+    .ssh-about__sub{margin:10px 0 14px;font-size:20px}
+    .ssh-about__text{font-size:18px;color:#4A1240}
+    .ssh-sec.ssh-about a.ssh-about__btn{align-self:stretch;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:transparent!important;color:#751F65!important;border:2px solid #751F65!important;box-shadow:none}
+    .ssh-about__btn::after{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+  }
 </style>
 
 {% schema %}
