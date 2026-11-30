@@ -738,8 +738,8 @@
             "title": "Duschmousse",
             "subtitle": "Lollipop, Coconut, Marshmallow",
             "link": "/collections/duschmousse",
-            "image": "shopify://shop_images/soapsister-hero-pop-duschmousse-2400.jpg",
-            "focus": "object-position:50% 60%",
+            "image": "shopify://shop_images/soapsister-dose-lollipop-freisteller-v2.png",
+            "focus": "object-fit:contain;padding:12px 9px",
             "disc": "#F2C6DD"
           }
         },
