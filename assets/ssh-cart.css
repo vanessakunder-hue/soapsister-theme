@@ -119,3 +119,7 @@ cart-items-component .cart-discount__pill{border-radius:999px;background:#F6E2EE
 /* Rabattfeld sichtbar halten */
 cart-items-component .cart-discount .details-content{height:auto!important;max-height:none!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
 cart-items-component .cart-discount details::details-content{content-visibility:visible;block-size:auto}
+/* Leiste über Navi und Seite, Seite dahinter leicht abgedunkelt */
+#cart-drawer .theme-drawer__dialog{z-index:2147483000!important}
+html:has(#cart-drawer .theme-drawer__dialog[open]) body::after{content:"";position:fixed;inset:0;z-index:2147482999;background:rgba(29,29,27,.32);pointer-events:none;animation:ssh-dim-in .25s ease-out}
+@keyframes ssh-dim-in{from{opacity:0}to{opacity:1}}
