@@ -38,3 +38,5 @@
 @media (max-width:749px){
   .ssh-trail{display:none!important}
 }
+/* Burger-Menü: keine Produktkarten unter den Menüpunkten */
+.menu-drawer__featured-content{display:none!important}
