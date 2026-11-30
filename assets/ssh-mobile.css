@@ -40,3 +40,32 @@
 }
 /* Burger-Menü: keine Produktkarten unter den Menüpunkten */
 .menu-drawer__featured-content{display:none!important}
+
+/* Burger-Menü im Stil der Desktop-Navi */
+.menu-drawer{
+  background:#FBF0F6!important;color:#751F65;
+  width:min(88vw,420px)!important;max-width:none!important;
+  border-radius:0 32px 32px 0;box-shadow:18px 0 44px rgba(117,31,101,.2);border:0!important;
+  padding-top:max(14px,var(--safe-area-inset-top,0px))!important;
+}
+.menu-drawer .menu-drawer__close-button{
+  width:44px;height:44px;margin:4px 0 8px 20px;border-radius:50%;
+  background:#751F65!important;color:#fff!important;display:grid;place-items:center;
+}
+.menu-drawer .menu-drawer__close-button svg{width:18px;height:18px;color:#fff}
+.menu-drawer .menu-drawer__navigation{padding:0 24px 32px}
+.menu-drawer .menu-drawer__menu > li{border-bottom:2px solid rgba(117,31,101,.12)}
+.menu-drawer .menu-drawer__menu-item--mainlist{
+  font-family:var(--font-body--family);font-weight:600;font-size:24px;letter-spacing:.01em;
+  text-transform:none;color:#751F65!important;min-height:62px;padding-inline:0
+}
+.menu-drawer .menu-drawer__menu-item--mainlist:hover{color:#B0478F!important}
+.menu-drawer .menu-drawer__menu-item--mainlist[aria-current="page"] .menu-drawer__menu-item-text,
+.menu-drawer .menu-drawer__menu-item--mainlist[aria-current="page"]{
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:#E08FBC
+}
+.menu-drawer .menu-drawer__menu-item--mainlist svg{color:#751F65}
+.menu-drawer .menu-drawer__close-button{border-radius:50%!important;margin:6px 0 10px 41px!important;padding:0!important;min-width:44px}
+.menu-drawer a[aria-current="page"],.menu-drawer a[aria-current="page"] *{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:#E08FBC}
+.menu-drawer .menu-drawer__close-button{width:44px!important;height:44px!important;min-height:44px!important;flex:none}
+.menu-drawer a[aria-current="page"] .menu-drawer__menu-item-text,.menu-drawer a[aria-current="page"]{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:8px!important;text-decoration-color:#E08FBC!important}
