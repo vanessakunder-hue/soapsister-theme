@@ -94,3 +94,35 @@
   .ss-scope p,.ss-scope li,.ss-scope summary,.ss-scope figcaption,.ss-scope label,.ssh-step__text,.ssh-mt__scent,.ssh-faq__a{text-wrap:pretty}
   .ss-scope h2,.ss-scope h3,.ssh-mt__name{text-wrap:balance}
 }
+/* Produktseite: keine weißen Flächen, mobil kompakter Kaufbereich (30.11.2026) */
+.ssh-pdp .ssh-pdp__nl span,.ssh-pdp .ssh-pdp__scent,.ssh-pdp .ssh-pdp__setopt,.ssh-pdp .ssh-pdp__qty,.ssh-pdp .ssh-pdp__size input:checked + .ssh-pdp__size-box{background:#FBF8F3}
+@media (max-width:749px){
+  .ssh-pdp .ssh-pdp__card{padding:22px 18px 20px;gap:14px}
+  .ssh-pdp .ssh-pdp__h1{font-size:clamp(46px,13vw,62px);line-height:.95}
+  .ssh-pdp .ssh-pdp__sub{margin-top:6px;font-size:16px;line-height:1.4}
+  .ssh-pdp .ssh-pdp__usps{gap:4px 12px}
+  .ssh-pdp .ssh-pdp__usps li{gap:4px;font-size:13px;letter-spacing:.02em}
+  .ssh-pdp .ssh-pdp__chk{width:22px;height:22px}
+  .ssh-pdp .ssh-pdp__chk svg{width:10px;height:10px}
+  .ssh-pdp .ssh-pdp__pricerow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin-top:2px}
+  .ssh-pdp .ssh-pdp__price{display:contents}
+  .ssh-pdp .ssh-pdp__amount{grid-column:1;grid-row:1;font-size:32px}
+  .ssh-pdp .ssh-pdp__nl{grid-column:2;grid-row:1;gap:4px;font-size:13px}
+  .ssh-pdp .ssh-pdp__nl span{padding:3px 8px;font-size:12px}
+  .ssh-pdp .ssh-pdp__nl svg{width:14px;height:14px}
+  .ssh-pdp .ssh-pdp__base{grid-column:1 / -1;grid-row:2;font-size:13px}
+  .ssh-pdp .ssh-pdp__rule{display:none}
+  .ssh-pdp .ssh-pdp__form{display:flex;flex-direction:column;gap:14px}
+  .ssh-pdp .ssh-pdp__field{gap:8px}
+  .ssh-pdp .ssh-pdp__label{font-size:12px;letter-spacing:.12em}
+  .ssh-pdp .ssh-pdp__size-box{min-height:0;padding:8px 12px;border-radius:14px}
+  .ssh-pdp .ssh-pdp__size-t{font-size:16px}
+  .ssh-pdp .ssh-pdp__size-h{font-size:12px;line-height:1.3}
+  .ssh-pdp .ssh-pdp__scents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ssh-pdp .ssh-pdp__scent{flex-direction:column;justify-content:center;gap:6px;min-height:0;padding:10px 4px 8px;border-radius:16px;font-size:11px;letter-spacing:.06em;text-align:center}
+  .ssh-pdp .ssh-pdp__dot{width:26px;height:26px}
+  .ssh-pdp .ssh-pdp__setopt{padding:12px;border-radius:16px}
+  .ssh-pdp .ssh-pdp__save{right:12px;top:-10px;padding:3px 10px;font-size:11px}
+  .ssh-pdp .ssh-pdp__qty button{height:52px}
+  .ssh-pdp .ssh-pdp__add{min-height:52px;padding:0 14px;font-size:14px;letter-spacing:.05em}
+}

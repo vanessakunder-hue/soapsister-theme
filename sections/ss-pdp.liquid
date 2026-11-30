@@ -151,7 +151,7 @@
             {%- assign extra = setp.price | minus: base_price -%}
             <hr class="ssh-pdp__rule">
             <label class="ssh-pdp__setopt">
-              {%- if save > 0 -%}<span class="ssh-pdp__save" aria-hidden="true">Spar {{ save | money }}</span>{%- endif -%}
+              {%- if save > 0 -%}<span class="ssh-pdp__save" aria-hidden="true">Spare {{ save | money }}</span>{%- endif -%}
               <input type="checkbox" data-set value="{{ setp.selected_or_first_available_variant.id }}" data-price="{{ setp.price | money | escape }}" data-base="Feelgood Set{% if save > 0 %} statt {{ sum | money | escape }}{% endif %}">
               <span class="ssh-pdp__setbox" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               <span class="ssh-pdp__setimgs" aria-hidden="true">
