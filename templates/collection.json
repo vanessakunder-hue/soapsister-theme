@@ -213,9 +213,14 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "ss_alle": {
+      "type": "ss-plp-alle",
+      "settings": {}
     }
   },
   "order": [
+    "ss_alle",
     "section",
     "main"
   ]
