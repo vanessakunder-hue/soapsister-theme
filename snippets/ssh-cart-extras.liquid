@@ -99,11 +99,19 @@
       {%- endif -%}
     {%- endunless -%}
   {%- when 'trust' -%}
+    {%- if ctx == 'drawer' -%}<button type="button" class="ssh-cshop" data-ssh-close>Weiter shoppen</button>{%- else -%}<a class="ssh-cshop" href="{{ routes.all_products_collection_url }}">Weiter shoppen</a>{%- endif -%}
     <p class="ssh-ctrust">Vegan · Handmade in Germany · Sicher bezahlen</p>
     <script>
       if (!window.__sshDiscOpen) {
         window.__sshDiscOpen = true;
         (function () {
+          document.addEventListener('click', function (e) {
+            var c = e.target.closest && e.target.closest('[data-ssh-close]');
+            if (!c) return;
+            e.preventDefault();
+            var dr = document.getElementById('cart-drawer');
+            if (dr && typeof dr.close === 'function') dr.close(); else { var dl = dr && dr.querySelector('dialog'); if (dl) dl.close(); }
+          });
           var openAll = function () {
             document.querySelectorAll('.cart-discount details').forEach(function (d) { if (!d.open) d.open = true; });
           };

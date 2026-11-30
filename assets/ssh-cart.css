@@ -123,3 +123,9 @@ cart-items-component .cart-discount details::details-content{content-visibility:
 #cart-drawer .theme-drawer__dialog{z-index:2147483000!important}
 html:has(#cart-drawer .theme-drawer__dialog[open]) body::after{content:"";position:fixed;inset:0;z-index:2147482999;background:rgba(29,29,27,.32);pointer-events:none;animation:ssh-dim-in .25s ease-out}
 @keyframes ssh-dim-in{from{opacity:0}to{opacity:1}}
+/* Sicher zur Kasse + Weiter shoppen */
+cart-items-component .cart__checkout-button .button-text{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+cart-items-component .cart__checkout-button .ssh-lock{flex:0 0 auto}
+.ssh-cshop{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border:2px solid #751F65;border-radius:999px;background:transparent;color:#751F65;font:inherit;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.ssh-cshop:hover{background:#751F65;color:#FBF8F3}
+.ssh-cshop:focus-visible{outline:3px solid #E08FBC;outline-offset:2px}
