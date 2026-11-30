@@ -232,7 +232,7 @@
       {%- if m_sponge != blank -%}{%- assign m_sum = m_sum | plus: m_sponge.price -%}{%- endif -%}
       {%- assign m_jar = section.blocks.first.settings.jar -%}
       {%- assign m_slink = st.m_set_link | default: '/collections/sets' -%}
-      <article class="ssh-mt ssh-mt--set" data-name="Feelgood Set" style="--tint:rgba(117,31,101,.6);--ink:#751F65">
+      <article class="ssh-mt ssh-mt--set" data-name="Feelgood Set" style="--tint:linear-gradient(160deg,#EDDCEC 0%,#E2DEF3 100%);--ink:#751F65">
         <div class="ssh-mt__tile">
           <a class="ssh-mt__media" href="{{ m_slink }}" aria-label="Feelgood Sets ansehen">
             <img class="ssh-mt__acc ssh-mt__acc--duck" src="{{ 'soapsister-hero-badeente-rosa.png' | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
@@ -249,7 +249,7 @@
     {%- endif -%}
     {%- if m_sets and st.m_s_cross_show -%}
       {%- assign m_xlink = st.m_s_cross_link | default: '/collections/duschmousse' -%}
-      <article class="ssh-mt ssh-mt--cross" data-name="{{ st.m_s_cross_title | escape }}" style="--tint:rgba(117,31,101,.6);--ink:#751F65">
+      <article class="ssh-mt ssh-mt--cross" data-name="{{ st.m_s_cross_title | escape }}" style="--tint:linear-gradient(160deg,#EDDCEC 0%,#E2DEF3 100%);--ink:#751F65">
         <div class="ssh-mt__tile">
           <a class="ssh-mt__media" href="{{ m_xlink }}" aria-label="{{ st.m_s_cross_title | escape }} ansehen">
             <img class="ssh-mt__trio ssh-mt__trio--l" src="{{ 'soapsister-dose-coconut-freisteller.png' | file_img_url: '300x' }}" alt="" width="300" height="232" loading="lazy">
@@ -332,7 +332,7 @@
     .ssh-mt__badge{position:absolute;left:10px;top:10px;z-index:2;padding:4px 10px;border-radius:999px;background:#751F65;color:#F1F1E9;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
     .ssh-mt__price s{font-weight:400;font-size:13px;opacity:.6}
     .ssh-mt--set .ssh-mt__row{flex-direction:column;align-items:flex-start;gap:1px}
-    .ssh-mt__trio{position:absolute;height:auto;display:block;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
+    .ssh-mt__trio{position:absolute;height:auto;display:block;filter:drop-shadow(0 10px 10px rgba(29,29,27,.16))}
     .ssh-mt__trio--l{left:6%;bottom:34%;width:38%}
     .ssh-mt__trio--r{right:6%;bottom:34%;width:38%}
     .ssh-mt__trio--c{left:22%;bottom:16%;width:56%;z-index:1}
