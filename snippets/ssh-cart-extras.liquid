@@ -100,6 +100,24 @@
     {%- endunless -%}
   {%- when 'trust' -%}
     <p class="ssh-ctrust">Vegan · Handmade in Germany · Sicher bezahlen</p>
+    <script>
+      if (!window.__sshDiscOpen) {
+        window.__sshDiscOpen = true;
+        (function () {
+          var openAll = function () {
+            document.querySelectorAll('.cart-discount details').forEach(function (d) { if (!d.open) d.open = true; });
+          };
+          document.addEventListener('toggle', function (e) {
+            var d = e.target;
+            if (d && d.matches && d.matches('.cart-discount details') && !d.open) d.open = true;
+          }, true);
+          var t = null;
+          new MutationObserver(function () { clearTimeout(t); t = setTimeout(openAll, 30); }).observe(document.documentElement, { childList: true, subtree: true });
+          if (document.readyState !== 'loading') openAll(); else document.addEventListener('DOMContentLoaded', openAll);
+          setTimeout(openAll, 600);
+        })();
+      }
+    </script>
 {%- endcase -%}
 {%- if part == 'set' -%}
 <script>

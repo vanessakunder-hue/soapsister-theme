@@ -114,3 +114,8 @@ cart-items-component .cart-discount__input{min-height:46px;padding:0 18px;border
 cart-items-component .cart-discount__input:focus{outline:none;border-color:#B0478F}
 cart-items-component .cart-discount__button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#751F65;color:#FBF8F3;font-weight:600;letter-spacing:.06em}
 cart-items-component .cart-discount__pill{border-radius:999px;background:#F6E2EE;color:#751F65}
+/* Leiste legt sich über die Seite statt sie zusammenzuschieben */
+.page-wrapper--drawer-open{margin-inline-end:0!important}
+/* Rabattfeld sichtbar halten */
+cart-items-component .cart-discount .details-content{height:auto!important;max-height:none!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
+cart-items-component .cart-discount details::details-content{content-visibility:visible;block-size:auto}
