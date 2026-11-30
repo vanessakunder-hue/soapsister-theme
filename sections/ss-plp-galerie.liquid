@@ -9,7 +9,9 @@
 {%- for b in section.blocks -%}{%- if b.type == 'slide' and b.settings.product != blank -%}{%- assign first = b.settings.product -%}{%- break -%}{%- endif -%}{%- endfor -%}
 {%- assign size_opt = first.options_with_values.first -%}
 {%- assign total = section.blocks.size -%}
-<ssh-gallery class="ss-scope ssh-gal" id="SshGal-{{ section.id }}">
+{%- assign m_on = false -%}
+{%- if st.m_layout == 'raster' or st.m_layout == 'auto' and template.suffix == 'galerie' -%}{%- assign m_on = true -%}{%- endif -%}
+<ssh-gallery class="ss-scope ssh-gal{% if m_on %} ssh-gal--m{% endif %}" id="SshGal-{{ section.id }}">
   <div class="ssh-gal__intro">
     <div class="ssh-gal__head">
       <h1 class="ssh-gal__h1">{{ st.heading | default: collection.title | escape }}</h1>
@@ -106,6 +108,288 @@
   </div>
   <div class="ssh-gal__progress" aria-hidden="true"><span data-progress style="width:{{ 100.0 | divided_by: total }}%"></span></div>
 </ssh-gallery>
+{%- if m_on -%}
+{%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
+<ssh-mplp class="ss-scope ssh-mplp">
+  <div class="ssh-mplp__hero">
+    {%- if st.m_hero != blank -%}
+      {{ st.m_hero | image_url: width: 1000 | image_tag: alt: '', loading: 'eager', sizes: '100vw', widths: '500, 750, 1000' }}
+    {%- else -%}
+      <img src="{{ 'soapsister-anwendung-2-aufschaeumen.jpg' | file_img_url: '1000x' }}" alt="" width="1000" height="600">
+    {%- endif -%}
+  </div>
+  <div class="ssh-mplp__in">
+    <p class="ssh-mplp__crumb"><a href="{{ routes.root_url }}">Startseite</a> / {{ collection.title | escape }}</p>
+    <h1 class="ssh-mplp__h1">{{ st.heading | default: collection.title | escape }}</h1>
+    {%- if st.m_intro != blank -%}
+      <p class="ssh-mplp__intro">{{ st.m_intro | escape }}{%- if st.m_more != blank -%}<span data-more hidden> {{ st.m_more | escape }}</span> <button type="button" class="ssh-mplp__mbtn" data-more-btn aria-expanded="false">Mehr anzeigen</button>{%- endif -%}</p>
+    {%- endif -%}
+  </div>
+  <nav class="ssh-mplp__chips" aria-label="Kategorien">
+    {%- if st.m_chips != blank -%}
+      {%- for link in linklists[st.m_chips].links -%}
+        <a class="ssh-mplp__chip" href="{{ link.url }}"{% if link.url == collection.url or link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a class="ssh-mplp__chip" href="/collections/all">Alle Produkte</a>
+      <a class="ssh-mplp__chip" href="/collections/duschmousse"{% if collection.handle == 'duschmousse' %} aria-current="page"{% endif %}>Duschmousse</a>
+      <a class="ssh-mplp__chip" href="/collections/sets"{% if collection.handle == 'sets' %} aria-current="page"{% endif %}>Feelgood Sets</a>
+      <a class="ssh-mplp__chip" href="/collections/badeente-netzschwamm"{% if collection.handle == 'badeente-netzschwamm' %} aria-current="page"{% endif %}>Zubehör</a>
+    {%- endif -%}
+  </nav>
+  <div class="ssh-mplp__bar">
+    {%- capture m_u0 -%}{% render 'ssh-unit', v: first.variants.first %}{%- endcapture -%}
+    <span class="ssh-mplp__note" data-mnote>{% if m_u0 != blank %}Je {{ m_u0 | strip }}{% endif %}</span>
+    {%- if size_opt and size_opt.values.size > 1 -%}
+      <div class="ssh-mplp__seg" role="radiogroup" aria-label="Größe für alle Sorten">
+        {%- for v in size_opt.values -%}
+          <button type="button" role="radio" class="ssh-mplp__opt" data-size="{{ forloop.index0 }}" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ v | escape }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="ssh-mplp__grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type != 'slide' -%}{%- continue -%}{%- endif -%}
+      {%- assign c = block.settings -%}
+      {%- assign p = c.product -%}
+      {%- if p == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign v0 = p.variants.first -%}
+      {%- assign m_name = c.name | default: p.title -%}
+      {%- assign m_key = m_name | handleize -%}
+      {%- assign m_tint = c.m_tint -%}
+      {%- if m_tint == blank -%}
+        {%- case m_key -%}
+          {%- when 'lollipop' -%}{%- assign m_tint = '#F8DDEB' -%}
+          {%- when 'marshmallow' -%}{%- assign m_tint = '#DCEFFA' -%}
+          {%- else -%}{%- assign m_tint = '#E9E6DF' -%}
+        {%- endcase -%}
+      {%- endif -%}
+      {%- capture m_alt -%}Duschmousse {{ m_name }}{%- endcapture -%}
+      <article class="ssh-mt" data-name="{{ m_name | escape }}" style="--tint:{{ m_tint }};--ink:{{ c.ink }}">
+        <script type="application/json">[{%- for v in p.variants -%}{%- capture u -%}{% render 'ssh-unit', v: v %}{%- endcapture -%}{"t":{{ v.option1 | json }},"id":{{ v.id }},"p":{{ v.price | money | json }},"u":{{ u | strip | json }},"a":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+        <div class="ssh-mt__tile">
+          <a class="ssh-mt__media" href="{{ p.url }}" aria-label="{{ m_name | escape }} ansehen">
+            {%- if c.jar != blank -%}
+              {{ c.jar | image_url: width: 600 | image_tag: class: 'ssh-mt__jar', alt: m_alt, loading: 'lazy', sizes: '36vw', widths: '300, 450, 600' }}
+            {%- elsif p.featured_image -%}
+              {{ p.featured_image | image_url: width: 600 | image_tag: class: 'ssh-mt__jar', alt: m_alt, loading: 'lazy', sizes: '36vw' }}
+            {%- endif -%}
+          </a>
+          <img class="ssh-mt__pop" src="{{ m_bub }}" alt="" aria-hidden="true" width="220" height="220" loading="lazy">
+          <form action="{{ routes.cart_add_url }}" method="post" class="ssh-mt__form">
+            <input type="hidden" name="id" value="{{ v0.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="ssh-mt__add" aria-label="Duschmousse {{ m_name | escape }} {{ v0.option1 | escape }} in den Warenkorb" data-label="Duschmousse {{ m_name | escape }} {{ v0.option1 | escape }} in den Warenkorb" {% unless v0.available %}disabled{% endunless %}>
+              <svg class="bag" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              <svg class="ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="ssh-mt__info">
+          <div class="ssh-mt__row"><h2 class="ssh-mt__name"><a href="{{ p.url }}">{{ m_name | escape }}</a></h2><span class="ssh-mt__price" data-mp>{{ v0.price | money }}</span></div>
+          {%- if c.scent != blank -%}<p class="ssh-mt__scent">{{ c.scent | escape }}</p>{%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+    {%- if st.m_set_show -%}
+      {%- assign m_sp = st.m_set_product | default: all_products['feelgood-set-lollipop'] -%}
+      {%- assign m_duck = all_products['badeente-rosa'] -%}
+      {%- assign m_sponge = all_products['netzschwamm-rosa'] -%}
+      {%- assign m_sum = 0 -%}
+      {%- if first != blank -%}{%- assign m_sum = m_sum | plus: first.variants.first.price -%}{%- endif -%}
+      {%- if m_duck != blank -%}{%- assign m_sum = m_sum | plus: m_duck.price -%}{%- endif -%}
+      {%- if m_sponge != blank -%}{%- assign m_sum = m_sum | plus: m_sponge.price -%}{%- endif -%}
+      {%- assign m_jar = section.blocks.first.settings.jar -%}
+      {%- assign m_slink = st.m_set_link | default: '/collections/sets' -%}
+      <article class="ssh-mt ssh-mt--set" data-name="Feelgood Set" style="--tint:#F8DDEB;--ink:#751F65">
+        <div class="ssh-mt__tile">
+          <a class="ssh-mt__media" href="{{ m_slink }}" aria-label="Feelgood Sets ansehen">
+            <img class="ssh-mt__acc ssh-mt__acc--duck" src="{{ 'soapsister-hero-badeente-rosa.png' | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
+            {%- if m_jar != blank -%}{{ m_jar | image_url: width: 500 | image_tag: class: 'ssh-mt__jar ssh-mt__jar--set', alt: 'Feelgood Set', loading: 'lazy', sizes: '24vw' }}{%- endif -%}
+            <img class="ssh-mt__acc ssh-mt__acc--sponge" src="{{ 'soapsister-hero-netzschwamm-rosa.png' | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
+          </a>
+          <a class="ssh-mt__add ssh-mt__add--go" href="{{ m_slink }}" aria-label="Zu den Feelgood Sets"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="ssh-mt__info">
+          <div class="ssh-mt__row"><h2 class="ssh-mt__name"><a href="{{ m_slink }}">Feelgood Set</a></h2>{%- if m_sp != blank -%}<span class="ssh-mt__price">{{ m_sp.price | money }}</span>{%- endif -%}</div>
+          <p class="ssh-mt__scent">{{ st.m_set_text | escape }}{% if m_sp != blank and m_sum > m_sp.price %}, spar {{ m_sum | minus: m_sp.price | money }}{% endif %}</p>
+        </div>
+      </article>
+    {%- endif -%}
+  </div>
+  <p class="ssh-mplp__legal">Inkl. MwSt., zzgl. Versand.</p>
+  <span class="visually-hidden" aria-live="polite" data-live></span>
+  {%- if st.m_faq_q1 != blank or st.m_faq_q2 != blank or st.m_faq_q3 != blank -%}
+    <div class="ssh-mplp__faq">
+      <h2 class="ssh-mplp__h2">{{ st.m_faq_title | escape }}</h2>
+      <div class="ssh-mplp__faqlist">
+        {%- if st.m_faq_q1 != blank -%}<details><summary>{{ st.m_faq_q1 | escape }}<span aria-hidden="true">+</span></summary><p>{{ st.m_faq_a1 | escape }}</p></details>{%- endif -%}
+        {%- if st.m_faq_q2 != blank -%}<details><summary>{{ st.m_faq_q2 | escape }}<span aria-hidden="true">+</span></summary><p>{{ st.m_faq_a2 | escape }}</p></details>{%- endif -%}
+        {%- if st.m_faq_q3 != blank -%}<details><summary>{{ st.m_faq_q3 | escape }}<span aria-hidden="true">+</span></summary><p>{{ st.m_faq_a3 | escape }}</p></details>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</ssh-mplp>
+<style>
+  .ssh-mplp{display:none}
+  @media (max-width:749px){
+    .ssh-gal--m{display:none!important}
+    .ssh-mplp{display:block;color:#1D1D1B;padding-bottom:8px}
+    .ssh-mplp__hero{height:170px;overflow:hidden}
+    .ssh-mplp__hero img{width:100%;height:100%;object-fit:cover;display:block}
+    .ssh-mplp__in{padding:16px 20px 0}
+    .ssh-mplp__crumb{margin:0;font-size:14px;opacity:.7}
+    .ssh-mplp__crumb a{color:inherit;text-decoration:none}
+    .ssh-mplp__h1{margin:6px 0 0;font-family:var(--ss-display,sans-serif);font-weight:900;font-size:clamp(42px,12.4vw,64px);line-height:1;text-transform:uppercase;color:#751F65;overflow-wrap:normal;word-break:normal;hyphens:none}
+    .ssh-mplp__intro{margin:8px 0 0;font-size:17px;line-height:1.45}
+    .ssh-mplp__intro [hidden]{display:none}
+    .ssh-mplp__mbtn{border:0;background:none;padding:0;font:inherit;font-weight:600;color:#751F65;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .ssh-mplp__chips{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 4px;scrollbar-width:none}
+    .ssh-mplp__chips::-webkit-scrollbar{display:none}
+    .ssh-mplp__chip{flex:0 0 auto;display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid rgba(117,31,101,.18);color:#1D1D1B;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+    .ssh-mplp__chip[aria-current="page"]{background:#751F65;border-color:#751F65;color:#F1F1E9}
+    .ssh-mplp__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px 14px}
+    .ssh-mplp__note{font-size:14px;line-height:1.35;opacity:.75}
+    .ssh-mplp__seg{display:flex;flex:0 0 auto;padding:4px;border-radius:999px;background:#F6E2EE}
+    .ssh-mplp__opt{min-height:38px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:#751F65;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+    .ssh-mplp__opt[aria-checked="true"]{background:#751F65;color:#F1F1E9}
+    .ssh-mplp__opt:focus-visible,.ssh-mt__add:focus-visible,.ssh-mplp__chip:focus-visible{outline:3px solid #E08FBC;outline-offset:2px}
+    .ssh-mplp__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:0 20px}
+    .ssh-mt{display:flex;flex-direction:column;gap:9px;min-width:0}
+    .ssh-mt__tile{position:relative;aspect-ratio:.86;border-radius:26px;background:var(--tint);overflow:hidden}
+    .ssh-mt__media{position:absolute;inset:0;display:block}
+    .ssh-mt__jar{position:absolute;left:15%;bottom:16%;width:70%;height:auto;display:block;filter:drop-shadow(0 12px 12px rgba(29,29,27,.18));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+    .ssh-mt__media:active .ssh-mt__jar{transform:translateY(-8px) rotate(-3deg)}
+    .ssh-mt__jar--set{left:26%;width:48%;bottom:18%;z-index:1}
+    .ssh-mt__acc{position:absolute;bottom:18%;width:32%;height:auto;display:block;filter:drop-shadow(0 8px 8px rgba(117,31,101,.16))}
+    .ssh-mt__acc--duck{left:5%}
+    .ssh-mt__acc--sponge{right:5%}
+    .ssh-mt__pop{position:absolute;left:8%;top:6%;width:84%;height:auto;opacity:0;pointer-events:none;z-index:2}
+    .ssh-mt.is-pop .ssh-mt__pop{animation:sshMtPop .7s ease-out}
+    @keyframes sshMtPop{0%{opacity:0;transform:scale(.6)}35%{opacity:.95;transform:scale(1)}70%{opacity:.7;transform:scale(1.12)}100%{opacity:0;transform:scale(1.35)}}
+    .ssh-mt__form{position:absolute;right:8px;bottom:8px;margin:0;z-index:3}
+    .ssh-mt__add{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#FBF8F3;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(29,29,27,.12);transition:background .3s,color .3s}
+    .ssh-mt__add--go{position:absolute;right:8px;bottom:8px;z-index:3;text-decoration:none}
+    .ssh-mt__add .ok{display:none}
+    .ssh-mt.is-added .ssh-mt__add{background:#E08FBC;color:#751F65}
+    .ssh-mt.is-added .ssh-mt__add .bag{display:none}
+    .ssh-mt.is-added .ssh-mt__add .ok{display:block}
+    .ssh-mt__add:disabled{opacity:.5;cursor:default}
+    .ssh-mt__info{padding:0 4px}
+    .ssh-mt__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 6px}
+    .ssh-mt__name{margin:0;font-family:var(--ss-text,sans-serif);font-weight:600;font-size:18px;line-height:1.2;letter-spacing:.01em;color:var(--ink)}
+    .ssh-mt__name a{color:inherit;text-decoration:none}
+    .ssh-mt__price{font-weight:600;font-size:17px;color:var(--ink);white-space:nowrap}
+    .ssh-mt__scent{margin:3px 0 0;font-size:14px;line-height:1.3;opacity:.8}
+    .ssh-mplp__legal{margin:0;padding:14px 20px 0;font-size:13px;opacity:.7}
+    .ssh-mplp__faq{padding:40px 20px 44px}
+    .ssh-mplp__h2{margin:0 0 14px;font-family:var(--ss-display,sans-serif);font-weight:900;font-size:46px;line-height:1.05;text-transform:uppercase;color:#751F65}
+    .ssh-mplp__faqlist{border-bottom:2px solid rgba(29,29,27,.14)}
+    .ssh-mplp__faqlist details{border-top:2px solid rgba(29,29,27,.14)}
+    .ssh-mplp__faqlist summary{list-style:none;cursor:pointer;min-height:58px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:18px}
+    .ssh-mplp__faqlist summary::-webkit-details-marker{display:none}
+    .ssh-mplp__faqlist summary span{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#751F65;color:#F1F1E9;display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .25s}
+    .ssh-mplp__faqlist details[open] summary span{transform:rotate(45deg)}
+    .ssh-mplp__faqlist p{margin:0 0 16px;font-size:16px;line-height:1.5}
+  }
+  @media (prefers-reduced-motion:reduce){.ssh-mt.is-pop .ssh-mt__pop{animation:none}.ssh-mt__jar{transition:none}}
+</style>
+<script>
+  if (!customElements.get('ssh-mplp')) {
+    customElements.define('ssh-mplp', class extends HTMLElement {
+      connectedCallback() {
+        this.opts = [...this.querySelectorAll('[data-size]')];
+        this.opts.forEach((b, i) => {
+          b.addEventListener('click', () => this.pick(i));
+          b.addEventListener('keydown', (e) => {
+            const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!d) return;
+            e.preventDefault();
+            const n = (i + d + this.opts.length) % this.opts.length;
+            this.opts[n].focus();
+            this.pick(n);
+          });
+        });
+        const mb = this.querySelector('[data-more-btn]');
+        if (mb) mb.addEventListener('click', () => {
+          const m = this.querySelector('[data-more]');
+          const open = m.hidden;
+          m.hidden = !open;
+          mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+          mb.textContent = open ? 'Weniger' : 'Mehr anzeigen';
+        });
+        this.querySelectorAll('.ssh-mt__form').forEach((f) => f.addEventListener('submit', (e) => this.add(e, f)));
+        if (this.opts.length) this.pick(0);
+      }
+      pick(i) {
+        const t = this.opts[i] ? this.opts[i].textContent.trim() : null;
+        this.opts.forEach((b, k) => { b.setAttribute('aria-checked', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+        let note = '';
+        this.querySelectorAll('.ssh-mt').forEach((card) => {
+          const js = card.querySelector('script[type="application/json"]');
+          if (!js) return;
+          let vs;
+          try { vs = JSON.parse(js.textContent); } catch (e) { return; }
+          const v = vs.find((x) => x.t === t) || vs[i] || vs[0];
+          if (!v) return;
+          if (!note && v.u) note = 'Je ' + v.u;
+          card.querySelector('[data-mp]').textContent = v.p;
+          card.querySelector('input[name="id"]').value = v.id;
+          const b = card.querySelector('.ssh-mt__add');
+          const label = 'Duschmousse ' + card.dataset.name + ' ' + v.t + (v.a ? ' in den Warenkorb' : ' ausverkauft');
+          b.disabled = !v.a;
+          b.dataset.label = label;
+          b.setAttribute('aria-label', label);
+        });
+        const n = this.querySelector('[data-mnote]');
+        if (n && note) n.textContent = note;
+      }
+      add(e, f) {
+        e.preventDefault();
+        const card = f.closest('.ssh-mt');
+        const btn = f.querySelector('button');
+        const id = Number(f.querySelector('input[name="id"]').value);
+        card.classList.remove('is-pop');
+        void card.offsetWidth;
+        card.classList.add('is-pop');
+        btn.disabled = true;
+        let Ev = null;
+        let def = null;
+        let added = false;
+        const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+        import('@shopify/events')
+          .then((m) => {
+            Ev = m.CartLinesUpdateEvent;
+            def = Ev.createPromise();
+            btn.dispatchEvent(new Ev({ action: 'add', context: 'product', lines: [{ merchandiseId: String(id), quantity: 1 }], promise: def.promise }));
+          })
+          .catch(() => {})
+          .then(() => fetch(root + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [{ id: id, quantity: 1 }] }) }))
+          .then((r) => {
+            if (!r.ok) throw new Error('add failed');
+            added = true;
+            return fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then((x) => x.json());
+          })
+          .then((cart) => {
+            try { if (def) def.resolve({ cart: Ev.createCartFromAjaxResponse(cart), detail: { source: 'ssh-mplp', sourceId: 'ssh-mplp', itemCount: cart.item_count } }); } catch (err) {}
+            card.classList.add('is-added');
+            btn.disabled = false;
+            btn.setAttribute('aria-label', card.dataset.name + ' liegt im Warenkorb');
+            const live = this.querySelector('[data-live]');
+            if (live) live.textContent = 'Duschmousse ' + card.dataset.name + ' liegt im Warenkorb.';
+            setTimeout(() => { card.classList.remove('is-added'); btn.setAttribute('aria-label', btn.dataset.label || ''); }, 2600);
+          })
+          .catch((err) => {
+            try { if (def) def.reject(err); } catch (x) {}
+            btn.disabled = false;
+            if (!added) f.submit();
+          });
+      }
+    });
+  }
+</script>
+{%- endif -%}
 
 <style>
   .ssh-gal{display:block;background:var(--color-background,#F1F1E9);color:#1D1D1B;padding-bottom:110px;overflow:hidden;--gh:480px;--plum:#751F65}
@@ -266,7 +550,24 @@
   "class": "ssh-gal-section",
   "settings": [
     { "type": "text", "id": "heading", "label": "Überschrift (leer = Name der Kollektion)", "default": "Duschmousse." },
-    { "type": "text", "id": "text", "label": "Text", "default": "Drei Düfte, luftig aufgeschlagen. Klick dich durch." }
+    { "type": "text", "id": "text", "label": "Text", "default": "Drei Düfte, luftig aufgeschlagen. Klick dich durch." },
+    { "type": "header", "content": "Mobil: Raster" },
+    { "type": "select", "id": "m_layout", "label": "Mobile Ansicht", "options": [{ "value": "auto", "label": "Automatisch (Raster auf der Duschmousse-Vorlage)" }, { "value": "raster", "label": "Raster mit Karten" }, { "value": "off", "label": "Galerie wie Desktop" }], "default": "auto" },
+    { "type": "image_picker", "id": "m_hero", "label": "Bildstreifen oben", "info": "Leer = Schaumbild aus Dateien" },
+    { "type": "text", "id": "m_intro", "label": "Intro", "default": "Luftig aufgeschlagen, mit Aloe Vera und Mandelöl." },
+    { "type": "textarea", "id": "m_more", "label": "Intro: Mehr anzeigen", "default": "Zu 96 % aus natürlichen Inhaltsstoffen, vegan und ohne Silikone, Parabene und Sulfate. In drei Düften: Lollipop, Coconut und Marshmallow, jeweils in 250 g und 75 g." },
+    { "type": "link_list", "id": "m_chips", "label": "Kategorie-Chips", "info": "Leer = Alle Produkte, Duschmousse, Feelgood Sets, Zubehör" },
+    { "type": "checkbox", "id": "m_set_show", "label": "Set-Karte zeigen", "default": true },
+    { "type": "product", "id": "m_set_product", "label": "Set-Produkt für den Preis", "info": "Leer = Feelgood Set Lollipop" },
+    { "type": "text", "id": "m_set_text", "label": "Set-Karte Text", "default": "Mit Schwamm und Ente" },
+    { "type": "url", "id": "m_set_link", "label": "Set-Karte Link", "info": "Leer = Kategorie Feelgood Sets" },
+    { "type": "text", "id": "m_faq_title", "label": "FAQ Überschrift", "default": "Gut zu wissen." },
+    { "type": "text", "id": "m_faq_q1", "label": "Frage 1", "default": "Welche Größe passt zu mir?" },
+    { "type": "textarea", "id": "m_faq_a1", "label": "Antwort 1", "default": "Die 250 g sind für den Alltag, die 75 g zum Ausprobieren oder für unterwegs." },
+    { "type": "text", "id": "m_faq_q2", "label": "Frage 2", "default": "Was ist drin?" },
+    { "type": "textarea", "id": "m_faq_a2", "label": "Antwort 2", "default": "Unter anderem Glycerin, Aloe Vera und Mandelöl. Zu 96 % aus natürlichen Inhaltsstoffen, vegan und ohne Silikone, Parabene und Sulfate." },
+    { "type": "text", "id": "m_faq_q3", "label": "Frage 3", "default": "Wie benutze ich das Duschmousse?" },
+    { "type": "textarea", "id": "m_faq_a3", "label": "Antwort 3", "default": "Nimm eine Fingerspitze Mousse aus dem Tiegel, schäum sie mit dem nassen Netzschwamm auf und spül den Schaum gründlich ab." }
   ],
   "blocks": [
     {
@@ -282,7 +583,8 @@
         { "type": "select", "id": "focus", "label": "Bildausschnitt", "options": [{ "value": "object-position:50% 50%", "label": "Mitte" }, { "value": "object-position:50% 20%", "label": "Oben" }, { "value": "object-position:50% 80%", "label": "Unten" }], "default": "object-position:50% 50%" },
         { "type": "image_picker", "id": "jar", "label": "Freigestellte Dose" },
         { "type": "color", "id": "ink", "label": "Farbe Name und Preis", "default": "#751F65" },
-        { "type": "color", "id": "button", "label": "Farbe Button", "default": "#751F65" }
+        { "type": "color", "id": "button", "label": "Farbe Button", "default": "#751F65" },
+        { "type": "color", "id": "m_tint", "label": "Kachelfarbe (Mobil-Raster)", "info": "Leer = helles Rosa, Blau oder Creme je Sorte" }
       ]
     },
     {
