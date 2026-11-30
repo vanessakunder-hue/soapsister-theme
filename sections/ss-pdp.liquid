@@ -98,10 +98,11 @@
               <li><span class="ssh-pdp__chk" aria-hidden="true" style="--rot:{{ forloop.index0 | times: 90 }}deg"><img src="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" alt="" width="28" height="28" loading="lazy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>{{ u | strip | escape }}</li>
             {%- endfor -%}
           </ul>
+          <p class="ssh-pdp__uline">{%- for u in usps limit: 3 -%}{{ u | strip | escape }}{%- unless forloop.last -%}<span aria-hidden="true"> · </span>{%- endunless -%}{%- endfor -%}</p>
         {%- endif -%}
 
         <div class="ssh-pdp__pricerow">
-          <div class="ssh-pdp__price" aria-live="polite"><span class="ssh-pdp__amount" data-price>{{ sel.price | money }}</span><span class="ssh-pdp__base"><span data-unit>{% render 'ssh-unit', v: sel %}</span> · inkl. MwSt., zzgl. Versand</span></div>
+          <div class="ssh-pdp__price" aria-live="polite"><span class="ssh-pdp__amount" data-price>{{ sel.price | money }}</span><span class="ssh-pdp__base"><span data-unit>{% render 'ssh-unit', v: sel %}</span><span class="ssh-pdp__sep"> · </span>inkl. MwSt., zzgl. Versand</span></div>
           {%- if st.nl_label != blank -%}
             <a class="ssh-pdp__nl" href="{{ st.nl_link | default: '#newsletter' }}"><span>{{ st.nl_badge | escape }}</span>{{ st.nl_label | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           {%- endif -%}
@@ -119,7 +120,7 @@
                   <label class="ssh-pdp__size">
                     <input type="radio" name="ssh-pdp-size" value="{{ v.id }}" data-price="{{ v.price | money | escape }}" data-unit="{% render 'ssh-unit', v: v %}" data-ok="{{ v.available }}" data-first="{{ forloop.first }}" {% if v.id == sel.id %}checked{% endif %}>
                     <span class="ssh-pdp__size-box">
-                      <span class="ssh-pdp__size-t">{{ v.title | escape }}</span>
+                      <span class="ssh-pdp__size-t">{{ v.title | escape }}</span><span class="ssh-pdp__size-p">{{ v.price | money }}</span><span class="ssh-pdp__size-u">{%- capture su -%}{% render 'ssh-unit', v: v %}{%- endcapture -%}{{ su | strip | split: ' · ' | last }}</span>
                       <span class="ssh-pdp__size-h">{%- if forloop.first -%}{%- if v.unit_price -%}{{ v.unit_price | money }}/{{ v.unit_price_measurement.reference_unit }} · {% endif -%}{{ st.hint_first | escape }}{%- else -%}{{ st.hint_other | escape }}{%- endif -%}</span>
                     </span>
                   </label>
@@ -158,7 +159,7 @@
                 {%- if c.duck.featured_image -%}{{ c.duck.featured_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy', height: 52 }}{%- endif -%}
                 {%- if c.sponge.featured_image -%}{{ c.sponge.featured_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy', height: 50 }}{%- endif -%}
               </span>
-              <span class="ssh-pdp__settext"><b>{{ st.set_opt_title | escape }}</b><span>+ {{ c.set_items | default: 'Netzschwamm und Badeente' | escape }}{% if save > 0 %} · du sparst {{ save | money }}{% endif %}</span></span>
+              <span class="ssh-pdp__settext"><b>{{ st.set_opt_title | escape }}</b><span class="ssh-pdp__set-m">mit Netzschwamm &amp; Badeente</span><span>+ {{ c.set_items | default: 'Netzschwamm und Badeente' | escape }}{% if save > 0 %} · du sparst {{ save | money }}{% endif %}</span></span>
               <span class="ssh-pdp__setplus">+ {{ extra | money }}</span>
             </label>
           {%- endif -%}
