@@ -66,21 +66,19 @@
   .ssh-sec .ssh-stop__t{font-size:11px;gap:2px;padding:10px;letter-spacing:.1em}
   .ssh-sec .ssh-stop__t svg{width:12px;height:12px}
 }
-/* Mobile Kategorieseiten: Kopf als Bildkarte mit Text im Bild, Kategorien als Pillen-Leiste (30.11.2026) */
+/* Mobile Kategorieseiten: Kopf als Bildkarte, Text zentriert im Bild (30.11.2026) */
 @media (max-width:749px){
   .ssh-mplp{position:relative}
-  .ssh-mplp .ssh-mplp__hero{position:relative;height:340px;margin:10px 20px 0;border-radius:28px;overflow:hidden;background:#F6E2EE}
-  .ssh-mplp .ssh-mplp__hero img{position:absolute;top:0;left:0;width:100%;height:72%!important}
-  .ssh-mplp .ssh-mplp__hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,226,238,0) 34%,rgba(246,226,238,.82) 60%,#F6E2EE 72%);pointer-events:none}
+  .ssh-mplp .ssh-mplp__hero{position:relative;height:320px;margin:10px 20px 0;border-radius:28px;overflow:hidden;background:#751F65}
+  .ssh-mplp .ssh-mplp__hero img{position:absolute;inset:0;width:100%;height:100%!important}
+  .ssh-mplp .ssh-mplp__hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 62% at 50% 54%,rgba(74,18,64,.56) 0%,rgba(74,18,64,.34) 62%,rgba(74,18,64,.14) 100%);pointer-events:none}
   .ssh-mplp .ssh-mplp__crumb{display:none}
-  .ssh-mplp .ssh-mplp__in{position:absolute;z-index:1;left:20px;right:20px;top:10px;height:340px;padding:0 22px 22px;display:flex;flex-direction:column;justify-content:flex-end;color:#4A1240;pointer-events:none}
+  .ssh-mplp .ssh-mplp__in{position:absolute;z-index:1;left:20px;right:20px;top:10px;height:320px;padding:0 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#FBF8F3;pointer-events:none}
   .ssh-mplp .ssh-mplp__in a,.ssh-mplp .ssh-mplp__in button{pointer-events:auto}
-  .ssh-mplp .ssh-mplp__h1{margin:0;font-size:clamp(38px,11vw,52px);line-height:1;color:#751F65}
-  .ssh-mplp .ssh-mplp__intro{margin:10px 0 0;font-size:15px;line-height:1.5;max-width:34ch;color:#4A1240}
-  .ssh-mplp .ssh-mplp__mbtn{color:#751F65;text-decoration-color:#E08FBC}
-  .ssh-mplp .ssh-mplp__chips{margin:18px 20px 0;padding:4px;gap:2px;border-radius:999px;background:#F6E2EE}
-  .ssh-mplp .ssh-mplp__chip{min-height:42px;padding:0 16px;border:0;background:transparent;color:#4A1240}
-  .ssh-mplp .ssh-mplp__chip[aria-current="page"]{background:#751F65;color:#F1F1E9}
+  .ssh-mplp .ssh-mplp__h1{margin:0;font-size:clamp(40px,11.5vw,56px);line-height:1;color:#FBF8F3;text-shadow:0 2px 20px rgba(58,14,50,.3)}
+  .ssh-mplp .ssh-mplp__intro{margin:12px auto 0;font-size:15px;line-height:1.5;max-width:30ch;color:#FBF8F3}
+  .ssh-mplp .ssh-mplp__mbtn{display:block;margin:8px auto 0;color:#FBF8F3;text-decoration-color:rgba(251,248,243,.75)}
+  .ssh-mplp .ssh-mplp__chips{padding-top:20px}
   .ssh-mplp .ssh-mplp__bar{padding-top:20px}
   .ssh-mplp .ssh-alle__count{padding-top:20px}
 }
