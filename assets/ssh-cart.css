@@ -132,3 +132,23 @@ cart-items-component .cart__checkout-button .ssh-lock{flex:0 0 auto}
 cart-items-component .cart__ctas{margin-bottom:0;padding-bottom:0}
 .ssh-cshop{margin-top:-4px}
 #cart-drawer .ssh-cshop{margin-top:-8px}
+/* Konto-Fenster (shopify-account) im Soapsister-Stil */
+.account-button shopify-account,shopify-account{
+  --shopify-account-color-accent:#751F65!important;
+  --shopify-account-color-accent-text:#FBF8F3!important;
+  --shopify-account-color-background:#FBEFF5!important;
+  --shopify-account-color-text:#1D1D1B!important;
+  --shopify-account-color-text-subdued:#6E5A69!important;
+  --shopify-account-color-control-background:#FBF8F3!important;
+  --shopify-account-color-control-text:#1D1D1B!important;
+  --shopify-account-color-shadow:rgba(117,31,101,.18)!important;
+  --shopify-account-font-heading-weight:900!important;
+  --shopify-account-font-heading-transform:uppercase!important;
+  --shopify-account-radius-base:28px!important;
+  --shopify-account-radius-dialog:28px!important;
+  --shopify-account-radius-input:999px!important;
+  --shopify-account-radius-button:999px!important;
+  --shopify-account-radius-button-small:999px!important;
+  --shopify-account-signed-in-avatar-color-background:#751F65!important;
+  --shopify-account-signed-in-avatar-color-text:#FBF8F3!important;
+}
