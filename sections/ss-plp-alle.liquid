@@ -34,7 +34,6 @@
   </div>
   <p class="ssh-mplp__note ssh-alle__count" data-count aria-live="polite"></p>
   <div class="ssh-mplp__grid">
-    {%- paginate collection.products by 50 -%}
     {%- assign m_order = 'm,s,z' | split: ',' -%}
     {%- assign m_cols = 'rosa,weiss,blau' | split: ',' -%}
     {%- for m_pass in m_order -%}{%- for c_pass in m_cols -%}
@@ -131,7 +130,6 @@
         </article>
       {%- endfor -%}
     {%- endfor -%}{%- endfor -%}
-    {%- endpaginate -%}
   </div>
   <p class="ssh-mplp__legal">Inkl. MwSt., zzgl. Versand.</p>
   <span class="visually-hidden" aria-live="polite" data-live></span>
