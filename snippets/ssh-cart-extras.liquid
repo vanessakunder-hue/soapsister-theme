@@ -17,6 +17,7 @@
       </div>
     {%- endif -%}
   {%- when 'set' -%}
+    {%- assign ssh_shown = false -%}
     {%- for item in cart.items -%}
       {%- unless item.product.handle contains 'duschmousse-' -%}{%- continue -%}{%- endunless -%}
       {%- unless item.variant.title contains '250' -%}{%- continue -%}{%- endunless -%}
@@ -51,8 +52,52 @@
         <button type="button" class="ssh-cset__btn" data-ssh-setup data-line="{{ item.key }}" data-qty="{{ item.quantity }}" data-set="{{ ssh_sp.selected_or_first_available_variant.id }}">Zum Set wechseln · + {{ ssh_extra | money }}</button>
         <p class="ssh-cset__note">Ersetzt ein Duschmousse 250 g durch das {{ ssh_sp.title | escape }}.</p>
       </div>
+      {%- assign ssh_shown = true -%}
       {%- break -%}
     {%- endfor -%}
+    {%- unless ssh_shown -%}
+      {%- assign ssh_has_set = false -%}
+      {%- assign ssh_in = '' -%}
+      {%- for item in cart.items -%}
+        {%- assign h = item.product.handle -%}
+        {%- if h contains 'feelgood-set' -%}{%- assign ssh_has_set = true -%}{%- endif -%}
+        {%- if h contains 'lollipop' -%}{%- assign ssh_in = ssh_in | append: ',lollipop' -%}{%- endif -%}
+        {%- if h contains 'coconut' -%}{%- assign ssh_in = ssh_in | append: ',coconut' -%}{%- endif -%}
+        {%- if h contains 'marshmallow' -%}{%- assign ssh_in = ssh_in | append: ',marshmallow' -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if ssh_has_set -%}
+        {%- capture ssh_rows -%}
+          {%- assign ssh_keys = 'lollipop,coconut,marshmallow' | split: ',' -%}
+          {%- for k in ssh_keys -%}
+            {%- if ssh_in contains k -%}{%- continue -%}{%- endif -%}
+            {%- assign ssh_hm = 'duschmousse-' | append: k -%}
+            {%- assign ssh_p = all_products[ssh_hm] -%}
+            {%- if ssh_p == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign ssh_v = ssh_p.variants.last -%}
+            {%- for v in ssh_p.variants -%}{%- if v.title contains '75' -%}{%- assign ssh_v = v -%}{%- endif -%}{%- endfor -%}
+            {%- unless ssh_v.available -%}{%- continue -%}{%- endunless -%}
+            {%- case k -%}
+              {%- when 'lollipop' -%}{%- assign ssh_tint = '#F6E2EE' -%}{%- assign ssh_ink = '#751F65' -%}{%- assign ssh_sc = 'Orange und Granatapfel' -%}{%- assign ssh_jar = 'soapsister-dose-lollipop-freisteller-v2.png' -%}{%- assign ssh_nm = 'Lollipop' -%}
+              {%- when 'marshmallow' -%}{%- assign ssh_tint = '#E1F0F8' -%}{%- assign ssh_ink = '#1D3F52' -%}{%- assign ssh_sc = 'Buttermilch' -%}{%- assign ssh_jar = 'soapsister-dose-marshmallow-freisteller.png' -%}{%- assign ssh_nm = 'Marshmallow' -%}
+              {%- else -%}{%- assign ssh_tint = '#EDEBE5' -%}{%- assign ssh_ink = '#1D1D1B' -%}{%- assign ssh_sc = 'Kokos' -%}{%- assign ssh_jar = 'soapsister-dose-coconut-freisteller.png' -%}{%- assign ssh_nm = 'Coconut' -%}
+            {%- endcase -%}
+            {%- capture ssh_u -%}{% render 'ssh-unit', v: ssh_v %}{%- endcapture -%}
+            <li class="ssh-cups__row" style="--tint:{{ ssh_tint }};--ink:{{ ssh_ink }}">
+              <span class="ssh-cups__c" aria-hidden="true"><img src="{{ ssh_jar | file_img_url: '160x' }}" alt="" width="46" height="36" loading="lazy"></span>
+              <span class="ssh-cups__t"><b>{{ ssh_nm }}</b><span>{{ ssh_sc }} · {{ ssh_u | strip }}</span></span>
+              <span class="ssh-cups__p">{{ ssh_v.price | money }}</span>
+              <button type="button" class="ssh-cups__add" data-ssh-add data-variant="{{ ssh_v.id }}" aria-label="Duschmousse {{ ssh_nm }} {{ ssh_v.title | escape }} hinzufügen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </li>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if ssh_rows != blank -%}
+          <div class="ssh-cups">
+            <div class="ssh-cups__head"><b>Noch ein Duft dazu?</b><span>Zum Ausprobieren in 75 g</span></div>
+            <ul class="ssh-cups__list">{{ ssh_rows }}</ul>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endunless -%}
   {%- when 'trust' -%}
     <p class="ssh-ctrust">Vegan · Handmade in Germany · Sicher bezahlen</p>
 {%- endcase -%}
@@ -60,7 +105,37 @@
 <script>
   if (!window.__sshCartSet) {
     window.__sshCartSet = true;
+    var sshAdd = async function (a) {
+      a.disabled = true;
+      a.classList.add('is-busy');
+      var comp = a.closest('cart-items-component') || document.querySelector('cart-items-component');
+      var sid = comp && comp.dataset ? comp.dataset.sectionId : null;
+      var root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+      var json = { 'Content-Type': 'application/json', Accept: 'application/json' };
+      try {
+        var body = { items: [{ id: Number(a.dataset.variant), quantity: 1 }] };
+        if (sid) { body.sections = sid; body.sections_url = window.location.pathname; }
+        var r = await fetch(root + 'cart/add.js', { method: 'POST', headers: json, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error('add');
+        var data = await r.json();
+        var cart = await (await fetch(root + 'cart.js', { headers: { Accept: 'application/json' } })).json();
+        var done = false;
+        try {
+          var m = await import('@shopify/events');
+          var Ev = m.CartLinesUpdateEvent;
+          var d = Ev.createPromise();
+          document.dispatchEvent(new Ev({ action: 'add', context: 'product', lines: [{ merchandiseId: String(a.dataset.variant), quantity: 1 }], promise: d.promise }));
+          d.resolve({ cart: Ev.createCartFromAjaxResponse(cart), detail: { source: 'ssh-cups', sections: data.sections, itemCount: cart.item_count } });
+          done = !!(data.sections && sid);
+        } catch (x) {}
+        if (!done) window.location.reload();
+      } catch (err) {
+        window.location.reload();
+      }
+    };
     document.addEventListener('click', async function (e) {
+      var a = e.target.closest && e.target.closest('[data-ssh-add]');
+      if (a && !a.disabled) { e.preventDefault(); sshAdd(a); return; }
       var b = e.target.closest && e.target.closest('[data-ssh-setup]');
       if (!b || b.disabled) return;
       e.preventDefault();
