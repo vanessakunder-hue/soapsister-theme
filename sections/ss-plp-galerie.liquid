@@ -10,7 +10,9 @@
 {%- assign size_opt = first.options_with_values.first -%}
 {%- assign total = section.blocks.size -%}
 {%- assign m_on = false -%}
-{%- if st.m_layout == 'raster' or st.m_layout == 'auto' and template.suffix == 'galerie' -%}{%- assign m_on = true -%}{%- endif -%}
+{%- assign m_auto = false -%}{%- if template.suffix == 'galerie' or template.suffix == 'set-galerie' -%}{%- assign m_auto = true -%}{%- endif -%}
+{%- if st.m_layout == 'raster' or st.m_layout == 'auto' and m_auto -%}{%- assign m_on = true -%}{%- endif -%}
+{%- assign m_sets = false -%}{%- if template.suffix contains 'set' -%}{%- assign m_sets = true -%}{%- endif -%}
 <ssh-gallery class="ss-scope ssh-gal{% if m_on %} ssh-gal--m{% endif %}" id="SshGal-{{ section.id }}">
   <div class="ssh-gal__intro">
     <div class="ssh-gal__head">
@@ -110,19 +112,26 @@
 </ssh-gallery>
 {%- if m_on -%}
 {%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
+{%- if m_sets -%}
+  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'soapsister-anwendung-1-nehmen.jpg' -%}
+  {%- assign m_q1 = st.m_s_q1 -%}{%- assign m_a1 = st.m_s_a1 -%}{%- assign m_q2 = st.m_s_q2 -%}{%- assign m_a2 = st.m_s_a2 -%}{%- assign m_q3 = st.m_s_q3 -%}{%- assign m_a3 = st.m_s_a3 -%}
+{%- else -%}
+  {%- assign m_i = st.m_intro -%}{%- assign m_m = st.m_more -%}{%- assign m_hfile = 'soapsister-anwendung-2-aufschaeumen.jpg' -%}
+  {%- assign m_q1 = st.m_faq_q1 -%}{%- assign m_a1 = st.m_faq_a1 -%}{%- assign m_q2 = st.m_faq_q2 -%}{%- assign m_a2 = st.m_faq_a2 -%}{%- assign m_q3 = st.m_faq_q3 -%}{%- assign m_a3 = st.m_faq_a3 -%}
+{%- endif -%}
 <ssh-mplp class="ss-scope ssh-mplp">
   <div class="ssh-mplp__hero">
     {%- if st.m_hero != blank -%}
       {{ st.m_hero | image_url: width: 1000 | image_tag: alt: '', loading: 'eager', sizes: '100vw', widths: '500, 750, 1000' }}
     {%- else -%}
-      <img src="{{ 'soapsister-anwendung-2-aufschaeumen.jpg' | file_img_url: '1000x' }}" alt="" width="1000" height="600">
+      <img src="{{ m_hfile | file_img_url: '1000x' }}" alt="" width="1000" height="600">
     {%- endif -%}
   </div>
   <div class="ssh-mplp__in">
     <p class="ssh-mplp__crumb"><a href="{{ routes.root_url }}">Startseite</a> / {{ collection.title | escape }}</p>
     <h1 class="ssh-mplp__h1">{{ st.heading | default: collection.title | escape }}</h1>
-    {%- if st.m_intro != blank -%}
-      <p class="ssh-mplp__intro">{{ st.m_intro | escape }}{%- if st.m_more != blank -%}<span data-more hidden> {{ st.m_more | escape }}</span> <button type="button" class="ssh-mplp__mbtn" data-more-btn aria-expanded="false">Mehr anzeigen</button>{%- endif -%}</p>
+    {%- if m_i != blank -%}
+      <p class="ssh-mplp__intro">{{ m_i | escape }}{%- if m_m != blank -%}<span data-more hidden> {{ m_m | escape }}</span> <button type="button" class="ssh-mplp__mbtn" data-more-btn aria-expanded="false">Mehr anzeigen</button>{%- endif -%}</p>
     {%- endif -%}
   </div>
   <nav class="ssh-mplp__chips" aria-label="Kategorien">
@@ -139,7 +148,12 @@
   </nav>
   <div class="ssh-mplp__bar">
     {%- capture m_u0 -%}{% render 'ssh-unit', v: first.variants.first %}{%- endcapture -%}
-    <span class="ssh-mplp__note" data-mnote>{% if m_u0 != blank %}Je {{ m_u0 | strip }}{% endif %}</span>
+    {%- if m_sets -%}
+      {%- assign m_cnt = 0 -%}{%- for b in section.blocks -%}{%- if b.type == 'slide' and b.settings.product != blank -%}{%- assign m_cnt = m_cnt | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      <span class="ssh-mplp__note">{{ m_cnt }} Sets</span><span class="ssh-mplp__note">Vegan · Handmade in Germany</span>
+    {%- else -%}
+      <span class="ssh-mplp__note" data-mnote>{% if m_u0 != blank %}Je {{ m_u0 | strip }}{% endif %}</span>
+    {%- endif -%}
     {%- if size_opt and size_opt.values.size > 1 -%}
       <div class="ssh-mplp__seg" role="radiogroup" aria-label="Größe für alle Sorten">
         {%- for v in size_opt.values -%}
@@ -165,12 +179,28 @@
           {%- else -%}{%- assign m_tint = '#E9E6DF' -%}
         {%- endcase -%}
       {%- endif -%}
-      {%- capture m_alt -%}Duschmousse {{ m_name }}{%- endcapture -%}
-      <article class="ssh-mt" data-name="{{ m_name | escape }}" style="--tint:{{ m_tint }};--ink:{{ c.ink }}">
+      {%- if m_sets -%}{%- assign m_pre = 'Feelgood Set' -%}{%- else -%}{%- assign m_pre = 'Duschmousse' -%}{%- endif -%}
+      {%- capture m_alt -%}{{ m_pre }} {{ m_name }}{%- endcapture -%}
+      <article class="ssh-mt{% if m_sets %} ssh-mt--set{% endif %}" data-name="{{ m_name | escape }}" data-prefix="{{ m_pre }}" style="--tint:{{ m_tint }};--ink:{{ c.ink }}">
         <script type="application/json">[{%- for v in p.variants -%}{%- capture u -%}{% render 'ssh-unit', v: v %}{%- endcapture -%}{"t":{{ v.option1 | json }},"id":{{ v.id }},"p":{{ v.price | money | json }},"u":{{ u | strip | json }},"a":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
         <div class="ssh-mt__tile">
-          <a class="ssh-mt__media" href="{{ p.url }}" aria-label="{{ m_name | escape }} ansehen">
-            {%- if c.jar != blank -%}
+          <a class="ssh-mt__media" href="{{ p.url }}" aria-label="{{ m_pre }} {{ m_name | escape }} ansehen">
+            {%- if m_sets -%}
+              {%- case m_key -%}{%- when 'coconut' -%}{%- assign m_col = 'weiss' -%}{%- when 'marshmallow' -%}{%- assign m_col = 'blau' -%}{%- else -%}{%- assign m_col = 'rosa' -%}{%- endcase -%}
+              {%- assign m_jf = 'soapsister-dose-' | append: m_key | append: '-freisteller.png' -%}
+              {%- if m_key == 'lollipop' -%}{%- assign m_jf = 'soapsister-dose-lollipop-freisteller-v2.png' -%}{%- endif -%}
+              {%- assign m_duckf = 'soapsister-hero-badeente-' | append: m_col | append: '.png' -%}
+              {%- assign m_spf = 'soapsister-hero-netzschwamm-' | append: m_col | append: '.png' -%}
+              {%- assign m_hm = 'duschmousse-' | append: m_key -%}{%- assign m_hd = 'badeente-' | append: m_col -%}{%- assign m_hs = 'netzschwamm-' | append: m_col -%}
+              {%- assign m_ssum = 0 -%}
+              {%- if all_products[m_hm] != blank -%}{%- assign m_ssum = m_ssum | plus: all_products[m_hm].variants.first.price -%}{%- endif -%}
+              {%- if all_products[m_hd] != blank -%}{%- assign m_ssum = m_ssum | plus: all_products[m_hd].price -%}{%- endif -%}
+              {%- if all_products[m_hs] != blank -%}{%- assign m_ssum = m_ssum | plus: all_products[m_hs].price -%}{%- endif -%}
+              {%- if m_ssum > v0.price -%}<span class="ssh-mt__badge">Spar {{ m_ssum | minus: v0.price | money }}</span>{%- endif -%}
+              <img class="ssh-mt__acc ssh-mt__acc--duck" src="{{ m_duckf | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
+              <img class="ssh-mt__jar ssh-mt__jar--set" src="{{ m_jf | file_img_url: '500x' }}" alt="{{ m_alt | escape }}" width="500" height="390" loading="lazy">
+              <img class="ssh-mt__acc ssh-mt__acc--sponge" src="{{ m_spf | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
+            {%- elsif c.jar != blank -%}
               {{ c.jar | image_url: width: 600 | image_tag: class: 'ssh-mt__jar', alt: m_alt, loading: 'lazy', sizes: '36vw', widths: '300, 450, 600' }}
             {%- elsif p.featured_image -%}
               {{ p.featured_image | image_url: width: 600 | image_tag: class: 'ssh-mt__jar', alt: m_alt, loading: 'lazy', sizes: '36vw' }}
@@ -180,19 +210,19 @@
           <form action="{{ routes.cart_add_url }}" method="post" class="ssh-mt__form">
             <input type="hidden" name="id" value="{{ v0.id }}">
             <input type="hidden" name="quantity" value="1">
-            <button type="submit" class="ssh-mt__add" aria-label="Duschmousse {{ m_name | escape }} {{ v0.option1 | escape }} in den Warenkorb" data-label="Duschmousse {{ m_name | escape }} {{ v0.option1 | escape }} in den Warenkorb" {% unless v0.available %}disabled{% endunless %}>
+            <button type="submit" class="ssh-mt__add" aria-label="{{ m_pre }} {{ m_name | escape }}{% if v0.title != 'Default Title' %} {{ v0.option1 | escape }}{% endif %} in den Warenkorb" data-label="{{ m_pre }} {{ m_name | escape }}{% if v0.title != 'Default Title' %} {{ v0.option1 | escape }}{% endif %} in den Warenkorb" {% unless v0.available %}disabled{% endunless %}>
               <svg class="bag" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
               <svg class="ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
             </button>
           </form>
         </div>
         <div class="ssh-mt__info">
-          <div class="ssh-mt__row"><h2 class="ssh-mt__name"><a href="{{ p.url }}">{{ m_name | escape }}</a></h2><span class="ssh-mt__price" data-mp>{{ v0.price | money }}</span></div>
-          {%- if c.scent != blank -%}<p class="ssh-mt__scent">{{ c.scent | escape }}</p>{%- endif -%}
+          <div class="ssh-mt__row"><h2 class="ssh-mt__name"><a href="{{ p.url }}">{% if m_sets %}Set {% endif %}{{ m_name | escape }}</a></h2><span class="ssh-mt__price"><span data-mp>{{ v0.price | money }}</span>{% if m_sets and m_ssum > v0.price %} <s>{{ m_ssum | money }}</s>{% endif %}</span></div>
+          {%- if c.subline != blank -%}<p class="ssh-mt__scent">{{ c.subline | escape }}</p>{%- elsif c.scent != blank -%}<p class="ssh-mt__scent">{{ c.scent | escape }}</p>{%- endif -%}
         </div>
       </article>
     {%- endfor -%}
-    {%- if st.m_set_show -%}
+    {%- if st.m_set_show and m_sets == false -%}
       {%- assign m_sp = st.m_set_product | default: all_products['feelgood-set-lollipop'] -%}
       {%- assign m_duck = all_products['badeente-rosa'] -%}
       {%- assign m_sponge = all_products['netzschwamm-rosa'] -%}
@@ -217,16 +247,33 @@
         </div>
       </article>
     {%- endif -%}
+    {%- if m_sets and st.m_s_cross_show -%}
+      {%- assign m_xlink = st.m_s_cross_link | default: '/collections/duschmousse' -%}
+      <article class="ssh-mt ssh-mt--cross" data-name="{{ st.m_s_cross_title | escape }}" style="--tint:#751F65;--ink:#751F65">
+        <div class="ssh-mt__tile">
+          <a class="ssh-mt__media" href="{{ m_xlink }}" aria-label="{{ st.m_s_cross_title | escape }} ansehen">
+            <img class="ssh-mt__trio ssh-mt__trio--l" src="{{ 'soapsister-dose-coconut-freisteller.png' | file_img_url: '300x' }}" alt="" width="300" height="232" loading="lazy">
+            <img class="ssh-mt__trio ssh-mt__trio--r" src="{{ 'soapsister-dose-marshmallow-freisteller.png' | file_img_url: '300x' }}" alt="" width="300" height="235" loading="lazy">
+            <img class="ssh-mt__trio ssh-mt__trio--c" src="{{ 'soapsister-dose-lollipop-freisteller-v2.png' | file_img_url: '400x' }}" alt="" width="400" height="321" loading="lazy">
+          </a>
+          <a class="ssh-mt__add ssh-mt__add--go" href="{{ m_xlink }}" aria-label="{{ st.m_s_cross_title | escape }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="ssh-mt__info">
+          <div class="ssh-mt__row"><h2 class="ssh-mt__name"><a href="{{ m_xlink }}">{{ st.m_s_cross_title | escape }}</a></h2></div>
+          {%- if st.m_s_cross_text != blank -%}<p class="ssh-mt__scent">{{ st.m_s_cross_text | escape }}</p>{%- endif -%}
+        </div>
+      </article>
+    {%- endif -%}
   </div>
   <p class="ssh-mplp__legal">Inkl. MwSt., zzgl. Versand.</p>
   <span class="visually-hidden" aria-live="polite" data-live></span>
-  {%- if st.m_faq_q1 != blank or st.m_faq_q2 != blank or st.m_faq_q3 != blank -%}
+  {%- if m_q1 != blank or m_q2 != blank or m_q3 != blank -%}
     <div class="ssh-mplp__faq">
       <h2 class="ssh-mplp__h2">{{ st.m_faq_title | escape }}</h2>
       <div class="ssh-mplp__faqlist">
-        {%- if st.m_faq_q1 != blank -%}<details><summary>{{ st.m_faq_q1 | escape }}<span aria-hidden="true">+</span></summary><p>{{ st.m_faq_a1 | escape }}</p></details>{%- endif -%}
-        {%- if st.m_faq_q2 != blank -%}<details><summary>{{ st.m_faq_q2 | escape }}<span aria-hidden="true">+</span></summary><p>{{ st.m_faq_a2 | escape }}</p></details>{%- endif -%}
-        {%- if st.m_faq_q3 != blank -%}<details><summary>{{ st.m_faq_q3 | escape }}<span aria-hidden="true">+</span></summary><p>{{ st.m_faq_a3 | escape }}</p></details>{%- endif -%}
+        {%- if m_q1 != blank -%}<details><summary>{{ m_q1 | escape }}<span aria-hidden="true">+</span></summary><p>{{ m_a1 | escape }}</p></details>{%- endif -%}
+        {%- if m_q2 != blank -%}<details><summary>{{ m_q2 | escape }}<span aria-hidden="true">+</span></summary><p>{{ m_a2 | escape }}</p></details>{%- endif -%}
+        {%- if m_q3 != blank -%}<details><summary>{{ m_q3 | escape }}<span aria-hidden="true">+</span></summary><p>{{ m_a3 | escape }}</p></details>{%- endif -%}
       </div>
     </div>
   {%- endif -%}
@@ -282,6 +329,13 @@
     .ssh-mt__name a{color:inherit;text-decoration:none}
     .ssh-mt__price{font-weight:600;font-size:17px;color:var(--ink);white-space:nowrap}
     .ssh-mt__scent{margin:3px 0 0;font-size:14px;line-height:1.3;opacity:.8}
+    .ssh-mt__badge{position:absolute;left:10px;top:10px;z-index:2;padding:4px 10px;border-radius:999px;background:#751F65;color:#F1F1E9;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+    .ssh-mt__price s{font-weight:400;font-size:13px;opacity:.6}
+    .ssh-mt--set .ssh-mt__row{flex-direction:column;align-items:flex-start;gap:1px}
+    .ssh-mt__trio{position:absolute;height:auto;display:block;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
+    .ssh-mt__trio--l{left:6%;bottom:34%;width:38%}
+    .ssh-mt__trio--r{right:6%;bottom:34%;width:38%}
+    .ssh-mt__trio--c{left:22%;bottom:16%;width:56%;z-index:1}
     .ssh-mplp__legal{margin:0;padding:14px 20px 0;font-size:13px;opacity:.7}
     .ssh-mplp__faq{padding:40px 20px 44px}
     .ssh-mplp__h2{margin:0 0 14px;font-family:var(--ss-display,sans-serif);font-weight:900;font-size:46px;line-height:1.05;text-transform:uppercase;color:#751F65}
@@ -321,6 +375,8 @@
         });
         this.querySelectorAll('.ssh-mt__form').forEach((f) => f.addEventListener('submit', (e) => this.add(e, f)));
         if (this.opts.length) this.pick(0);
+        const ac = this.querySelector('.ssh-mplp__chip[aria-current]');
+        if (ac && ac.parentNode && ac.offsetLeft + ac.offsetWidth > ac.parentNode.clientWidth - 20) ac.parentNode.scrollLeft = Math.max(0, ac.offsetLeft - 20);
       }
       pick(i) {
         const t = this.opts[i] ? this.opts[i].textContent.trim() : null;
@@ -337,7 +393,7 @@
           card.querySelector('[data-mp]').textContent = v.p;
           card.querySelector('input[name="id"]').value = v.id;
           const b = card.querySelector('.ssh-mt__add');
-          const label = 'Duschmousse ' + card.dataset.name + ' ' + v.t + (v.a ? ' in den Warenkorb' : ' ausverkauft');
+          const label = (card.dataset.prefix || 'Duschmousse') + ' ' + card.dataset.name + ' ' + v.t + (v.a ? ' in den Warenkorb' : ' ausverkauft');
           b.disabled = !v.a;
           b.dataset.label = label;
           b.setAttribute('aria-label', label);
@@ -377,7 +433,7 @@
             btn.disabled = false;
             btn.setAttribute('aria-label', card.dataset.name + ' liegt im Warenkorb');
             const live = this.querySelector('[data-live]');
-            if (live) live.textContent = 'Duschmousse ' + card.dataset.name + ' liegt im Warenkorb.';
+            if (live) live.textContent = (card.dataset.prefix || 'Duschmousse') + ' ' + card.dataset.name + ' liegt im Warenkorb.';
             setTimeout(() => { card.classList.remove('is-added'); btn.setAttribute('aria-label', btn.dataset.label || ''); }, 2600);
           })
           .catch((err) => {
@@ -567,7 +623,20 @@
     { "type": "text", "id": "m_faq_q2", "label": "Frage 2", "default": "Was ist drin?" },
     { "type": "textarea", "id": "m_faq_a2", "label": "Antwort 2", "default": "Unter anderem Glycerin, Aloe Vera und Mandelöl. Zu 96 % aus natürlichen Inhaltsstoffen, vegan und ohne Silikone, Parabene und Sulfate." },
     { "type": "text", "id": "m_faq_q3", "label": "Frage 3", "default": "Wie benutze ich das Duschmousse?" },
-    { "type": "textarea", "id": "m_faq_a3", "label": "Antwort 3", "default": "Nimm eine Fingerspitze Mousse aus dem Tiegel, schäum sie mit dem nassen Netzschwamm auf und spül den Schaum gründlich ab." }
+    { "type": "textarea", "id": "m_faq_a3", "label": "Antwort 3", "default": "Nimm eine Fingerspitze Mousse aus dem Tiegel, schäum sie mit dem nassen Netzschwamm auf und spül den Schaum gründlich ab." },
+    { "type": "header", "content": "Mobil: Set-Kategorie" },
+    { "type": "text", "id": "m_s_intro", "label": "Intro", "default": "Duschmousse, Netzschwamm und Badeente in deiner Sorte." },
+    { "type": "textarea", "id": "m_s_more", "label": "Intro: Mehr anzeigen", "default": "Im Set zahlst du weniger als für die drei Teile einzeln. Für dich oder deine Sister." },
+    { "type": "checkbox", "id": "m_s_cross_show", "label": "Kachel zum Duschmousse zeigen", "default": true },
+    { "type": "text", "id": "m_s_cross_title", "label": "Kachel Titel", "default": "Nur Duschmousse" },
+    { "type": "text", "id": "m_s_cross_text", "label": "Kachel Text", "default": "Drei Düfte, 250 g oder 75 g" },
+    { "type": "url", "id": "m_s_cross_link", "label": "Kachel Link", "info": "Leer = Kategorie Duschmousse" },
+    { "type": "text", "id": "m_s_q1", "label": "Frage 1", "default": "Was ist im Feelgood Set?" },
+    { "type": "textarea", "id": "m_s_a1", "label": "Antwort 1", "default": "Ein Duschmousse 250 g, ein Netzschwamm und eine Badeente, alles in den Farben deiner Sorte." },
+    { "type": "text", "id": "m_s_q2", "label": "Frage 2", "default": "Kann ich die Farben mischen?" },
+    { "type": "textarea", "id": "m_s_a2", "label": "Antwort 2", "default": "Die Sets gibt es in den Farben deiner Sorte. Wenn du mischen möchtest, findest du Duschmousse, Netzschwamm und Badeente auch einzeln im Shop." },
+    { "type": "text", "id": "m_s_q3", "label": "Frage 3", "default": "Eignet sich das Set als Geschenk?" },
+    { "type": "textarea", "id": "m_s_a3", "label": "Antwort 3", "default": "Ja, das Set ist für dich oder deine Sister gedacht." }
   ],
   "blocks": [
     {
