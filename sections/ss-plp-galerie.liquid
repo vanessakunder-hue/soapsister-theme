@@ -196,7 +196,7 @@
               {%- if all_products[m_hm] != blank -%}{%- assign m_ssum = m_ssum | plus: all_products[m_hm].variants.first.price -%}{%- endif -%}
               {%- if all_products[m_hd] != blank -%}{%- assign m_ssum = m_ssum | plus: all_products[m_hd].price -%}{%- endif -%}
               {%- if all_products[m_hs] != blank -%}{%- assign m_ssum = m_ssum | plus: all_products[m_hs].price -%}{%- endif -%}
-              {%- if m_ssum > v0.price -%}<span class="ssh-mt__badge">Spar {{ m_ssum | minus: v0.price | money }}</span>{%- endif -%}
+              {%- if m_ssum > v0.price -%}<span class="ssh-mt__badge">Spare {{ m_ssum | minus: v0.price | money }}</span>{%- endif -%}
               <img class="ssh-mt__acc ssh-mt__acc--duck" src="{{ m_duckf | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
               <img class="ssh-mt__jar ssh-mt__jar--set" src="{{ m_jf | file_img_url: '500x' }}" alt="{{ m_alt | escape }}" width="500" height="390" loading="lazy">
               <img class="ssh-mt__acc ssh-mt__acc--sponge" src="{{ m_spf | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
@@ -232,7 +232,7 @@
       {%- if m_sponge != blank -%}{%- assign m_sum = m_sum | plus: m_sponge.price -%}{%- endif -%}
       {%- assign m_jar = section.blocks.first.settings.jar -%}
       {%- assign m_slink = st.m_set_link | default: '/collections/sets' -%}
-      <article class="ssh-mt ssh-mt--set" data-name="Feelgood Set" style="--tint:#F8DDEB;--ink:#751F65">
+      <article class="ssh-mt ssh-mt--set" data-name="Feelgood Set" style="--tint:rgba(117,31,101,.6);--ink:#751F65">
         <div class="ssh-mt__tile">
           <a class="ssh-mt__media" href="{{ m_slink }}" aria-label="Feelgood Sets ansehen">
             <img class="ssh-mt__acc ssh-mt__acc--duck" src="{{ 'soapsister-hero-badeente-rosa.png' | file_img_url: '300x' }}" alt="" width="300" height="300" loading="lazy">
@@ -243,13 +243,13 @@
         </div>
         <div class="ssh-mt__info">
           <div class="ssh-mt__row"><h2 class="ssh-mt__name"><a href="{{ m_slink }}">Feelgood Set</a></h2>{%- if m_sp != blank -%}<span class="ssh-mt__price">{{ m_sp.price | money }}</span>{%- endif -%}</div>
-          <p class="ssh-mt__scent">{{ st.m_set_text | escape }}{% if m_sp != blank and m_sum > m_sp.price %}, spar {{ m_sum | minus: m_sp.price | money }}{% endif %}</p>
+          <p class="ssh-mt__scent">{{ st.m_set_text | escape }}{% if m_sp != blank and m_sum > m_sp.price %}, spare {{ m_sum | minus: m_sp.price | money }}{% endif %}</p>
         </div>
       </article>
     {%- endif -%}
     {%- if m_sets and st.m_s_cross_show -%}
       {%- assign m_xlink = st.m_s_cross_link | default: '/collections/duschmousse' -%}
-      <article class="ssh-mt ssh-mt--cross" data-name="{{ st.m_s_cross_title | escape }}" style="--tint:#751F65;--ink:#751F65">
+      <article class="ssh-mt ssh-mt--cross" data-name="{{ st.m_s_cross_title | escape }}" style="--tint:rgba(117,31,101,.6);--ink:#751F65">
         <div class="ssh-mt__tile">
           <a class="ssh-mt__media" href="{{ m_xlink }}" aria-label="{{ st.m_s_cross_title | escape }} ansehen">
             <img class="ssh-mt__trio ssh-mt__trio--l" src="{{ 'soapsister-dose-coconut-freisteller.png' | file_img_url: '300x' }}" alt="" width="300" height="232" loading="lazy">
