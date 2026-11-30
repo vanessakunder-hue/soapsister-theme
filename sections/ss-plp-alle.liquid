@@ -24,15 +24,7 @@
     <a class="ssh-mplp__chip" href="/collections/sets">Feelgood Sets</a>
     <a class="ssh-mplp__chip" href="/collections/badeente-netzschwamm">Zubehör</a>
   </nav>
-  <div class="ssh-mplp__bar ssh-alle__bar">
-    <div class="ssh-mplp__seg ssh-alle__seg" role="radiogroup" aria-label="Produkte filtern">
-      <button type="button" role="radio" class="ssh-mplp__opt" data-filter="all" aria-checked="true" tabindex="0">Alle</button>
-      <button type="button" role="radio" class="ssh-mplp__opt" data-filter="m" aria-checked="false" tabindex="-1">Mousse</button>
-      <button type="button" role="radio" class="ssh-mplp__opt" data-filter="s" aria-checked="false" tabindex="-1">Sets</button>
-      <button type="button" role="radio" class="ssh-mplp__opt" data-filter="z" aria-checked="false" tabindex="-1">Zubehör</button>
-    </div>
-  </div>
-  <p class="ssh-mplp__note ssh-alle__count" data-count aria-live="polite"></p>
+  <p class="ssh-mplp__note ssh-alle__count"><span>{{ collection.products_count }} Produkte</span><span>Vegan · Handmade in Germany</span></p>
   <div class="ssh-mplp__grid">
     {%- assign m_order = 'm,s,z' | split: ',' -%}
     {%- assign m_cols = 'rosa,weiss,blau' | split: ',' -%}
@@ -164,7 +156,7 @@
     .ssh-alle__seg{flex:1 1 auto}
     .ssh-alle__seg .ssh-mplp__opt{flex:1 1 0}
     .ssh-mplp__note{font-size:14px;line-height:1.35;opacity:.75}
-    .ssh-alle__count{margin:0;padding:4px 20px 12px}
+    .ssh-alle__count{margin:0;padding:16px 20px 14px;display:flex;justify-content:space-between;gap:10px}
     .ssh-mplp__seg{display:flex;padding:4px;border-radius:999px;background:#F6E2EE}
     .ssh-mplp__opt{min-height:38px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#751F65;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
     .ssh-mplp__opt[aria-checked="true"]{background:#751F65;color:#F1F1E9}
