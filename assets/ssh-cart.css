@@ -152,3 +152,18 @@ cart-items-component .cart__ctas{margin-bottom:0;padding-bottom:0}
   --shopify-account-signed-in-avatar-color-background:#751F65!important;
   --shopify-account-signed-in-avatar-color-text:#FBF8F3!important;
 }
+/* Suchfenster im Soapsister-Stil */
+.search-modal__content{--color-background:#FBEFF5;background:#FBEFF5;border-radius:28px;overflow:hidden;border:0;box-shadow:0 30px 70px rgba(29,29,27,.25)}
+.search-modal .predictive-search,.search-modal .predictive-search-form{background:#FBEFF5}
+.search-modal .predictive-search-form__header{border-bottom:1px solid rgba(117,31,101,.12)}
+.search-modal .search-input{border-radius:999px;background:#FBF8F3;color:#1D1D1B}
+.search-modal .predictive-search__icon{color:#751F65}
+.search-modal .predictive-search__close-modal-button{width:40px;height:40px;border-radius:50%;background:#FBF8F3;color:#751F65}
+.search-modal .predictive-search-results__title{font-family:var(--font-heading--family),sans-serif;font-weight:900;text-transform:uppercase;color:#751F65;letter-spacing:.01em}
+.search-modal .predictive-search-results__clear{color:#751F65;text-decoration:underline;text-underline-offset:3px}
+.predictive-search-results__card--product{--ss-tint:#EDEBE5;--ss-ink:#1D1D1B}
+.predictive-search-results__card--product:has(a[href*="lollipop"]),.predictive-search-results__card--product:has(a[href*="rosa"]){--ss-tint:#F8DDEB;--ss-ink:#751F65}
+.predictive-search-results__card--product:has(a[href*="marshmallow"]),.predictive-search-results__card--product:has(a[href*="blau"]){--ss-tint:#DCEFFA;--ss-ink:#1D3F52}
+.predictive-search-results__card--product img{background:var(--ss-tint);border-radius:22px;object-fit:cover;aspect-ratio:1/1;height:auto}
+.predictive-search-results__card--product a{color:var(--ss-ink)}
+.predictive-search-results__card--product :is(h3,h4,.product-card__title,[class*="title"]){color:var(--ss-ink);font-weight:600}

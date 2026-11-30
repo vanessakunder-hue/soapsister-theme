@@ -173,3 +173,16 @@ ssh-mega.ssh-mega .ssh-n2__sheet{
   -webkit-mask:linear-gradient(#000 0 0) left top/100% calc(100% - 19px) no-repeat,radial-gradient(50% 100% at 50% 0,#000 97%,transparent 100%) left bottom/calc(100cqw / 24) 20px repeat-x;
   mask:linear-gradient(#000 0 0) left top/100% calc(100% - 19px) no-repeat,radial-gradient(50% 100% at 50% 0,#000 97%,transparent 100%) left bottom/calc(100cqw / 24) 20px repeat-x;
 }
+/* Suche präsenter: zartrosa Kreis, größeres Icon (30.11.2026) */
+#header-component .search-action button{width:46px;height:46px;display:grid;place-items:center;background-color:#F6E2EE;color:#751F65}
+#header-component .search-action button:hover{background-color:#F2C6DD}
+#header-component .search-action .svg-wrapper{width:22px;height:22px;display:grid;place-items:center}
+#header-component .search-action svg{width:22px;height:22px}
+#header-component .search-action svg *{stroke-width:2.2}
+@media (max-width:749px){
+  #header-component .search-action button{width:40px;height:40px}
+  #header-component .search-action .svg-wrapper,#header-component .search-action svg{width:20px;height:20px}
+}
+#header-component .search-action .svg-wrapper{--icon-size:22px;width:22px!important;height:22px!important}
+#header-component .search-action .svg-wrapper svg{width:22px!important;height:22px!important}
+@media (max-width:749px){#header-component .search-action .svg-wrapper,#header-component .search-action .svg-wrapper svg{width:20px!important;height:20px!important}}
