@@ -115,8 +115,24 @@
     {{ sid }} .is-bursting .hero-pop__lens, {{ sid }} .is-bursting .hero-pop__ring, {{ sid }} .is-bursting .hero-pop__drop { animation: none; }
     {{ sid }} .hero-pop__lens, {{ sid }} .hero-pop__pill, {{ sid }} .hero-pop__title, {{ sid }} .hero-pop__glow, {{ sid }} .hero-pop__mate { transition: none; }
   }
+  {{ sid }} .hero-pop__mbg { display: none; }
+  @media (max-width: 749px) {
+    {{ sid }} { overflow: hidden; }
+    {{ sid }} .hero-pop__mbg { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    {{ sid }} .hero-pop__mbg img { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; object-position: 50% 25%; filter: blur(28px); opacity: .95; display: block; }
+    {{ sid }} .hero-pop__mbg span { position: absolute; inset: 0; background: rgba(255,255,255,.22); }
+    {{ sid }} .hero-pop__copy { position: relative; z-index: 1; }
+    {{ sid }} .hero-pop__m { position: relative; z-index: 1; }
+    {{ sid }} .hero-pop__m-circle { top: 4%; width: 84%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)) !important; }
+    {{ sid }} .hero-pop__m-bub--1 { left: 2%; top: 0; width: 22%; }
+    {{ sid }} .hero-pop__m-bub--2 { right: 4%; top: 12%; width: 14%; }
+    {{ sid }} .hero-pop__m-bub--3 { right: 22%; top: -2%; width: 9%; }
+  }
 </style>
 <ss-hero-pop class="hero-pop ss-scope" id="HeroPop-{{ section.id }}">
+  {%- if img != blank -%}
+    <div class="hero-pop__mbg" aria-hidden="true">{{ img | image_url: width: 800 | image_tag: alt: '', loading: 'eager' }}<span></span></div>
+  {%- endif -%}
   <div class="hero-pop__copy" aria-live="polite">
     {%- assign hp_title = section.settings.heading | escape | newline_to_br -%}
     <h1 class="hero-pop__title{% if hp_title contains "<br" %} is-multi{% endif %}" data-hp-title>{{ hp_title }}</h1>
@@ -179,6 +195,7 @@
       <span class="hero-pop__m-circle" aria-hidden="true"></span>
       <img class="hero-pop__m-bub hero-pop__m-bub--1" src="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" alt="" aria-hidden="true" width="80" height="80" loading="lazy">
       <img class="hero-pop__m-bub hero-pop__m-bub--2" src="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" alt="" aria-hidden="true" width="52" height="52" loading="lazy">
+      <img class="hero-pop__m-bub hero-pop__m-bub--3" src="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
       <span class="hero-pop__m-shadow" aria-hidden="true"></span>
       {%- assign m_count = section.blocks.size | at_most: 3 -%}
       {%- for block in section.blocks limit: 3 -%}
@@ -348,7 +365,6 @@
           j.tabIndex = i === this.front ? 0 : -1;
         });
         const f = this.jars[this.front];
-        if (this.circle && f.dataset.tint) this.circle.style.backgroundColor = f.dataset.tint;
         if (this.nameEl) { this.nameEl.textContent = f.dataset.name; this.nameEl.href = f.getAttribute('href'); }
         this.dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === this.front)));
       }
