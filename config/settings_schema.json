@@ -2116,5 +2116,21 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Soapsister Warenkorb",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Fortschritt bis zum Gratis-Versand im Warenkorb."
+      },
+      {
+        "type": "number",
+        "id": "ss_free_shipping",
+        "label": "Gratis-Versand ab (Betrag in Shop-Währung)",
+        "info": "0 = Leiste ausblenden",
+        "default": 0
+      }
+    ]
   }
 ]

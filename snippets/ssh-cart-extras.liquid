@@ -1,0 +1,99 @@
+{%- comment -%}
+  Soapsister Warenkorb-Extras (30.11.2026), genutzt im Cart Drawer und auf der Warenkorbseite.
+  part: 'ship'  = Fortschritt bis Gratis-Versand (nur wenn Theme-Einstellung ss_free_shipping > 0)
+  part: 'set'   = "Mach ein Set draus": tauscht ein Duschmousse 250 g gegen das passende Feelgood Set
+  part: 'trust' = kurze Vertrauenszeile unter dem Kassen-Button
+{%- endcomment -%}
+{%- case part -%}
+  {%- when 'ship' -%}
+    {%- assign ssh_thr = settings.ss_free_shipping | default: 0 | times: 100 -%}
+    {%- if ssh_thr > 0 and cart.item_count > 0 -%}
+      {%- assign ssh_left = ssh_thr | minus: cart.total_price -%}
+      {%- assign ssh_pct = cart.total_price | times: 100 | divided_by: ssh_thr -%}
+      {%- if ssh_pct > 100 -%}{%- assign ssh_pct = 100 -%}{%- endif -%}
+      <div class="ssh-cship">
+        <span class="ssh-cship__b" style="--fill:{{ ssh_pct }}%" aria-hidden="true"><img src="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" alt="" width="44" height="44" loading="lazy"></span>
+        <span class="ssh-cship__t">{% if ssh_left > 0 %}Noch <b>{{ ssh_left | money }}</b> bis zum Gratis-Versand{% else %}Gratis-Versand ist drin!{% endif %}</span>
+      </div>
+    {%- endif -%}
+  {%- when 'set' -%}
+    {%- for item in cart.items -%}
+      {%- unless item.product.handle contains 'duschmousse-' -%}{%- continue -%}{%- endunless -%}
+      {%- unless item.variant.title contains '250' -%}{%- continue -%}{%- endunless -%}
+      {%- assign ssh_key = item.product.handle | remove: 'duschmousse-' -%}
+      {%- assign ssh_hs = 'feelgood-set-' | append: ssh_key -%}
+      {%- assign ssh_sp = all_products[ssh_hs] -%}
+      {%- if ssh_sp == blank or ssh_sp.available == false -%}{%- continue -%}{%- endif -%}
+      {%- case ssh_key -%}
+        {%- when 'lollipop' -%}{%- assign ssh_col = 'rosa' -%}{%- assign ssh_tint = '#F6E2EE' -%}{%- assign ssh_ink = '#751F65' -%}{%- assign ssh_jar = 'soapsister-dose-lollipop-freisteller-v2.png' -%}
+        {%- when 'marshmallow' -%}{%- assign ssh_col = 'blau' -%}{%- assign ssh_tint = '#E1F0F8' -%}{%- assign ssh_ink = '#1D3F52' -%}{%- assign ssh_jar = 'soapsister-dose-marshmallow-freisteller.png' -%}
+        {%- else -%}{%- assign ssh_col = 'weiss' -%}{%- assign ssh_tint = '#EDEBE5' -%}{%- assign ssh_ink = '#1D1D1B' -%}{%- assign ssh_jar = 'soapsister-dose-coconut-freisteller.png' -%}
+      {%- endcase -%}
+      {%- assign ssh_hd = 'badeente-' | append: ssh_col -%}
+      {%- assign ssh_hsp = 'netzschwamm-' | append: ssh_col -%}
+      {%- assign ssh_sum = item.variant.price -%}
+      {%- if all_products[ssh_hd] != blank -%}{%- assign ssh_sum = ssh_sum | plus: all_products[ssh_hd].price -%}{%- endif -%}
+      {%- if all_products[ssh_hsp] != blank -%}{%- assign ssh_sum = ssh_sum | plus: all_products[ssh_hsp].price -%}{%- endif -%}
+      {%- assign ssh_extra = ssh_sp.price | minus: item.variant.price -%}
+      {%- assign ssh_save = ssh_sum | minus: ssh_sp.price -%}
+      {%- assign ssh_duckf = 'soapsister-hero-badeente-' | append: ssh_col | append: '.png' -%}
+      {%- assign ssh_spf = 'soapsister-hero-netzschwamm-' | append: ssh_col | append: '.png' -%}
+      <div class="ssh-cset" style="--tint:{{ ssh_tint }};--ink:{{ ssh_ink }}">
+        <div class="ssh-cset__head">
+          <b>Mach ein Set draus</b>
+          {%- if ssh_save > 0 -%}<span>Spare {{ ssh_save | money }}</span>{%- endif -%}
+        </div>
+        <div class="ssh-cset__slots" aria-hidden="true">
+          <span class="ssh-cset__slot is-on"><span class="ssh-cset__c"><img src="{{ ssh_jar | file_img_url: '160x' }}" alt="" width="46" height="36" loading="lazy"><i>✓</i></span><span class="ssh-cset__l">Mousse</span><span class="ssh-cset__p">im Warenkorb</span></span>
+          <span class="ssh-cset__slot"><span class="ssh-cset__c"><img src="{{ ssh_spf | file_img_url: '160x' }}" alt="" width="46" height="46" loading="lazy"><i>+</i></span><span class="ssh-cset__l">Schwamm</span><span class="ssh-cset__p">kommt dazu</span></span>
+          <span class="ssh-cset__slot"><span class="ssh-cset__c"><img src="{{ ssh_duckf | file_img_url: '160x' }}" alt="" width="46" height="46" loading="lazy"><i>+</i></span><span class="ssh-cset__l">Ente</span><span class="ssh-cset__p">kommt dazu</span></span>
+        </div>
+        <button type="button" class="ssh-cset__btn" data-ssh-setup data-line="{{ item.key }}" data-qty="{{ item.quantity }}" data-set="{{ ssh_sp.selected_or_first_available_variant.id }}">Zum Set wechseln · + {{ ssh_extra | money }}</button>
+        <p class="ssh-cset__note">Ersetzt ein Duschmousse 250 g durch das {{ ssh_sp.title | escape }}.</p>
+      </div>
+      {%- break -%}
+    {%- endfor -%}
+  {%- when 'trust' -%}
+    <p class="ssh-ctrust">Vegan · Handmade in Germany · Sicher bezahlen</p>
+{%- endcase -%}
+{%- if part == 'set' -%}
+<script>
+  if (!window.__sshCartSet) {
+    window.__sshCartSet = true;
+    document.addEventListener('click', async function (e) {
+      var b = e.target.closest && e.target.closest('[data-ssh-setup]');
+      if (!b || b.disabled) return;
+      e.preventDefault();
+      b.disabled = true;
+      b.classList.add('is-busy');
+      var comp = b.closest('cart-items-component') || document.querySelector('cart-items-component');
+      var sid = comp && comp.dataset ? comp.dataset.sectionId : null;
+      var root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+      var json = { 'Content-Type': 'application/json', Accept: 'application/json' };
+      try {
+        var q = Number(b.dataset.qty) || 1;
+        var r = await fetch(root + 'cart/change.js', { method: 'POST', headers: json, body: JSON.stringify({ id: b.dataset.line, quantity: q - 1 }) });
+        if (!r.ok) throw new Error('change');
+        var body = { items: [{ id: Number(b.dataset.set), quantity: 1 }] };
+        if (sid) { body.sections = sid; body.sections_url = window.location.pathname; }
+        r = await fetch(root + 'cart/add.js', { method: 'POST', headers: json, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error('add');
+        var data = await r.json();
+        var cart = await (await fetch(root + 'cart.js', { headers: { Accept: 'application/json' } })).json();
+        var done = false;
+        try {
+          var m = await import('@shopify/events');
+          var Ev = m.CartLinesUpdateEvent;
+          var d = Ev.createPromise();
+          document.dispatchEvent(new Ev({ action: 'add', context: 'product', lines: [{ merchandiseId: String(b.dataset.set), quantity: 1 }], promise: d.promise }));
+          d.resolve({ cart: Ev.createCartFromAjaxResponse(cart), detail: { source: 'ssh-cset', sections: data.sections, itemCount: cart.item_count } });
+          done = !!(data.sections && sid);
+        } catch (x) {}
+        if (!done) window.location.reload();
+      } catch (err) {
+        window.location.reload();
+      }
+    });
+  }
+</script>
+{%- endif -%}

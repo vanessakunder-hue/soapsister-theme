@@ -48,12 +48,15 @@
       </div>
 
       <div class="cart-page__items">
+        {%- unless cart.empty? -%}{% render 'ssh-cart-extras', part: 'ship' %}{%- endunless -%}
         {%- content_for 'block', id: 'cart-page-items', type: '_cart-products' %}
+        {%- unless cart.empty? -%}{% render 'ssh-cart-extras', part: 'set' %}{%- endunless -%}
       </div>
 
       {%- unless cart.empty? -%}
         <div class="cart-page__summary">
           {%- content_for 'block', id: 'cart-page-summary', type: '_cart-summary' -%}
+          {% render 'ssh-cart-extras', part: 'trust' %}
         </div>
       {%- endunless -%}
 
