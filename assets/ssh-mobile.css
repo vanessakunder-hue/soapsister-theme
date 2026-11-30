@@ -82,3 +82,10 @@
   .ssh-mplp .ssh-mplp__bar{padding-top:20px}
   .ssh-mplp .ssh-alle__count{padding-top:20px}
 }
+/* Mobile Kategorieseiten FAQ: Plus/X exakt mittig (30.11.2026) */
+.ssh-mplp .ssh-mplp__faqlist summary span{position:relative;font-size:0}
+.ssh-mplp .ssh-mplp__faqlist summary span::before,
+.ssh-mplp .ssh-mplp__faqlist summary span::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:currentColor}
+.ssh-mplp .ssh-mplp__faqlist summary span::after{transform:rotate(90deg)}
+.ssh-mplp .ssh-mplp__faqlist summary:focus:not(:focus-visible){outline:none}
+.ssh-mplp .ssh-mplp__faqlist summary:focus-visible{outline:3px solid #E08FBC;outline-offset:2px;border-radius:8px}
