@@ -175,5 +175,27 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+    <script>
+      /* Soapsister: Zahl und Einheit nicht trennen (75 g, 96 %, 15,90 €) */
+      (function () {
+        var test = /\d[  ](?:g|kg|ml|l|%|€)(?![A-Za-zÄÖÜäöüß])/;
+        var re = /(\d)[  ](g|kg|ml|l|%|€)(?![A-Za-zÄÖÜäöüß])/g;
+        function fix(root) {
+          if (!root) return;
+          var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+              var p = n.parentNode ? n.parentNode.nodeName : '';
+              if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+              return test.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            }
+          });
+          var list = [], n;
+          while ((n = w.nextNode())) list.push(n);
+          list.forEach(function (t) { t.nodeValue = t.nodeValue.replace(re, '$1 $2'); });
+        }
+        if (document.readyState !== 'loading') fix(document.body);
+        else document.addEventListener('DOMContentLoaded', function () { fix(document.body); });
+      })();
+    </script>
   </body>
 </html>

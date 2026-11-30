@@ -89,3 +89,8 @@
 .ssh-mplp .ssh-mplp__faqlist summary span::after{transform:rotate(90deg)}
 .ssh-mplp .ssh-mplp__faqlist summary:focus:not(:focus-visible){outline:none}
 .ssh-mplp .ssh-mplp__faqlist summary:focus-visible{outline:3px solid #E08FBC;outline-offset:2px;border-radius:8px}
+/* Mobil: keine einzelnen Wörter am Absatzende, ausgewogene Überschriften (30.11.2026) */
+@media (max-width:749px){
+  .ss-scope p,.ss-scope li,.ss-scope summary,.ss-scope figcaption,.ss-scope label,.ssh-step__text,.ssh-mt__scent,.ssh-faq__a{text-wrap:pretty}
+  .ss-scope h2,.ss-scope h3,.ssh-mt__name{text-wrap:balance}
+}
