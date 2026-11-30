@@ -62,3 +62,10 @@
 .menu-drawer a[aria-current="page"],.menu-drawer a[aria-current="page"] *{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:#E08FBC}
 .menu-drawer .menu-drawer__close-button{width:44px!important;height:44px!important;min-height:44px!important;flex:none}
 .menu-drawer a[aria-current="page"] .menu-drawer__menu-item-text,.menu-drawer a[aria-current="page"]{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:8px!important;text-decoration-color:#E08FBC!important}
+/* Mobil: kleinere Weiter-Blasen (30.11.2026) */
+@media (max-width:749px){
+  .ssh-sec .ssh-stop{width:86px;height:86px;margin:-43px 0 0 -43px;top:calc(100% - 58px);left:clamp(54px,var(--x,50%),calc(100% - 54px))}
+  .ssh-sec .ssh-stop__ring{inset:-6px;border-width:2px}
+  .ssh-sec .ssh-stop__t{font-size:11px;gap:2px;padding:10px;letter-spacing:.1em}
+  .ssh-sec .ssh-stop__t svg{width:12px;height:12px}
+}

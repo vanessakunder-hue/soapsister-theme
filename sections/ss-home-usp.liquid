@@ -6,6 +6,16 @@
   <ul class="ssh-sec__in ssh-usp__list">
     {%- for block in section.blocks -%}
       <li class="ssh-usp__item" {{ block.shopify_attributes }}>
+        {%- assign ic = block.settings.icon | default: 'auto' -%}
+        {%- if ic == 'auto' -%}{%- assign ic = 'heart,sprout,hand,heart' | split: ',' | slice: forloop.index0 | first -%}{%- endif -%}
+        <span class="ssh-usp__i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          {%- case ic -%}
+            {%- when 'sprout' -%}<path d="M12 21v-8"/><path d="M12 13c0-4-3-6.5-7.5-6.5 0 4.2 3 6.5 7.5 6.5z"/><path d="M12 11c0-4 3-6.5 7.5-6.5 0 4.2-3 6.5-7.5 6.5z"/>
+            {%- when 'hand' -%}<path d="M12 11.6c-1.1-1.8-4-1.5-4 .8 0 1.6 2 3 4 4.4 2-1.4 4-2.8 4-4.4 0-2.3-2.9-2.6-4-.8z"/><path d="M2.5 19.5h3.2l3.6 1.5h6.2l5.6-3.6c.6-.4.7-1.3.1-1.8-.5-.4-1.2-.4-1.7 0L16 17.6"/>
+            {%- when 'nodrop' -%}<path d="M12 3.5c3.2 4.1 5.2 6.8 5.2 9.6a5.2 5.2 0 0 1-10.4 0c0-2.8 2-5.5 5.2-9.6z"/><path d="M4 20L20 4"/>
+            {%- else -%}<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>
+          {%- endcase -%}
+        </svg></span>
         <span class="ssh-usp__t" style="color:{{ section.settings.accent }}">{{ block.settings.title | escape }}</span>
         <span class="ssh-usp__x">{{ block.settings.text | escape }}</span>
       </li>
@@ -21,12 +31,18 @@
   .ssh-usp__x{font-size:19px;line-height:1.4;max-width:30ch}
   @media (max-width:749px){.ssh-sec.ssh-usp{padding:56px 0}.ssh-usp__list{grid-template-columns:1fr;gap:28px}.ssh-usp__t{font-size:28px}}
   @media (max-width:749px){
-    .ssh-sec.ssh-usp{padding:36px 0 44px}
-    .ssh-usp__list{gap:0}
-    .ssh-usp__item{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px 0;border-bottom:2px solid rgba(117,31,101,.15)}
-    .ssh-usp__item::before{content:"";grid-row:1 / span 2;width:34px;height:34px;margin-top:2px;background:var(--bub) center/contain no-repeat}
     .ssh-usp__t{font-size:21px;letter-spacing:.01em;text-transform:none}
     .ssh-usp__x{font-size:17px;line-height:1.45}
+  }
+  .ssh-usp__i{display:none}
+  @media (max-width:749px){
+    .ssh-sec.ssh-usp{padding:32px 0 40px}
+    .ssh-sec.ssh-usp .ssh-usp__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 20px;padding:20px 6px 22px;border-radius:28px;background:#751F65;color:#F1F1E9}
+    .ssh-usp__item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 6px;text-align:center}
+    .ssh-usp__item + .ssh-usp__item{border-left:1px solid rgba(246,211,230,.28)}
+    .ssh-usp__i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F6E2EE;color:#751F65}
+    .ssh-sec .ssh-usp__t{color:#F1F1E9!important;font-size:14px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+    .ssh-usp__x{display:none}
   }
 </style>
 
@@ -57,7 +73,8 @@
       "name": "Vorteil",
       "settings": [
         { "type": "text", "id": "title", "label": "Titel", "default": "Zart zur Haut" },
-        { "type": "text", "id": "text", "label": "Text" }
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "select", "id": "icon", "label": "Icon (Mobil-Leiste)", "options": [{ "value": "auto", "label": "Automatisch" }, { "value": "heart", "label": "Herz" }, { "value": "sprout", "label": "Pflanze" }, { "value": "hand", "label": "Hand mit Herz" }, { "value": "nodrop", "label": "Ohne Tropfen" }], "default": "auto" }
       ]
     }
   ],
