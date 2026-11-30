@@ -21,9 +21,6 @@
   .ssh-sec .ssh-card__name{font-size:30px}
 
   /* Footer zweispaltig */
-  .ssf .ssf__top{grid-template-columns:1fr 1fr!important;gap:28px 20px!important}
-  .ssf .ssf__brand{grid-column:1 / -1!important}
-  .ssf .ssf__top > .ssf__col:last-child{grid-column:1 / -1!important}
 }
 @media (max-width:749px){
 }
