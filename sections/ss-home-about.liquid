@@ -59,6 +59,19 @@
     .ssh-sec.ssh-about a.ssh-about__btn{align-self:stretch;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:transparent!important;color:#751F65!important;border:2px solid #751F65!important;box-shadow:none}
     .ssh-about__btn::after{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
   }
+  @media (max-width:749px){
+    .ssh-sec.ssh-about{padding:40px 0 116px}
+    .ssh-about__row{display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:14px;row-gap:0;align-items:center}
+    .ssh-about__copy{display:contents}
+    .ssh-about .ssh-h2{grid-column:1;grid-row:1;font-size:44px}
+    .ssh-about__photos{grid-column:2;grid-row:1;flex:none}
+    .ssh-about__sub,.ssh-about__text,.ssh-sec.ssh-about a.ssh-about__btn{grid-column:1 / -1}
+    .ssh-about__sub{margin:18px 0 10px}
+    .ssh-about__pol--front{width:100%;padding:7px 7px 9px;transform:rotate(4deg)}
+    .ssh-about__pol figcaption{padding-top:6px;font-size:9px;letter-spacing:.06em;line-height:1.25}
+    .ssh-about__text p:nth-child(n+2){display:none}
+    .ssh-sec.ssh-about a.ssh-about__btn{margin-top:18px}
+  }
 </style>
 
 {% schema %}
