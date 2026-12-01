@@ -197,3 +197,18 @@ ssh-mega.ssh-mega .ssh-n2__sheet{
   #header-component .account-button,#header-component .account-button shopify-account::part(signed-out-avatar){width:40px;height:40px}
   #header-component .account-button [slot="signed-out-avatar"],#header-component .account-button [slot="signed-out-avatar"] svg,#header-component .account-button .svg-wrapper,#header-component .account-button .svg-wrapper svg{width:20px!important;height:20px!important}
 }
+/* Lupe optisch wie Konto, gleichmäßige Abstände Suche · Konto · Warenkorb */
+#header-component .search-action .svg-wrapper,#header-component .search-action .svg-wrapper svg{width:27px!important;height:27px!important}
+#header-component .header__column--right{gap:10px!important}
+#header-component header-actions{gap:10px!important}
+#header-component header-actions > *{margin:0!important}
+#header-component [data-testid="cart-drawer-trigger"],#header-component .action__cart{margin-left:0!important}
+@media (max-width:749px){
+  #header-component .search-action .svg-wrapper,#header-component .search-action .svg-wrapper svg{width:24px!important;height:24px!important}
+  #header-component .header__column--right,#header-component header-actions{gap:8px!important}
+}
+#header-component .search-action{margin:0!important;padding:0!important;flex:0 0 auto;width:auto!important}
+#header-component .search-action button{margin:0!important;flex:0 0 auto}
+#header-component .account-button{margin:0!important;flex:0 0 auto}
+#header-component .account-button{margin-left:10px!important}
+@media (max-width:749px){#header-component .account-button{margin-left:0!important}}
