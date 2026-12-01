@@ -187,8 +187,8 @@ ssh-mega.ssh-mega .ssh-n2__sheet{
 #header-component .search-action .svg-wrapper svg{width:22px!important;height:22px!important}
 @media (max-width:749px){#header-component .search-action .svg-wrapper,#header-component .search-action .svg-wrapper svg{width:20px!important;height:20px!important}}
 /* Konto wie Suche: zartrosa Kreis, größeres Icon */
-#header-component .account-button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background-color:#F6E2EE;color:#751F65;transition:background-color .2s}
-#header-component .account-button:hover{background-color:#F2C6DD}
+#header-component .account-button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background-color:transparent!important;color:#751F65;transition:opacity .2s}
+#header-component .account-button:hover{background-color:transparent!important;opacity:.7}
 #header-component .account-button shopify-account{display:grid;place-items:center;width:100%;height:100%}
 #header-component .account-button shopify-account::part(signed-out-avatar){width:46px;height:46px;display:grid;place-items:center;padding:0;background:transparent;border-radius:50%;color:#751F65}
 #header-component .account-button [slot="signed-out-avatar"],#header-component .account-button [slot="signed-out-avatar"] svg,#header-component .account-button .svg-wrapper,#header-component .account-button .svg-wrapper svg{width:22px!important;height:22px!important;color:#751F65}
@@ -212,3 +212,5 @@ ssh-mega.ssh-mega .ssh-n2__sheet{
 #header-component .account-button{margin:0!important;flex:0 0 auto}
 #header-component .account-button{margin-left:10px!important}
 @media (max-width:749px){#header-component .account-button{margin-left:0!important}}
+#header-component .account-button,#header-component .account-button shopify-account::part(signed-out-avatar){width:34px!important}
+@media (max-width:749px){#header-component .account-button,#header-component .account-button shopify-account::part(signed-out-avatar){width:30px!important}}
