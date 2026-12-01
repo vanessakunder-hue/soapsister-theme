@@ -7,10 +7,15 @@
 {%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
 <ssh-mplp class="ss-scope ssh-mplp ssh-alle">
   <div class="ssh-mplp__hero">
+    {%- if st.hero_desktop != blank -%}
+      {{ st.hero_desktop | image_url: width: 2400 | image_tag: class: 'ssh-alle__hd', alt: '', loading: 'eager', sizes: '(min-width: 750px) 1240px, 1px', widths: '1200, 1800, 2400' }}
+    {%- else -%}
+      <img class="ssh-alle__hd" src="{{ 'soapsister-hero-pop-duschmousse-2400.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="1339" loading="eager">
+    {%- endif -%}
     {%- if st.hero != blank -%}
       {{ st.hero | image_url: width: 1000 | image_tag: alt: '', loading: 'eager', sizes: '100vw', widths: '500, 750, 1000' }}
     {%- else -%}
-      <img src="{{ 'set_marshmallow_tiegel_schwamm_ente_5838e78a-170e-4a4f-9bdf-316946ab6238.png' | file_img_url: '1000x' }}" alt="" width="1000" height="1000" style="object-position:50% 72%">
+      <img src="{{ 'soapsister-hero-pop-duschmousse-2400.jpg' | file_img_url: '1200x' }}" alt="" width="1200" height="670" style="object-position:50% 55%">
     {%- endif -%}
   </div>
   <div class="ssh-mplp__in">
@@ -227,6 +232,13 @@
     .ssh-alle .ssh-mplp__faqlist summary{min-height:68px;font-size:20px}
     .ssh-alle .ssh-mplp__faqlist p{font-size:17px}
   }
+  .ssh-alle .ssh-alle__hd{display:none!important}
+  @media (min-width:750px){
+    .ssh-alle .ssh-mplp__hero img{display:none!important}
+    .ssh-alle .ssh-mplp__hero img.ssh-alle__hd{display:block!important;object-position:50% 4%;filter:blur(2px) saturate(1.05);transform:scale(1.03)}
+    .ssh-alle .ssh-mplp__hero::after{background:radial-gradient(ellipse 50% 46% at 50% 44%,rgba(74,18,64,.58) 0%,rgba(74,18,64,.3) 62%,rgba(74,18,64,.14) 100%)}
+    .ssh-alle .ssh-mplp__hero,.ssh-alle .ssh-mplp__in{height:420px}
+  }
 </style>
 <script>
   (function () {
@@ -322,7 +334,8 @@
     { "type": "paragraph", "content": "Ersetzt auf Handy und Desktop die folgenden Sections dieser Vorlage." },
     { "type": "text", "id": "heading", "label": "Überschrift (leer = Name der Kollektion)", "default": "Alle Produkte." },
     { "type": "text", "id": "intro", "label": "Intro", "default": "Alles für deinen Duschmoment: Duschmousse, Feelgood Sets, Badeente und Netzschwamm." },
-    { "type": "image_picker", "id": "hero", "label": "Bildstreifen oben", "info": "Leer = Set-Foto aus Dateien" },
+    { "type": "image_picker", "id": "hero", "label": "Bild oben (Handy)", "info": "Leer = Hero-Bild mit den drei Tiegeln" },
+    { "type": "image_picker", "id": "hero_desktop", "label": "Bild oben (Desktop, Querformat)", "info": "Leer = Hero-Bild mit den drei Tiegeln" },
     { "type": "text", "id": "faq_title", "label": "FAQ Überschrift", "default": "Gut zu wissen." },
     { "type": "text", "id": "q1", "label": "Frage 1", "default": "Womit fange ich am besten an?" },
     { "type": "textarea", "id": "a1", "label": "Antwort 1", "default": "Mit einem Duschmousse in deiner Lieblingssorte. Wenn du gleich alles möchtest, nimm das Feelgood Set mit Netzschwamm und Badeente." },
