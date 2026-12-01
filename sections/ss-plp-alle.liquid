@@ -10,12 +10,12 @@
     {%- if st.hero_desktop != blank -%}
       {{ st.hero_desktop | image_url: width: 2400 | image_tag: class: 'ssh-alle__hd', alt: '', loading: 'eager', sizes: '(min-width: 750px) 1240px, 1px', widths: '1200, 1800, 2400' }}
     {%- else -%}
-      <img class="ssh-alle__hd" src="{{ 'soapsister-hero-pop-duschmousse-2400.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="1339" loading="eager">
+      <img class="ssh-alle__hd" src="{{ 'soapsister-navi-mousse-logo.jpg' | file_img_url: '1672x' }}" alt="" width="1672" height="941" loading="eager">
     {%- endif -%}
     {%- if st.hero != blank -%}
       {{ st.hero | image_url: width: 1000 | image_tag: alt: '', loading: 'eager', sizes: '100vw', widths: '500, 750, 1000' }}
     {%- else -%}
-      <img src="{{ 'soapsister-hero-pop-duschmousse-2400.jpg' | file_img_url: '1200x' }}" alt="" width="1200" height="670" style="object-position:50% 55%">
+      <img src="{{ 'soapsister-navi-mousse-logo.jpg' | file_img_url: '1000x' }}" alt="" width="1000" height="563">
     {%- endif -%}
   </div>
   <div class="ssh-mplp__in">
@@ -233,12 +233,20 @@
     .ssh-alle .ssh-mplp__faqlist p{font-size:17px}
   }
   .ssh-alle .ssh-alle__hd{display:none!important}
+  .ssh-alle .ssh-mplp__hero{background:#F0A8C4!important}
+  .ssh-alle .ssh-mplp__hero::after{display:none!important}
+  .ssh-alle .ssh-mplp__hero img{filter:none!important;transform:none!important}
+  .ssh-alle .ssh-mplp__h1,.ssh-alle .ssh-mplp__intro{color:#751F65!important;text-shadow:none!important}
+  @media (max-width:749px){
+    .ssh-alle .ssh-mplp__hero{height:340px}
+    .ssh-alle .ssh-mplp__hero img{inset:0 0 auto 0!important;height:auto!important;aspect-ratio:1672/941;object-fit:cover;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+    .ssh-alle .ssh-mplp__in{height:340px;justify-content:flex-end;padding-bottom:26px}
+  }
   @media (min-width:750px){
     .ssh-alle .ssh-mplp__hero img{display:none!important}
-    .ssh-alle .ssh-mplp__hero img.ssh-alle__hd{display:block!important;object-position:50% 45%;filter:blur(2px) saturate(1.05);transform:none}
-    .ssh-alle .ssh-mplp__hero::after{background:radial-gradient(ellipse 46% 34% at 50% 22%,rgba(74,18,64,.58) 0%,rgba(74,18,64,.3) 62%,rgba(74,18,64,.1) 100%)}
+    .ssh-alle .ssh-mplp__hero img.ssh-alle__hd{display:block!important;object-position:50% 90%}
     .ssh-alle .ssh-mplp__hero,.ssh-alle .ssh-mplp__in{height:470px}
-    .ssh-alle .ssh-mplp__in{justify-content:flex-start;padding-top:30px}
+    .ssh-alle .ssh-mplp__in{justify-content:flex-end;padding-bottom:40px}
   }
 </style>
 <script>
@@ -335,8 +343,8 @@
     { "type": "paragraph", "content": "Ersetzt auf Handy und Desktop die folgenden Sections dieser Vorlage." },
     { "type": "text", "id": "heading", "label": "Überschrift (leer = Name der Kollektion)", "default": "Alle Produkte." },
     { "type": "text", "id": "intro", "label": "Intro", "default": "Alles für deinen Duschmoment: Duschmousse, Feelgood Sets, Badeente und Netzschwamm." },
-    { "type": "image_picker", "id": "hero", "label": "Bild oben (Handy)", "info": "Leer = Hero-Bild mit den drei Tiegeln" },
-    { "type": "image_picker", "id": "hero_desktop", "label": "Bild oben (Desktop, Querformat)", "info": "Leer = Hero-Bild mit den drei Tiegeln" },
+    { "type": "image_picker", "id": "hero", "label": "Bild oben (Handy)", "info": "Leer = Soapsister-Logo in rosa Mousse" },
+    { "type": "image_picker", "id": "hero_desktop", "label": "Bild oben (Desktop, Querformat)", "info": "Leer = Soapsister-Logo in rosa Mousse" },
     { "type": "text", "id": "faq_title", "label": "FAQ Überschrift", "default": "Gut zu wissen." },
     { "type": "text", "id": "q1", "label": "Frage 1", "default": "Womit fange ich am besten an?" },
     { "type": "textarea", "id": "a1", "label": "Antwort 1", "default": "Mit einem Duschmousse in deiner Lieblingssorte. Wenn du gleich alles möchtest, nimm das Feelgood Set mit Netzschwamm und Badeente." },
