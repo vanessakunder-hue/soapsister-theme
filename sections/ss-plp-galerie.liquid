@@ -113,7 +113,7 @@
 {%- if m_on -%}
 {%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
 {%- if m_sets -%}
-  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'set_lollipop_tiegel_schwamm_ente_v3.png' -%}{%- assign m_hpos = 'object-position:50% 70%' -%}
+  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'soapsister-navi-feelgood-pool.jpg' -%}{%- assign m_hpos = 'object-position:50% 50%' -%}
   {%- assign m_q1 = st.m_s_q1 -%}{%- assign m_a1 = st.m_s_a1 -%}{%- assign m_q2 = st.m_s_q2 -%}{%- assign m_a2 = st.m_s_a2 -%}{%- assign m_q3 = st.m_s_q3 -%}{%- assign m_a3 = st.m_s_a3 -%}
 {%- else -%}
   {%- assign m_i = st.m_intro -%}{%- assign m_m = st.m_more -%}{%- assign m_hfile = 'soapsister-hero-pop-duschmousse-2400.jpg' -%}{%- assign m_hpos = 'object-position:50% 50%' -%}
@@ -124,7 +124,15 @@
     {%- if st.m_hero != blank -%}
       {{ st.m_hero | image_url: width: 1800 | image_tag: alt: '', loading: 'eager', sizes: '(min-width: 750px) 720px, 100vw', widths: '500, 750, 1000, 1400, 1800' }}
     {%- else -%}
-      <img src="{{ m_hfile | file_img_url: '1600x' }}" alt="" width="1600" height="1000" style="{{ m_hpos }}">
+      {%- if m_sets -%}
+        <img src="{{ m_hfile | file_img_url: '1600x' }}" alt="" width="1600" height="892" style="{{ m_hpos }}">
+      {%- else -%}
+        <div class="ssh-trip">
+          <img class="ssh-trip__i" src="{{ 'soapsister-plp-band-lollipop-v2.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="750" loading="eager" style="object-position:42% 50%">
+          <img class="ssh-trip__i" src="{{ 'soapsister-plp-band-coconut.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="750" loading="eager" style="object-position:62% 50%">
+          <img class="ssh-trip__i" src="{{ 'soapsister-plp-band-marshmallow-v3.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="750" loading="eager" style="object-position:50% 50%">
+        </div>
+      {%- endif -%}
     {%- endif -%}
   </div>
   <div class="ssh-mplp__in">
@@ -547,6 +555,9 @@
     .ssh-dplp .ssh-mplp__in{padding:0 24px 0 32px}
     .ssh-dplp .ssh-mplp__intro{font-size:16px}
   }
+  .ssh-trip{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#F6E2EE}
+  .ssh-mplp__hero .ssh-trip img.ssh-trip__i{position:static;inset:auto;width:100%!important;height:100%!important;min-height:0;object-fit:cover;filter:none;transform:none;display:block}
+  @media (min-width:750px){.ssh-dplp .ssh-trip{left:auto;width:58%}}
 </style>
 <script>
   if (!customElements.get('ssh-mplp')) {

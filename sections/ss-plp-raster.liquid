@@ -7,14 +7,7 @@
 <script src="{{ 'ssh-bubble-fly.js' | asset_url }}" defer></script>
 {%- assign st = section.settings -%}
 {%- capture zb_vis -%}
-  <div class="ssh-zb" aria-hidden="true">
-    <img class="ssh-zb__i ssh-zb__s1" src="{{ 'soapsister-hero-netzschwamm-weiss.png' | file_img_url: '400x' }}" alt="" width="400" height="484" loading="eager">
-    <img class="ssh-zb__i ssh-zb__s2" src="{{ 'soapsister-hero-netzschwamm-rosa.png' | file_img_url: '400x' }}" alt="" width="400" height="484" loading="eager">
-    <img class="ssh-zb__i ssh-zb__s3" src="{{ 'soapsister-hero-netzschwamm-blau.png' | file_img_url: '400x' }}" alt="" width="400" height="484" loading="eager">
-    <img class="ssh-zb__i ssh-zb__d1" src="{{ 'soapsister-hero-badeente-weiss.png' | file_img_url: '500x' }}" alt="" width="500" height="602" loading="eager">
-    <img class="ssh-zb__i ssh-zb__d2" src="{{ 'soapsister-hero-badeente-rosa.png' | file_img_url: '500x' }}" alt="" width="500" height="585" loading="eager">
-    <img class="ssh-zb__i ssh-zb__d3" src="{{ 'soapsister-hero-badeente-blau.png' | file_img_url: '500x' }}" alt="" width="500" height="608" loading="eager">
-  </div>
+  <img class="ssh-zb-img" src="{{ 'feelgood_badewanne_schaum_2400x1600_aced6a5f-96ce-47dc-92b7-e40433454b28.png' | file_img_url: '1600x' }}" alt="" width="1600" height="1067" loading="eager" style="object-position:50% 55%">
 {%- endcapture -%}
 {%- assign m_on = false -%}{%- if st.m_layout != 'off' -%}{%- assign m_on = true -%}{%- endif -%}
 <section class="ss-scope ssh-ras{% if m_on %} ssh-ras--m{% endif %}" id="SshRas-{{ section.id }}" data-bubble="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" style="--btn:{{ st.button }}">
