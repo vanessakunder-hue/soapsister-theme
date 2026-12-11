@@ -427,7 +427,7 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/soapsister-navi-zubehoer.jpg",
-            "focus": "object-position:50% 70%",
+            "focus": "object-position:50% 45%",
             "title": "Zubehör",
             "subtitle": "Netzschwamm und Badeente",
             "link": "/collections/badeente-netzschwamm",
