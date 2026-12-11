@@ -214,3 +214,17 @@ ssh-mega.ssh-mega .ssh-n2__sheet{
 @media (max-width:749px){#header-component .account-button{margin-left:0!important}}
 #header-component .account-button,#header-component .account-button shopify-account::part(signed-out-avatar){width:34px!important}
 @media (max-width:749px){#header-component .account-button,#header-component .account-button shopify-account::part(signed-out-avatar){width:30px!important}}
+/* Tablet und kleine Laptops: Hamburger statt Menüleiste, weil die Punkte sonst unter Logo und Icons rutschen (11.12.2026) */
+@media screen and (min-width:750px) and (max-width:1199px){
+  #header-component .header-menu{display:none!important}
+  #header-component .header__drawer{display:flex!important;min-height:0!important}
+  ssh-mega.ssh-mega{display:none!important}
+  #header-component .header__icon--menu{color:#751F65;width:44px;height:44px}
+  #header-component .header__icon--menu .svg-wrapper,#header-component .header__icon--menu svg{width:24px;height:24px}
+}
+@media screen and (min-width:1200px) and (max-width:1399px){
+  #header-component .menu-list__link{font-size:16px}
+  #header-component .menu-list__link-title{padding-inline:8px}
+  #header-component .header__row--top .header__columns{grid-gap:24px}
+  #header-component .header__column--left{gap:24px}
+}
