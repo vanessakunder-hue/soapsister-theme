@@ -249,28 +249,33 @@
     .ssh-alle .ssh-mplp__hero img.ssh-alle__hd{filter:blur(3px) saturate(1.05);transform:scale(1.06)}
   }
   @media (min-width:750px) and (max-width:1099px){.ssh-alle .ssh-mplp__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ssh-alle .ssh-mplp__h1{font-size:56px}}
-  /* Shop-Hero im neuen Stil: Bild scharf, Text daneben (11.12.2026) */
-  .ssh-alle.ssh-mplp .ssh-mplp__hero{background:#F6E2EE!important}
-  .ssh-alle.ssh-mplp .ssh-mplp__hero::after{display:none}
-  .ssh-alle.ssh-mplp .ssh-mplp__hero img{filter:none!important;transform:none!important;-webkit-mask-image:none;mask-image:none}
+  /* Hero als Vollbild: scharf, neutraler Verlauf unten, Text unten links (11.12.2026) */
+  .ssh-alle.ssh-mplp .ssh-mplp__hero{background:#2A2427!important}
+  .ssh-alle.ssh-mplp .ssh-mplp__hero img{filter:none!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .ssh-alle.ssh-mplp .ssh-mplp__hero::after{display:block!important;content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(29,29,27,.68) 0%,rgba(29,29,27,.36) 32%,rgba(29,29,27,0) 60%),linear-gradient(90deg,rgba(29,29,27,.24) 0%,rgba(29,29,27,0) 55%)!important;pointer-events:none}
+  .ssh-alle.ssh-mplp .ssh-mplp__in{position:absolute!important;z-index:1;display:flex!important;flex-direction:column;justify-content:flex-end!important;align-items:flex-start!important;text-align:left!important;color:#FBF8F3!important;pointer-events:none}
+  .ssh-alle.ssh-mplp .ssh-mplp__in a,.ssh-alle.ssh-mplp .ssh-mplp__in button{pointer-events:auto}
+  .ssh-alle.ssh-mplp .ssh-mplp__crumb{display:none}
+  .ssh-alle.ssh-mplp .ssh-mplp__h1{margin:0;color:#FBF8F3!important;text-shadow:0 2px 24px rgba(29,29,27,.25)!important}
+  .ssh-alle.ssh-mplp .ssh-mplp__intro{margin:12px 0 0!important;max-width:40ch!important;color:#FBF8F3!important;font-weight:500!important;text-shadow:0 1px 12px rgba(29,29,27,.4)!important}
+  .ssh-alle.ssh-mplp .ssh-mplp__mbtn{display:inline;width:auto;margin:0;color:#FBF8F3!important}
   @media (max-width:749px){
-    .ssh-alle.ssh-mplp .ssh-mplp__hero{height:auto;aspect-ratio:16/10}
-    .ssh-alle.ssh-mplp .ssh-mplp__hero img{inset:0!important;width:100%;height:100%!important;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}
-    .ssh-alle.ssh-mplp .ssh-mplp__in{position:static;height:auto;padding:18px 20px 0;display:block;text-align:left;color:#1D1D1B;pointer-events:auto}
-    .ssh-alle.ssh-mplp .ssh-mplp__crumb{display:none}
-    .ssh-alle.ssh-mplp .ssh-mplp__h1{margin:0;color:#751F65;text-shadow:none;font-size:clamp(40px,11.5vw,56px)}
-    .ssh-alle.ssh-mplp .ssh-mplp__intro{margin:10px 0 0;max-width:none;font-size:16px;font-weight:400;color:#1D1D1B;text-shadow:none}
+    .ssh-alle.ssh-mplp .ssh-mplp__hero{position:relative;height:420px!important;aspect-ratio:auto!important;margin:10px 20px 0;border-radius:28px;overflow:hidden}
+    .ssh-alle.ssh-mplp .ssh-mplp__hero>img{position:absolute;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+    .ssh-alle.ssh-mplp .ssh-mplp__in{left:20px!important;right:20px!important;top:10px!important;width:auto!important;height:420px!important;padding:0 24px 26px!important}
+    .ssh-alle.ssh-mplp .ssh-mplp__h1{font-size:clamp(42px,12vw,58px)!important}
+    .ssh-alle.ssh-mplp .ssh-mplp__intro{font-size:15px!important}
   }
   @media (min-width:750px){
-    .ssh-alle.ssh-mplp .ssh-mplp__hero,.ssh-alle.ssh-mplp .ssh-mplp__in{height:400px}
-    .ssh-alle.ssh-mplp .ssh-mplp__hero img.ssh-alle__hd{left:auto;right:0;width:58%!important;object-position:50% 50%}
-    .ssh-alle.ssh-mplp .ssh-mplp__in{right:auto;width:calc((100% - 80px) * .42);padding:0 40px 0 56px;justify-content:center;align-items:flex-start;text-align:left;color:#1D1D1B}
-    .ssh-alle.ssh-mplp .ssh-mplp__h1{color:#751F65;text-shadow:none;font-size:clamp(44px,4.3vw,64px)}
-    .ssh-alle.ssh-mplp .ssh-mplp__intro{margin:16px 0 0;max-width:34ch;font-size:18px;font-weight:400;color:#1D1D1B;text-shadow:none}
+    .ssh-alle.ssh-mplp .ssh-mplp__hero{height:460px!important}
+    .ssh-alle.ssh-mplp .ssh-mplp__hero img{left:0!important;right:0!important;width:100%!important}
+    .ssh-alle.ssh-mplp .ssh-mplp__in{left:40px!important;right:40px!important;top:16px!important;width:auto!important;height:460px!important;padding:0 56px 52px!important}
+    .ssh-alle.ssh-mplp .ssh-mplp__h1{font-size:clamp(56px,5.6vw,88px)!important;line-height:.95!important}
+    .ssh-alle.ssh-mplp .ssh-mplp__intro{font-size:18px!important}
   }
-  @media (min-width:750px) and (max-width:1099px){
-    .ssh-alle.ssh-mplp .ssh-mplp__in{padding:0 24px 0 32px}
-    .ssh-alle.ssh-mplp .ssh-mplp__intro{font-size:16px}
+  @media (max-width:749px){
+    .ssh-alle.ssh-mplp .ssh-mplp__hero{background:#EFA2C0!important}
+    .ssh-alle.ssh-mplp .ssh-mplp__hero>img{inset:0 0 auto 0!important;height:68%!important;object-position:50% 50%;-webkit-mask-image:linear-gradient(#000 72%,transparent)!important;mask-image:linear-gradient(#000 72%,transparent)!important}
   }
 </style>
 <script>
