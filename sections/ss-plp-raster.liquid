@@ -6,12 +6,43 @@
 {%- render 'ss-tokens' -%}
 <script src="{{ 'ssh-bubble-fly.js' | asset_url }}" defer></script>
 {%- assign st = section.settings -%}
+{%- capture zb_vis -%}
+  <div class="ssh-zb" aria-hidden="true">
+    <img class="ssh-zb__i ssh-zb__s1" src="{{ 'soapsister-hero-netzschwamm-weiss.png' | file_img_url: '400x' }}" alt="" width="400" height="484" loading="eager">
+    <img class="ssh-zb__i ssh-zb__s2" src="{{ 'soapsister-hero-netzschwamm-rosa.png' | file_img_url: '400x' }}" alt="" width="400" height="484" loading="eager">
+    <img class="ssh-zb__i ssh-zb__s3" src="{{ 'soapsister-hero-netzschwamm-blau.png' | file_img_url: '400x' }}" alt="" width="400" height="484" loading="eager">
+    <img class="ssh-zb__i ssh-zb__d1" src="{{ 'soapsister-hero-badeente-weiss.png' | file_img_url: '500x' }}" alt="" width="500" height="602" loading="eager">
+    <img class="ssh-zb__i ssh-zb__d2" src="{{ 'soapsister-hero-badeente-rosa.png' | file_img_url: '500x' }}" alt="" width="500" height="585" loading="eager">
+    <img class="ssh-zb__i ssh-zb__d3" src="{{ 'soapsister-hero-badeente-blau.png' | file_img_url: '500x' }}" alt="" width="500" height="608" loading="eager">
+  </div>
+{%- endcapture -%}
 {%- assign m_on = false -%}{%- if st.m_layout != 'off' -%}{%- assign m_on = true -%}{%- endif -%}
 <section class="ss-scope ssh-ras{% if m_on %} ssh-ras--m{% endif %}" id="SshRas-{{ section.id }}" data-bubble="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" style="--btn:{{ st.button }}">
-  <div class="ssh-ras__intro">
-    <h1 class="ssh-ras__h1">{{ st.heading | default: collection.title | escape }}</h1>
-    {%- if st.text != blank -%}<p class="ssh-ras__lead">{{ st.text | escape }}</p>{%- endif -%}
+  <div class="ssh-ras__hero">
+    <div class="ssh-ras__htxt">
+      <h1 class="ssh-ras__h1">{{ st.heading | default: collection.title | escape }}</h1>
+      {%- if st.text != blank -%}<p class="ssh-ras__lead">{{ st.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="ssh-ras__hvis">
+      {%- if st.m_hero != blank -%}
+        {{ st.m_hero | image_url: width: 1600 | image_tag: alt: '', loading: 'eager', sizes: '720px', widths: '720, 1080, 1440, 1600' }}
+      {%- else -%}
+        {{ zb_vis }}
+      {%- endif -%}
+    </div>
   </div>
+  <nav class="ssh-ras__chips" aria-label="Kategorien">
+    {%- if st.m_chips != blank -%}
+      {%- for link in linklists[st.m_chips].links -%}
+        <a class="ssh-ras__chip" href="{{ link.url }}"{% if link.url == collection.url or link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a class="ssh-ras__chip" href="/collections/all">Alle Produkte</a>
+      <a class="ssh-ras__chip" href="/collections/duschmousse">Duschmousse</a>
+      <a class="ssh-ras__chip" href="/collections/sets">Feelgood Sets</a>
+      <a class="ssh-ras__chip" href="/collections/badeente-netzschwamm"{% if collection.handle == 'badeente-netzschwamm' %} aria-current="page"{% endif %}>Zubehör</a>
+    {%- endif -%}
+  </nav>
 
   {%- for block in section.blocks -%}
     {%- assign c = block.settings -%}
@@ -97,12 +128,12 @@
 {%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
 {%- assign m_total = 0 -%}
 {%- for block in section.blocks -%}{%- assign m_total = m_total | plus: block.settings.products.count -%}{%- endfor -%}
-<ssh-mplp class="ss-scope ssh-mplp">
+<ssh-mplp class="ss-scope ssh-mplp ssh-rplp">
   <div class="ssh-mplp__hero">
     {%- if st.m_hero != blank -%}
       {{ st.m_hero | image_url: width: 1000 | image_tag: alt: '', loading: 'eager', sizes: '100vw', widths: '500, 750, 1000' }}
     {%- else -%}
-      <img src="{{ 'set_lollipop_tiegel_schwamm_ente_v3.png' | file_img_url: '1000x' }}" alt="" width="1000" height="1000" style="object-position:50% 72%">
+      {{ zb_vis }}
     {%- endif -%}
   </div>
   <div class="ssh-mplp__in">
@@ -400,6 +431,48 @@
   .ssh-ras__intro{padding:64px 7.4% 56px;display:flex;flex-direction:column;gap:14px}
   .ssh-ras__h1{margin:0;font-family:var(--ss-display,sans-serif);font-weight:900;text-transform:uppercase;font-size:clamp(56px,6.4vw,96px);line-height:.92;overflow-wrap:normal}
   .ssh-ras__lead{margin:0;font-size:20px;line-height:1.45;max-width:46ch}
+  /* Zubehoer-Hero wie auf den anderen Kategorieseiten (11.12.2026) */
+  .ssh-zb{position:absolute;inset:0;background:#FBEFF5;overflow:hidden}
+  .ssh-zb__i{position:absolute;height:auto;filter:drop-shadow(0 14px 14px rgba(117,31,101,.16))}
+  .ssh-zb__s1{left:12%;bottom:30%;width:19%}
+  .ssh-zb__s2{left:40.5%;bottom:34%;width:19%}
+  .ssh-zb__s3{left:69%;bottom:30%;width:19%}
+  .ssh-zb__d1{left:3%;bottom:5%;width:25%}
+  .ssh-zb__d2{left:37.5%;bottom:3%;width:25%}
+  .ssh-zb__d3{left:72%;bottom:5%;width:25%}
+  .ssh-ras .ssh-zb img.ssh-zb__i,.ssh-rplp .ssh-zb img.ssh-zb__i{position:absolute;inset:auto;height:auto!important;transform:none;filter:drop-shadow(0 14px 14px rgba(117,31,101,.16))}
+  .ssh-ras .ssh-zb img.ssh-zb__s1,.ssh-rplp .ssh-zb img.ssh-zb__s1{left:12%;bottom:33%;width:19%}
+  .ssh-ras .ssh-zb img.ssh-zb__s2,.ssh-rplp .ssh-zb img.ssh-zb__s2{left:40.5%;bottom:37%;width:19%}
+  .ssh-ras .ssh-zb img.ssh-zb__s3,.ssh-rplp .ssh-zb img.ssh-zb__s3{left:69%;bottom:33%;width:19%}
+  .ssh-ras .ssh-zb img.ssh-zb__d1,.ssh-rplp .ssh-zb img.ssh-zb__d1{left:3%;bottom:8%;width:25%}
+  .ssh-ras .ssh-zb img.ssh-zb__d2,.ssh-rplp .ssh-zb img.ssh-zb__d2{left:37.5%;bottom:6%;width:25%}
+  .ssh-ras .ssh-zb img.ssh-zb__d3,.ssh-rplp .ssh-zb img.ssh-zb__d3{left:72%;bottom:8%;width:25%}
+  .ssh-ras .ssh-ras__hero{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);width:calc(100% - 80px);max-width:1240px;min-height:400px;margin:16px auto 0;border-radius:32px;overflow:hidden;background:#F6E2EE}
+  .ssh-ras__htxt{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:40px 40px 40px 56px}
+  .ssh-ras .ssh-ras__hero .ssh-ras__h1{color:#751F65;font-size:clamp(44px,4.3vw,64px);line-height:1}
+  .ssh-ras .ssh-ras__hero .ssh-ras__lead{font-size:18px;max-width:34ch}
+  .ssh-ras__hvis{position:relative;min-height:400px}
+  .ssh-ras__hvis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ssh-ras__chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:28px 20px 8px}
+  .ssh-ras__chip{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid rgba(117,31,101,.18);color:#1D1D1B;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  .ssh-ras__chip:hover{border-color:#751F65}
+  .ssh-ras__chip[aria-current="page"]{background:#751F65;border-color:#751F65;color:#F1F1E9}
+  @media (min-width:750px) and (max-width:1099px){
+    .ssh-ras__htxt{padding:32px 24px 32px 32px}
+    .ssh-ras .ssh-ras__hero .ssh-ras__lead{font-size:16px}
+  }
+  @media (max-width:749px){
+    .ssh-ras .ssh-ras__hero{grid-template-columns:1fr;width:calc(100% - 40px);min-height:0}
+    .ssh-ras__hvis{min-height:0;aspect-ratio:16/10;order:-1}
+    .ssh-ras__htxt{padding:20px}
+    .ssh-rplp.ssh-mplp .ssh-mplp__hero{height:auto;aspect-ratio:16/10;background:#FBEFF5}
+    .ssh-rplp.ssh-mplp .ssh-mplp__hero>img{object-fit:cover;filter:none;transform:none}
+    .ssh-rplp.ssh-mplp .ssh-mplp__hero::after{display:none}
+    .ssh-rplp.ssh-mplp .ssh-mplp__in{position:static;height:auto;padding:18px 20px 0;display:block;text-align:left;color:#1D1D1B;pointer-events:auto}
+    .ssh-rplp.ssh-mplp .ssh-mplp__crumb{display:none}
+    .ssh-rplp.ssh-mplp .ssh-mplp__h1{margin:0;color:#751F65;text-shadow:none;font-size:clamp(40px,11.5vw,56px)}
+    .ssh-rplp.ssh-mplp .ssh-mplp__intro{margin:10px 0 0;max-width:none;font-size:16px;font-weight:400;color:#1D1D1B;text-shadow:none}
+  }
   .ssh-ras__row{margin:0 7.4%;padding:48px 0;border-top:2px solid rgba(29,29,27,.12);display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3fr);gap:40px;align-items:start}
   .ssh-ras__head{display:flex;flex-direction:column;gap:12px;position:sticky;top:120px}
   .ssh-ras__h2{margin:0;font-family:var(--ss-display,sans-serif);font-weight:900;text-transform:uppercase;font-size:clamp(36px,3.3vw,52px);line-height:.92;white-space:nowrap;overflow-wrap:normal}

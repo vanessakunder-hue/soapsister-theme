@@ -113,18 +113,18 @@
 {%- if m_on -%}
 {%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
 {%- if m_sets -%}
-  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'soapsister-anwendung-1-nehmen.jpg' -%}
+  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'set_lollipop_tiegel_schwamm_ente_v3.png' -%}{%- assign m_hpos = 'object-position:50% 70%' -%}
   {%- assign m_q1 = st.m_s_q1 -%}{%- assign m_a1 = st.m_s_a1 -%}{%- assign m_q2 = st.m_s_q2 -%}{%- assign m_a2 = st.m_s_a2 -%}{%- assign m_q3 = st.m_s_q3 -%}{%- assign m_a3 = st.m_s_a3 -%}
 {%- else -%}
-  {%- assign m_i = st.m_intro -%}{%- assign m_m = st.m_more -%}{%- assign m_hfile = 'soapsister-anwendung-2-aufschaeumen.jpg' -%}
+  {%- assign m_i = st.m_intro -%}{%- assign m_m = st.m_more -%}{%- assign m_hfile = 'soapsister-hero-pop-duschmousse-2400.jpg' -%}{%- assign m_hpos = 'object-position:50% 50%' -%}
   {%- assign m_q1 = st.m_faq_q1 -%}{%- assign m_a1 = st.m_faq_a1 -%}{%- assign m_q2 = st.m_faq_q2 -%}{%- assign m_a2 = st.m_faq_a2 -%}{%- assign m_q3 = st.m_faq_q3 -%}{%- assign m_a3 = st.m_faq_a3 -%}
 {%- endif -%}
 <ssh-mplp class="ss-scope ssh-mplp ssh-dplp">
   <div class="ssh-mplp__hero">
     {%- if st.m_hero != blank -%}
-      {{ st.m_hero | image_url: width: 1800 | image_tag: alt: '', loading: 'eager', sizes: '(min-width: 750px) 1240px, 100vw', widths: '500, 750, 1000, 1400, 1800' }}
+      {{ st.m_hero | image_url: width: 1800 | image_tag: alt: '', loading: 'eager', sizes: '(min-width: 750px) 720px, 100vw', widths: '500, 750, 1000, 1400, 1800' }}
     {%- else -%}
-      <img src="{{ m_hfile | file_img_url: '1800x' }}" alt="" width="1800" height="1080">
+      <img src="{{ m_hfile | file_img_url: '1600x' }}" alt="" width="1600" height="1000" style="{{ m_hpos }}">
     {%- endif -%}
   </div>
   <div class="ssh-mplp__in">
@@ -522,6 +522,31 @@
   @media (min-width:750px) and (max-width:1099px){
     .ssh-dplp .ssh-sb{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);padding:20px 28px 20px 16px}
   }
+  /* Hero ohne Weichzeichner: Bild scharf, Text daneben statt darauf (11.12.2026) */
+  @media (max-width:749px){
+    .ssh-dplp.ssh-mplp .ssh-mplp__hero{height:auto;aspect-ratio:16/10;background:#F6E2EE}
+    .ssh-dplp.ssh-mplp .ssh-mplp__hero img{object-fit:cover;filter:none;transform:none}
+    .ssh-dplp.ssh-mplp .ssh-mplp__hero::after{display:none}
+    .ssh-dplp.ssh-mplp .ssh-mplp__in{position:static;height:auto;padding:18px 20px 0;display:block;text-align:left;color:#1D1D1B;pointer-events:auto}
+    .ssh-dplp.ssh-mplp .ssh-mplp__crumb{display:none}
+    .ssh-dplp.ssh-mplp .ssh-mplp__h1{margin:0;color:#751F65;text-shadow:none;font-size:clamp(40px,11.5vw,56px)}
+    .ssh-dplp.ssh-mplp .ssh-mplp__intro{margin:10px 0 0;max-width:none;font-size:16px;font-weight:400;color:#1D1D1B;text-shadow:none}
+    .ssh-dplp.ssh-mplp .ssh-mplp__mbtn{display:inline;width:auto;margin:0;color:#751F65}
+  }
+  @media (min-width:750px){
+    .ssh-dplp .ssh-mplp__hero{height:400px;background:#F6E2EE}
+    .ssh-dplp .ssh-mplp__hero img{left:auto;right:0;width:58%!important;filter:none;transform:none}
+    .ssh-dplp .ssh-mplp__hero::after{display:none}
+    .ssh-dplp .ssh-mplp__in{right:auto;width:calc((100% - 80px) * .42);height:400px;padding:0 40px 0 56px;align-items:flex-start;text-align:left;color:#1D1D1B}
+    .ssh-dplp .ssh-mplp__in button,.ssh-dplp .ssh-mplp__in a{pointer-events:auto}
+    .ssh-dplp .ssh-mplp__h1{color:#751F65;text-shadow:none;font-size:clamp(44px,4.3vw,64px)}
+    .ssh-dplp .ssh-mplp__intro{margin:16px 0 0;max-width:34ch;font-size:18px;font-weight:400;color:#1D1D1B;text-shadow:none}
+    .ssh-dplp .ssh-mplp__mbtn{color:#751F65}
+  }
+  @media (min-width:750px) and (max-width:1099px){
+    .ssh-dplp .ssh-mplp__in{padding:0 24px 0 32px}
+    .ssh-dplp .ssh-mplp__intro{font-size:16px}
+  }
 </style>
 <script>
   if (!customElements.get('ssh-mplp')) {
@@ -820,11 +845,11 @@
     { "type": "text", "id": "text", "label": "Text", "default": "Drei Düfte, luftig aufgeschlagen. Klick dich durch." },
     { "type": "header", "content": "Mobil: Raster" },
     { "type": "select", "id": "m_layout", "label": "Mobile Ansicht", "options": [{ "value": "auto", "label": "Automatisch (Raster auf der Duschmousse-Vorlage)" }, { "value": "raster", "label": "Raster mit Karten" }, { "value": "off", "label": "Galerie wie Desktop" }], "default": "auto" },
-    { "type": "image_picker", "id": "m_hero", "label": "Bildstreifen oben", "info": "Leer = Schaumbild aus Dateien" },
+    { "type": "image_picker", "id": "m_hero", "label": "Bildstreifen oben", "info": "Leer = Dosen in Seifenblasen (Duschmousse) bzw. Set-Foto (Sets)" },
     { "type": "text", "id": "m_intro", "label": "Intro", "default": "Luftig aufgeschlagen, mit Aloe Vera und Mandelöl." },
     { "type": "textarea", "id": "m_more", "label": "Intro: Mehr anzeigen", "default": "Zu 96 % aus natürlichen Inhaltsstoffen, vegan und ohne Silikone, Parabene und Sulfate. In drei Düften: Lollipop, Coconut und Marshmallow, jeweils in 250 g und 75 g." },
     { "type": "link_list", "id": "m_chips", "label": "Kategorie-Chips", "info": "Leer = Alle Produkte, Duschmousse, Feelgood Sets, Zubehör" },
-    { "type": "checkbox", "id": "m_set_show", "label": "Set-Karte zeigen", "default": true },
+    { "type": "checkbox", "id": "m_set_show", "label": "Set-Band zeigen", "default": false },
     { "type": "product", "id": "m_set_product", "label": "Set-Produkt für den Preis", "info": "Leer = Feelgood Set Lollipop" },
     { "type": "text", "id": "m_set_text", "label": "Set-Karte Text", "default": "Mit Schwamm und Ente" },
     { "type": "url", "id": "m_set_link", "label": "Set-Karte Link", "info": "Leer = Kategorie Feelgood Sets" },
@@ -838,7 +863,7 @@
     { "type": "header", "content": "Mobil: Set-Kategorie" },
     { "type": "text", "id": "m_s_intro", "label": "Intro", "default": "Duschmousse, Netzschwamm und Badeente in deiner Sorte." },
     { "type": "textarea", "id": "m_s_more", "label": "Intro: Mehr anzeigen", "default": "Im Set zahlst du weniger als für die drei Teile einzeln. Für dich oder deine Sister." },
-    { "type": "checkbox", "id": "m_s_cross_show", "label": "Kachel zum Duschmousse zeigen", "default": true },
+    { "type": "checkbox", "id": "m_s_cross_show", "label": "Kachel zum Duschmousse zeigen", "default": false },
     { "type": "text", "id": "m_s_cross_title", "label": "Kachel Titel", "default": "Nur Duschmousse" },
     { "type": "text", "id": "m_s_cross_text", "label": "Kachel Text", "default": "Drei Düfte, 250 g oder 75 g" },
     { "type": "url", "id": "m_s_cross_link", "label": "Kachel Link", "info": "Leer = Kategorie Duschmousse" },
