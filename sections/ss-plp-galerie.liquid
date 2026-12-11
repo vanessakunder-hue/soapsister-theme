@@ -113,7 +113,7 @@
 {%- if m_on -%}
 {%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
 {%- if m_sets -%}
-  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'soapsister-navi-feelgood-pyjama.jpg' -%}{%- assign m_hpos = 'object-position:50% 62%' -%}
+  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'soapsister-set-lifestyle.jpg' -%}{%- assign m_hpos = 'object-position:50% 40%' -%}
   {%- assign m_q1 = st.m_s_q1 -%}{%- assign m_a1 = st.m_s_a1 -%}{%- assign m_q2 = st.m_s_q2 -%}{%- assign m_a2 = st.m_s_a2 -%}{%- assign m_q3 = st.m_s_q3 -%}{%- assign m_a3 = st.m_s_a3 -%}
 {%- else -%}
   {%- assign m_i = st.m_intro -%}{%- assign m_m = st.m_more -%}{%- assign m_hfile = 'soapsister-hero-pop-duschmousse-2400.jpg' -%}{%- assign m_hpos = 'object-position:50% 50%' -%}
@@ -125,7 +125,7 @@
       {{ st.m_hero | image_url: width: 1800 | image_tag: alt: '', loading: 'eager', sizes: '(min-width: 750px) 1240px, 100vw', widths: '500, 750, 1000, 1400, 1800' }}
     {%- else -%}
       {%- if m_sets -%}
-        <img src="{{ m_hfile | file_img_url: '1800x' }}" alt="" width="1800" height="892" style="{{ m_hpos }}">
+        <img class="ssh-dplp__setimg" src="{{ m_hfile | file_img_url: '1344x' }}" alt="" width="1344" height="1800" loading="eager">
       {%- else -%}
         <img src="{{ 'soapsister-pdp-lollipop-3.jpg' | file_img_url: '1600x' }}" alt="" width="1600" height="1600" loading="eager" style="object-position:50% 45%">
       {%- endif -%}
@@ -527,6 +527,8 @@
     .ssh-dplp .ssh-sb{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);padding:20px 28px 20px 16px}
   }
   /* Hero als Vollbild: scharf, neutraler Verlauf unten, Text unten links (11.12.2026) */
+  .ssh-dplp.ssh-mplp .ssh-mplp__hero img.ssh-dplp__setimg{object-position:50% 40%!important}
+  @media (min-width:750px){.ssh-dplp.ssh-mplp .ssh-mplp__hero img.ssh-dplp__setimg{object-position:50% 22%!important}}
   .ssh-dplp.ssh-mplp .ssh-mplp__hero{background:#2A2427!important}
   .ssh-dplp.ssh-mplp .ssh-mplp__hero img{filter:none!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important}
   .ssh-dplp.ssh-mplp .ssh-mplp__hero::after{display:block!important;content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(29,29,27,.68) 0%,rgba(29,29,27,.36) 32%,rgba(29,29,27,0) 60%),linear-gradient(90deg,rgba(29,29,27,.24) 0%,rgba(29,29,27,0) 55%)!important;pointer-events:none}
