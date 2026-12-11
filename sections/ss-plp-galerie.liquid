@@ -113,7 +113,7 @@
 {%- if m_on -%}
 {%- assign m_bub = 'soapsister-seifenblase-rosa.png' | file_url -%}
 {%- if m_sets -%}
-  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'soapsister-navi-feelgood-pool.jpg' -%}{%- assign m_hpos = 'object-position:50% 62%' -%}
+  {%- assign m_i = st.m_s_intro -%}{%- assign m_m = st.m_s_more -%}{%- assign m_hfile = 'soapsister-navi-feelgood-pyjama.jpg' -%}{%- assign m_hpos = 'object-position:50% 62%' -%}
   {%- assign m_q1 = st.m_s_q1 -%}{%- assign m_a1 = st.m_s_a1 -%}{%- assign m_q2 = st.m_s_q2 -%}{%- assign m_a2 = st.m_s_a2 -%}{%- assign m_q3 = st.m_s_q3 -%}{%- assign m_a3 = st.m_s_a3 -%}
 {%- else -%}
   {%- assign m_i = st.m_intro -%}{%- assign m_m = st.m_more -%}{%- assign m_hfile = 'soapsister-hero-pop-duschmousse-2400.jpg' -%}{%- assign m_hpos = 'object-position:50% 50%' -%}
@@ -127,11 +127,7 @@
       {%- if m_sets -%}
         <img src="{{ m_hfile | file_img_url: '1800x' }}" alt="" width="1800" height="892" style="{{ m_hpos }}">
       {%- else -%}
-        <div class="ssh-trip">
-          <img class="ssh-trip__i" src="{{ 'soapsister-plp-band-lollipop-v2.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="750" loading="eager" style="object-position:42% 50%">
-          <img class="ssh-trip__i" src="{{ 'soapsister-plp-band-coconut.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="750" loading="eager" style="object-position:62% 50%">
-          <img class="ssh-trip__i" src="{{ 'soapsister-plp-band-marshmallow-v3.jpg' | file_img_url: '2400x' }}" alt="" width="2400" height="750" loading="eager" style="object-position:50% 50%">
-        </div>
+        <img src="{{ 'soapsister-pdp-lollipop-3.jpg' | file_img_url: '1600x' }}" alt="" width="1600" height="1600" loading="eager" style="object-position:50% 45%">
       {%- endif -%}
     {%- endif -%}
   </div>

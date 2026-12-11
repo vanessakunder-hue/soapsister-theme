@@ -10,12 +10,12 @@
     {%- if st.hero_desktop != blank -%}
       {{ st.hero_desktop | image_url: width: 2400 | image_tag: class: 'ssh-alle__hd', alt: '', loading: 'eager', sizes: '(min-width: 750px) 1240px, 1px', widths: '1200, 1800, 2400' }}
     {%- else -%}
-      <img class="ssh-alle__hd" src="{{ 'soapsister-navi-mousse-logo.jpg' | file_img_url: '1672x' }}" alt="" width="1672" height="941" loading="eager">
+      <img class="ssh-alle__hd" src="{{ 'image-1793632160546.png' | file_img_url: '1500x' }}" alt="" width="1500" height="1500" loading="eager">
     {%- endif -%}
     {%- if st.hero != blank -%}
       {{ st.hero | image_url: width: 1000 | image_tag: alt: '', loading: 'eager', sizes: '100vw', widths: '500, 750, 1000' }}
     {%- else -%}
-      <img src="{{ 'soapsister-navi-mousse-logo.jpg' | file_img_url: '1000x' }}" alt="" width="1000" height="563">
+      <img src="{{ 'image-1793632160546.png' | file_img_url: '1000x' }}" alt="" width="1000" height="1000">
     {%- endif -%}
   </div>
   <div class="ssh-mplp__in">
@@ -273,10 +273,8 @@
     .ssh-alle.ssh-mplp .ssh-mplp__h1{font-size:clamp(56px,5.6vw,88px)!important;line-height:.95!important}
     .ssh-alle.ssh-mplp .ssh-mplp__intro{font-size:18px!important}
   }
-  @media (max-width:749px){
-    .ssh-alle.ssh-mplp .ssh-mplp__hero{background:#EFA2C0!important}
-    .ssh-alle.ssh-mplp .ssh-mplp__hero>img{inset:0 0 auto 0!important;height:68%!important;object-position:50% 50%;-webkit-mask-image:linear-gradient(#000 72%,transparent)!important;mask-image:linear-gradient(#000 72%,transparent)!important}
-  }
+  .ssh-alle.ssh-mplp .ssh-mplp__hero img.ssh-alle__hd{object-position:50% 36%!important}
+  .ssh-alle.ssh-mplp .ssh-mplp__hero>img{object-position:50% 40%}
 </style>
 <script>
   (function () {

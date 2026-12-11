@@ -7,7 +7,7 @@
 <script src="{{ 'ssh-bubble-fly.js' | asset_url }}" defer></script>
 {%- assign st = section.settings -%}
 {%- capture zb_vis -%}
-  <img class="ssh-zb-img" src="{{ 'feelgood_badewanne_schaum_2400x1600_aced6a5f-96ce-47dc-92b7-e40433454b28.png' | file_img_url: '2400x' }}" alt="" width="2400" height="1067" loading="eager" style="object-position:50% 38%">
+  <img class="ssh-zb-img" src="{{ 'soapsister-set-lollipop-schaum.jpg' | file_img_url: '1024x' }}" alt="" width="1024" height="1536" loading="eager" style="object-position:50% 50%">
 {%- endcapture -%}
 {%- assign m_on = false -%}{%- if st.m_layout != 'off' -%}{%- assign m_on = true -%}{%- endif -%}
 <section class="ss-scope ssh-ras{% if m_on %} ssh-ras--m{% endif %}" id="SshRas-{{ section.id }}" data-bubble="{{ 'soapsister-seifenblase-rosa.png' | file_url }}" style="--btn:{{ st.button }}">
@@ -466,15 +466,6 @@
     .ssh-rplp.ssh-mplp .ssh-mplp__h1{font-size:clamp(56px,5.6vw,88px)!important;line-height:.95!important}
     .ssh-rplp.ssh-mplp .ssh-mplp__intro{font-size:18px!important}
   }
-  /* Zubehoer: helles Motiv, daher cremefarbener Verlauf und dunkle Schrift */
-  .ssh-ras .ssh-ras__hero{background:#EEEAE3}
-  .ssh-ras__hvis::after{background:linear-gradient(0deg,rgba(251,248,243,.92) 0%,rgba(251,248,243,.55) 30%,rgba(251,248,243,0) 58%),linear-gradient(90deg,rgba(251,248,243,.5) 0%,rgba(251,248,243,0) 50%)}
-  .ssh-ras__htxt{color:#1D1D1B}
-  .ssh-ras .ssh-ras__hero .ssh-ras__h1,.ssh-ras .ssh-ras__hero .ssh-ras__lead{color:#1D1D1B;text-shadow:none}
-  .ssh-rplp.ssh-mplp .ssh-mplp__hero{background:#EEEAE3!important}
-  .ssh-rplp.ssh-mplp .ssh-mplp__hero::after{background:linear-gradient(0deg,rgba(251,248,243,.94) 0%,rgba(251,248,243,.6) 34%,rgba(251,248,243,0) 62%)!important}
-  .ssh-rplp.ssh-mplp .ssh-mplp__in{color:#1D1D1B!important}
-  .ssh-rplp.ssh-mplp .ssh-mplp__h1,.ssh-rplp.ssh-mplp .ssh-mplp__intro{color:#1D1D1B!important;text-shadow:none!important}
   .ssh-ras__row{margin:0 7.4%;padding:48px 0;border-top:2px solid rgba(29,29,27,.12);display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3fr);gap:40px;align-items:start}
   .ssh-ras__head{display:flex;flex-direction:column;gap:12px;position:sticky;top:120px}
   .ssh-ras__h2{margin:0;font-family:var(--ss-display,sans-serif);font-weight:900;text-transform:uppercase;font-size:clamp(36px,3.3vw,52px);line-height:.92;white-space:nowrap;overflow-wrap:normal}
