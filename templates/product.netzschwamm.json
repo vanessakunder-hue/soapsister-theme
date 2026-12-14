@@ -1,0 +1,110 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ss-pdp",
+      "settings": {
+        "crumb_label": "Zubehör",
+        "crumb_link": "/collections/badeente-netzschwamm",
+        "use_title": true,
+        "media_contain": true,
+        "switch_label": "Farbe",
+        "hide_set_option": true,
+        "kind": "Netzschwamm",
+        "usps": "Passt zu jeder Sorte|Auch im Feelgood Set",
+        "usage": "<p>Netzschwamm nass machen, eine Fingerspitze Duschmousse darauf geben und aufschäumen. Den Schaum danach gründlich abspülen.</p>",
+        "steps_heading": "So geht's.",
+        "step1_image": "shopify://shop_images/soapsister-pdp-lollipop-4.jpg",
+        "step2_image": "shopify://shop_images/soapsister-pdp-schritt-aufschaeumen.jpg",
+        "step3_image": "shopify://shop_images/soapsister-pdp-lollipop-5.jpg",
+        "set_label": "Zum Feelgood Set",
+        "others_heading": "Weitere Farben."
+      },
+      "blocks": {
+        "rosa": {
+          "type": "sorte",
+          "settings": {
+            "product": "netzschwamm-rosa",
+            "name": "Rosa",
+            "sub": "Netzschwamm · passt zu Duschmousse Lollipop",
+            "description": "<p>Mit dem nassen Netzschwamm schäumst du die Duschmousse auf. Der Netzschwamm in Rosa gehört zur Sorte Lollipop und ist zusammen mit Duschmousse und Badeente in derselben Farbe Teil vom Feelgood Set Lollipop.</p>",
+            "ink": "#751F65",
+            "ink_soft": "#4A1240",
+            "button": "#751F65",
+            "dot": "#E08FBC",
+            "tint": "#F6E2EE",
+            "circle": "#F6E2EE",
+            "set_product": "feelgood-set-lollipop",
+            "set_heading": "Komplett im Feelgood Set.",
+            "set_text": "Duschmousse Lollipop, Netzschwamm und Badeente in Rosa.",
+            "set_image": "shopify://shop_images/soapsister-pdp-lollipop-4.jpg",
+            "mousse": "duschmousse-lollipop",
+            "duck": "badeente-rosa",
+            "sponge": "netzschwamm-rosa"
+          }
+        },
+        "weiss": {
+          "type": "sorte",
+          "settings": {
+            "product": "netzschwamm-weiss",
+            "name": "Weiß",
+            "sub": "Netzschwamm · passt zu Duschmousse Coconut",
+            "description": "<p>Mit dem nassen Netzschwamm schäumst du die Duschmousse auf. Der Netzschwamm in Weiß gehört zur Sorte Coconut und ist zusammen mit Duschmousse und Badeente in derselben Farbe Teil vom Feelgood Set Coconut.</p>",
+            "ink": "#1D1D1B",
+            "ink_soft": "#1D1D1B",
+            "button": "#1D1D1B",
+            "dot": "#F7F5F0",
+            "tint": "#E8E5DE",
+            "circle": "#F8F7F3",
+            "set_product": "feelgood-set-coconut",
+            "set_heading": "Komplett im Feelgood Set.",
+            "set_text": "Duschmousse Coconut, Netzschwamm und Badeente in Weiß.",
+            "set_image": "shopify://shop_images/soapsister-pdp-set-coconut.jpg",
+            "mousse": "duschmousse-coconut",
+            "duck": "badeente-weiss",
+            "sponge": "netzschwamm-weiss"
+          }
+        },
+        "blau": {
+          "type": "sorte",
+          "settings": {
+            "product": "netzschwamm-blau",
+            "name": "Blau",
+            "sub": "Netzschwamm · passt zu Duschmousse Marshmallow",
+            "description": "<p>Mit dem nassen Netzschwamm schäumst du die Duschmousse auf. Der Netzschwamm in Blau gehört zur Sorte Marshmallow und ist zusammen mit Duschmousse und Badeente in derselben Farbe Teil vom Feelgood Set Marshmallow.</p>",
+            "ink": "#1D1D1B",
+            "heading_color": "#1D3F52",
+            "ink_soft": "#1D1D1B",
+            "button": "#1D3F52",
+            "dot": "#21B5EA",
+            "tint": "#DDF0FA",
+            "circle": "#C4E7F7",
+            "set_product": "feelgood-set-marshmallow",
+            "set_heading": "Komplett im Feelgood Set.",
+            "set_text": "Duschmousse Marshmallow, Netzschwamm und Badeente in Blau.",
+            "set_image": "shopify://shop_images/soapsister-pdp-marshmallow-4.jpg",
+            "mousse": "duschmousse-marshmallow",
+            "duck": "badeente-blau",
+            "sponge": "netzschwamm-blau"
+          }
+        }
+      },
+      "block_order": [
+        "rosa",
+        "weiss",
+        "blau"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
