@@ -10,6 +10,7 @@
   assign cta_link = section.settings.cta_link | default: '/collections/duschmousse'
 -%}
 {%- render 'ss-tokens' -%}
+<link rel="stylesheet" href="{{ 'hs-bubbles.css' | asset_url }}" media="print" onload="this.media='all'">
 <style>
   {{ sid }} { position: relative; display: block; overflow: hidden; background: #F1E6F1; color: var(--ss-plum); }
   {{ sid }} .hs__stage { position: relative; height: clamp(560px, 55.8vw, 960px); }
@@ -56,14 +57,14 @@
     {{ sid }} .hs__img { margin-top: 0; }
   }
   /* Bewegung (14.12.2026): Bild atmet, Seifenblasen steigen auf und platzen beim Antippen, Maus-Parallaxe am Desktop */
-  {{ sid }} .hs__fx { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; translate: calc(var(--hs-mx, 0) * 16px) calc(var(--hs-my, 0) * 10px); transition: translate .6s cubic-bezier(.16,1,.3,1); }
+  {{ sid }} .hs__fx { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; mix-blend-mode: screen; translate: calc(var(--hs-mx, 0) * 16px) calc(var(--hs-my, 0) * 10px); transition: translate .6s cubic-bezier(.16,1,.3,1); }
   {{ sid }} .hs__img { animation: hs-breathe 16s ease-in-out infinite alternate; translate: calc(var(--hs-mx, 0) * -10px) calc(var(--hs-my, 0) * -6px); transition: translate .8s cubic-bezier(.16,1,.3,1); transform-origin: 50% 55%; }
   {{ sid }} .hs__bottom { z-index: 2; }
   {{ sid }} .hs__bub { position: absolute; left: var(--x); bottom: calc(var(--s) * -1.2); width: var(--s); height: var(--s); pointer-events: auto; cursor: pointer; opacity: 0;
     animation: hs-rise var(--d) linear var(--delay) infinite; -webkit-tap-highlight-color: transparent; }
   {{ sid }} .hs__bub i { position: absolute; inset: 0; border-radius: 50%; animation: hs-sway calc(var(--d) / 3) ease-in-out var(--delay) infinite alternate;
-    background: radial-gradient(circle at 31% 27%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,0) 15%), radial-gradient(circle at 68% 76%, rgba(255,255,255,.55) 0 4%, rgba(255,255,255,0) 10%), radial-gradient(circle, rgba(255,255,255,.04) 56%, rgba(246,190,226,.45) 70%, rgba(150,215,245,.5) 84%, rgba(255,255,255,.92) 97%, rgba(255,255,255,0) 100%);
-    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75), 0 4px 14px rgba(117,31,101,.08); transition: scale .25s ease, opacity .25s ease; }
+    background-color: #000; background-size: cover; background-position: center; background-repeat: no-repeat;
+    transition: scale .25s ease, opacity .25s ease; }
   {{ sid }} .hs__bub:hover i { scale: 1.08; }
   {{ sid }} .hs__bub.is-pop { animation-play-state: paused; pointer-events: none; }
   {{ sid }} .hs__bub.is-pop i { animation: hs-pop .38s cubic-bezier(.16,1,.3,1) forwards; }
@@ -116,8 +117,8 @@
       window.addEventListener('resize', setH);
       const spawn = (first) => {
         const b = document.createElement('span');
-        b.className = 'hs__bub';
-        const s = Math.round(r(small ? 12 : 16, small ? 46 : 78));
+        b.className = 'hs__bub hs__bub--' + 'abf'[Math.floor(Math.random() * 3)];
+        const s = Math.round(r(small ? 14 : 18, small ? 52 : 92));
         const d = r(10, 19);
         b.style.cssText = `--s:${s}px;--x:${r(1, 97).toFixed(1)}%;--d:${d.toFixed(1)}s;--delay:${first ? (-r(0, d)).toFixed(1) : r(0, 2).toFixed(1)}s;--sw:${Math.round(r(8, 26))}px`;
         b.appendChild(document.createElement('i'));
