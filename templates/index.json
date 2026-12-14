@@ -2057,7 +2057,8 @@
         "image_alt": "Duschmousse Coconut, Marshmallow und Lollipop in Seifenblasen",
         "heading": "Luftiges Duschmousse\nfür zarte Haut.",
         "text": "Tipp auf eine Bubble und entdeck dein Duschmousse: luftig aufgeschlagen, mit Aloe Vera und Mandelöl."
-      }
+      },
+      "disabled": true
     },
     "ssh_sorten": {
       "type": "ss-home-sorten",
@@ -2319,9 +2320,20 @@
       "type": "ss-home-ballpit",
       "disabled": true,
       "settings": {}
+    },
+    "ss_hero_schaum": {
+      "type": "ss-hero-schaum",
+      "settings": {
+        "image_alt": "Duschmousse Coconut, Marshmallow und Lollipop im Schaum",
+        "show_logo": true,
+        "heading": "Schaumiges Duschmousse",
+        "cta_label": "Jetzt entdecken",
+        "cta_link": ""
+      }
     }
   },
   "order": [
+    "ss_hero_schaum",
     "ss_hero_pop",
     "ssh_sorten",
     "ssh_set",

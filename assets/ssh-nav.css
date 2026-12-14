@@ -228,3 +228,43 @@ ssh-mega.ssh-mega .ssh-n2__sheet{
   #header-component .header__row--top .header__columns{grid-gap:24px}
   #header-component .header__column--left{gap:24px}
 }
+
+/* Navi im rhode-Stil (14.12.2026): Leiste als Karte mit schmalem Rand, Logo mittig, Menü links, Aktionen rechts als Text.
+   Auf der Startseite hängt der Hero direkt an der Leiste und bildet mit ihr eine Karte. */
+#header-component{--ssh-pill-y:10px;--ssh-pill-x:16px}
+#header-component .header__row--top{border-radius:18px;box-shadow:none!important;background-color:#FBF8F3!important}
+#header-component .header__row--top .header__columns{padding:0 32px;min-height:76px;grid-gap:24px}
+#header-component .header-logo__image{max-height:34px}
+#header-component .menu-list__link{font-family:var(--font-body--family);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#1D1D1B}
+#header-component .menu-list__link-title{padding-inline:11px}
+#header-component .menu-list__link:hover,#header-component .menu-list__link:focus-visible,#header-component .menu-list__link[aria-expanded="true"]{color:#751F65}
+@media screen and (min-width:1200px) and (max-width:1399px){
+  #header-component .menu-list__link{font-size:13px;letter-spacing:.04em}
+  #header-component .menu-list__link-title{padding-inline:8px}
+}
+@media screen and (min-width:750px){
+  #header-component .header-actions__text-style,#header-component .account-button__text,#header-component .header-actions__cart-icon--text{font-family:var(--font-body--family);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#1D1D1B}
+  #header-component [data-testid="cart-drawer-trigger"],#header-component .action__cart,#header-component .account-button,#header-component .account-button shopify-account::part(signed-out-avatar){width:auto!important;height:44px;padding-inline:10px;background:transparent!important;color:#1D1D1B;border-radius:0}
+  #header-component [data-testid="cart-drawer-trigger"]:hover,#header-component .action__cart:hover{transform:none}
+  #header-component .header-actions__text-style:hover,#header-component .account-button:hover{opacity:1;color:#751F65}
+  #header-component .search-action button{background:transparent!important;color:#1D1D1B}
+  #header-component .search-action button:hover{color:#751F65}
+  #header-component .account-button{margin-left:0!important}
+}
+@media screen and (min-width:990px){.content-for-layout[data-template="index"] > .shopify-section:first-child{margin-top:0!important}}
+.content-for-layout[data-template="index"]{padding-top:0}
+body:has(.content-for-layout[data-template="index"] > .shopify-section:first-child .hs) #header-component .header__row--top{border-radius:18px 18px 0 0}
+@media screen and (max-width:749px){
+  #header-component{--ssh-pill-y:8px;--ssh-pill-x:8px}
+  #header-component .header__row--top{border-radius:14px}
+  #header-component .header__row--top .header__columns{padding:4px 8px;min-height:58px}
+  #header-component .header-logo__image{max-height:24px}
+  body:has(.content-for-layout[data-template="index"] > .shopify-section:first-child .hs) #header-component .header__row--top{border-radius:14px 14px 0 0}
+}
+@media screen and (min-width:750px){
+  #header-component .header-logo__image{max-height:40px}
+  #header-component .search-action button{width:auto!important;height:44px;padding-inline:10px;overflow:visible;border-radius:0}
+  #header-component .account-button,#header-component .account-button *{color:#1D1D1B!important}
+  #header-component .account-button:hover,#header-component .account-button:hover *{color:#751F65!important}
+  #header-component .header__column--right,#header-component header-actions{gap:14px!important}
+}
