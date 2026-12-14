@@ -34,8 +34,8 @@
           "settings": {
             "product": "badeente-rosa",
             "name": "Rosa",
-            "sub": "Badeente · Teil vom Feelgood Set Lollipop",
-            "description": "<p>Die Badeente in Rosa passt zu jeder Duschmousse. Farblich gehört sie zu Lollipop und ist zusammen mit Duschmousse und Netzschwamm in Rosa Teil vom Feelgood Set Lollipop.</p>",
+            "sub": "Badeente · auch im Feelgood Set Lollipop",
+            "description": "<p>Die Badeente in Rosa passt zu jeder Duschmousse. Farblich gehört sie zu Lollipop. Es gibt sie einzeln oder zusammen mit Duschmousse und Netzschwamm in Rosa im Feelgood Set Lollipop.</p>",
             "ink": "#751F65",
             "ink_soft": "#4A1240",
             "button": "#751F65",
@@ -56,8 +56,8 @@
           "settings": {
             "product": "badeente-weiss",
             "name": "Weiß",
-            "sub": "Badeente · Teil vom Feelgood Set Coconut",
-            "description": "<p>Die Badeente in Weiß passt zu jeder Duschmousse. Farblich gehört sie zu Coconut und ist zusammen mit Duschmousse und Netzschwamm in Weiß Teil vom Feelgood Set Coconut.</p>",
+            "sub": "Badeente · auch im Feelgood Set Coconut",
+            "description": "<p>Die Badeente in Weiß passt zu jeder Duschmousse. Farblich gehört sie zu Coconut. Es gibt sie einzeln oder zusammen mit Duschmousse und Netzschwamm in Weiß im Feelgood Set Coconut.</p>",
             "ink": "#1D1D1B",
             "ink_soft": "#1D1D1B",
             "button": "#1D1D1B",
@@ -78,8 +78,8 @@
           "settings": {
             "product": "badeente-blau",
             "name": "Blau",
-            "sub": "Badeente · Teil vom Feelgood Set Marshmallow",
-            "description": "<p>Die Badeente in Blau passt zu jeder Duschmousse. Farblich gehört sie zu Marshmallow und ist zusammen mit Duschmousse und Netzschwamm in Blau Teil vom Feelgood Set Marshmallow.</p>",
+            "sub": "Badeente · auch im Feelgood Set Marshmallow",
+            "description": "<p>Die Badeente in Blau passt zu jeder Duschmousse. Farblich gehört sie zu Marshmallow. Es gibt sie einzeln oder zusammen mit Duschmousse und Netzschwamm in Blau im Feelgood Set Marshmallow.</p>",
             "ink": "#1D1D1B",
             "heading_color": "#1D3F52",
             "ink_soft": "#1D1D1B",
