@@ -93,7 +93,8 @@
             "set_image": "shopify://shop_images/soapsister-pdp-marshmallow-4.jpg",
             "mousse": "duschmousse-marshmallow",
             "duck": "badeente-blau",
-            "sponge": "netzschwamm-blau"
+            "sponge": "netzschwamm-blau",
+            "set_pos": "object-position:50% 40%"
           }
         }
       },

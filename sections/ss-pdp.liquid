@@ -240,7 +240,7 @@
       <div class="ssh-pdp__set-in">
         <div class="ssh-pdp__set-media">
           {%- assign simg = c.set_image | default: setp.featured_image -%}
-          {%- if simg != blank -%}{{ simg | image_url: width: 1200 | image_tag: class: 'ssh-pdp__set-img', alt: '', loading: 'lazy', sizes: '(max-width: 749px) 100vw, 40vw', widths: '600, 900, 1200' }}{%- endif -%}
+          {%- if simg != blank -%}{{ simg | image_url: width: 1200 | image_tag: class: 'ssh-pdp__set-img', style: c.set_pos, alt: '', loading: 'lazy', sizes: '(max-width: 749px) 100vw, 40vw', widths: '600, 900, 1200' }}{%- endif -%}
           <span class="ssh-pdp__set-acc" aria-hidden="true">
             {%- if c.sponge.featured_image -%}{{ c.sponge.featured_image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', class: 'ssh-pdp__acc-sponge', sizes: '125px' }}{%- endif -%}
             {%- if c.duck.featured_image -%}{{ c.duck.featured_image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', class: 'ssh-pdp__acc-duck', sizes: '118px' }}{%- endif -%}
@@ -695,6 +695,7 @@
         { "type": "text", "id": "set_items", "label": "Set-Option: Inhalt", "default": "Netzschwamm und Badeente" },
         { "type": "text", "id": "set_text", "label": "Text zum Set", "default": "Mit Netzschwamm und Badeente." },
         { "type": "image_picker", "id": "set_image", "label": "Bild zum Set" },
+        { "type": "text", "id": "set_pos", "label": "Bildausschnitt Set (CSS, z. B. object-position:50% 50%)" },
         { "type": "product", "id": "duck", "label": "Badeente (Bild und Einzelpreis)" },
         { "type": "product", "id": "sponge", "label": "Netzschwamm (Bild und Einzelpreis)" },
         { "type": "product", "id": "mousse", "label": "Duschmousse im Set (nur bei Zubehör, für den Statt-Preis)" },
