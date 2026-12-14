@@ -2181,7 +2181,9 @@
       ],
       "settings": {
         "show_trail": true,
-        "bg": "#F4F1EA"
+        "bg": "#F7EDEF",
+        "ink": "#3B1435",
+        "stop_ink": "#3B1435"
       }
     },
     "ssh_steps": {

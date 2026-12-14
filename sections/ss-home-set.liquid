@@ -2,7 +2,7 @@
 <script src="{{ 'ssh-trail.js' | asset_url }}" defer></script>
 {%- render 'ss-tokens' -%}
 {%- assign ring = 'soapsister-seifenblase-hell.png' | file_url -%}
-<ssh-set class="ss-scope ssh-sec ssh-set" id="{{ section.settings.anchor | default: section.id }}" style="display:block;background:{{ section.settings.bg }};color:{{ section.settings.ink }}">
+<ssh-set class="ss-scope ssh-sec ssh-set" id="{{ section.settings.anchor | default: section.id }}" style="display:block;background:{{ section.settings.bg }};color:{{ section.settings.ink }};--set-ink:{{ section.settings.ink }}">
   {%- render 'ssh-trail', s: section.settings, seed: 20 -%}
   <div class="ssh-sec__in ssh-set__row">
     <div class="ssh-set__stage">
@@ -125,19 +125,19 @@
   .ssh-set__sponge{position:absolute;right:4%;bottom:6%;width:28%;height:auto;display:block;z-index:2;filter:drop-shadow(0 16px 18px rgba(117,31,101,.24))}
   .ssh-set__copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
   .ssh-set__tabs{display:flex;gap:10px;flex-wrap:wrap}
-  .ssh-set__tab{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 10px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:600;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:#751F65;background:rgba(241,241,233,.6);border:0;transition:background .2s,color .2s}
-  .ssh-set__tab[aria-selected="true"]{background:#751F65;color:#EAEDE8}
-  .ssh-set__dot{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(117,31,101,.25)}
+  .ssh-set__tab{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 10px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:600;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--set-ink,#751F65);background:#fff;border:0;transition:background .2s,color .2s}
+  .ssh-set__tab[aria-selected="true"]{background:var(--set-ink,#751F65);color:#EAEDE8}
+  .ssh-set__dot{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(59,20,53,.16)}
   .ssh-set__panel{display:flex;flex-direction:column;gap:20px}
   .ssh-set__panel[hidden]{display:none}
-  .ssh-set__list{list-style:none;margin:0;padding:0;border-top:2px solid rgba(117,31,101,.25)}
-  .ssh-set__item{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:2px solid rgba(117,31,101,.25);font-size:20px}
+  .ssh-set__list{list-style:none;margin:0;padding:0;border-top:2px solid rgba(59,20,53,.16)}
+  .ssh-set__item{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:2px solid rgba(59,20,53,.16);font-size:20px}
   .ssh-set__item span:last-child{font-weight:600}
   .ssh-set__price{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .ssh-set__single{font-size:18px}
   .ssh-set__big{font-weight:600;font-size:46px;line-height:1;letter-spacing:.01em}
-  .ssh-set__save{background:#751F65;color:#EAEDE8;border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px;letter-spacing:.1em;text-transform:uppercase}
-  .ssh-set__add{background:#751F65;color:#EAEDE8;padding:19px 36px}
+  .ssh-set__save{background:var(--set-ink,#751F65);color:#EAEDE8;border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px;letter-spacing:.1em;text-transform:uppercase}
+  .ssh-set__add{background:var(--set-ink,#751F65);color:#EAEDE8;padding:19px 36px}
   .ssh-set__add:disabled{opacity:.5;cursor:not-allowed}
   @media (max-width:749px){.ssh-set__row{gap:36px}.ssh-set__stage{flex-basis:100%}.ssh-set__copy{flex-basis:100%}.ssh-set__big{font-size:38px}.ssh-set__item{font-size:18px}.ssh-set__add{width:100%}}
   .ssh-set__mimg{display:none}
@@ -146,9 +146,9 @@
     .ssh-set__row{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}
     .ssh-set__copy{display:contents}
     .ssh-set .ssh-h2{order:1}
-    .ssh-set__tabs{order:2;flex-wrap:nowrap;gap:6px;margin:20px 0 16px;padding:4px;border-radius:999px;background:rgba(246,226,238,.5)}
+    .ssh-set__tabs{order:2;flex-wrap:nowrap;gap:6px;margin:20px 0 16px;padding:4px;border-radius:999px;background:rgba(255,255,255,.75)}
     .ssh-set__tab{flex:1 1 0;justify-content:center;min-height:42px;padding:0 6px;gap:0;font-size:14px;letter-spacing:.05em;background:transparent}
-    .ssh-set__tab[aria-selected="true"]{background:#FBEFF5;color:#751F65}
+    .ssh-set__tab[aria-selected="true"]{background:var(--set-ink,#751F65);color:#F7EDEF}
     .ssh-set__dot{display:none}
     .ssh-set__stage{order:3;flex:none;width:100%;aspect-ratio:1}
     .ssh-set__visual > :not(.ssh-set__mimg){display:none}
