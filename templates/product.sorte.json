@@ -43,7 +43,8 @@
             "gallery_3": "shopify://shop_images/soapsister-pdp-lollipop-3.jpg",
             "gallery_4": "shopify://shop_images/soapsister-pdp-lollipop-4.jpg",
             "ink_soft": "#4A1240",
-            "set_items": "Netzschwamm und Badeente in Rosa"
+            "set_items": "Netzschwamm und Badeente in Rosa",
+            "set_pos": "object-position:50% 82%"
           }
         },
         "coconut": {

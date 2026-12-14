@@ -48,7 +48,8 @@
             "set_image": "shopify://shop_images/soapsister-pdp-lollipop-4.jpg",
             "mousse": "duschmousse-lollipop",
             "duck": "badeente-rosa",
-            "sponge": "netzschwamm-rosa"
+            "sponge": "netzschwamm-rosa",
+            "set_pos": "object-position:50% 82%"
           }
         },
         "weiss": {
