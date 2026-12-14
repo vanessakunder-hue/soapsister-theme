@@ -51,6 +51,10 @@
     {{ sid }} .hs__img { margin-top: -5vw; }
     {{ sid }} .hs__bottom { margin-top: -12vw; }
   }
+  @media (max-width: 749px) {
+    {{ sid }} .hs__stage { padding-top: 0; }
+    {{ sid }} .hs__img { margin-top: 0; }
+  }
 </style>
 <div class="ss-scope hs" id="HeroSchaum-{{ section.id }}" style="--hs-logo: url('{{ 'logo-wortmarke.svg' | asset_url }}');">
   <div class="hs__stage">

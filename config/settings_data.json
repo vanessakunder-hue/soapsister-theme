@@ -11,8 +11,8 @@
   "current": {
     "logo": "shopify://shop_images/SoapSister_Logo1_Blk_transparent.png",
     "logo_inverse": "shopify://shop_images/SoapSister_Logo1_hell_transparent.png",
-    "logo_height": 36,
-    "logo_height_mobile": 28,
+    "logo_height": 50,
+    "logo_height_mobile": 32,
     "favicon": "shopify://shop_images/SoapSister_Logo2_Blk.png",
     "page_text_color": "{{ settings.color_palette.foreground }}",
     "type_body_font": "inter_n4",

@@ -268,3 +268,12 @@ body:has(.content-for-layout[data-template="index"] > .shopify-section:first-chi
   #header-component .account-button:hover,#header-component .account-button:hover *{color:#751F65!important}
   #header-component .header__column--right,#header-component header-actions{gap:14px!important}
 }
+/* Logo größer wie bei rhode (14.12.2026) */
+@media screen and (min-width:750px){
+  #header-component .header__row--top .header__columns{min-height:84px}
+  #header-component .header-logo__image{max-height:54px}
+}
+@media screen and (max-width:749px){
+  #header-component .header-logo__image{max-height:30px}
+}
+@media screen and (max-width:749px){#header-component .header-logo__image{max-height:34px}}
