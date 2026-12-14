@@ -70,10 +70,10 @@
           {%- assign save = sum | minus: sp.price -%}
           <div class="ssh-set__pricerow" data-fl="{{ b.id }}" {% unless b.id == cur.id %}hidden{% endunless %}>
             <div class="ssh-set__price"><span class="ssh-set__amount">{{ sp.price | money }}</span>{%- if save > 0 -%}<span class="ssh-set__was">statt <s>{{ sum | money }}</s></span><span class="ssh-set__save">Spar {{ save | money }}</span>{%- endif -%}</div>
-            {%- if st.nl_label != blank -%}<a class="ssh-set__nl" href="{{ st.nl_link | default: '#newsletter' }}"><span>{{ st.nl_badge | escape }}</span>{{ st.nl_label | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{%- endif -%}
           </div>
         {%- endfor -%}
         <span class="ssh-set__tax">inkl. MwSt., zzgl. Versand</span>
+        {%- if st.nl_label != blank -%}<a class="ssh-set__nl" href="{{ st.nl_link | default: '#newsletter' }}"><span>{{ st.nl_badge | escape }}</span>{{ st.nl_label | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{%- endif -%}
 
         <hr class="ssh-set__rule">
 
@@ -230,9 +230,10 @@
   .ssh-set__amount{font-weight:600;font-size:46px;line-height:1}
   .ssh-set__was{font-size:18px}
   .ssh-set__save{align-self:center;background:var(--btn);color:#FFFFFF;border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
-  .ssh-set__nl{display:flex;align-items:center;gap:6px;font-size:15px}
+  .ssh-set__nl{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:#FBF8F3;font-size:15px;font-weight:500;text-decoration:none}
+  .ssh-set__nl svg{margin-left:auto;flex:none}
   .ssh-set .ssh-set__nl{color:var(--ink)}
-  .ssh-set__nl span{background:#FFFFFF;border-radius:999px;padding:4px 10px;font-weight:600;font-size:14px}
+  .ssh-set.ss-scope .ssh-set__nl span{background:var(--btn,var(--ink));color:#FBF8F3;border-radius:999px;padding:4px 10px;font-weight:600;font-size:14px}
   .ssh-set__nl:hover{text-decoration:underline;text-underline-offset:3px}
   .ssh-set__tax{font-size:14px;margin-top:-10px;opacity:.8}
   .ssh-set__rule{border:0;height:2px;margin:4px 0;background:color-mix(in srgb,var(--ink) 12%,transparent)}
